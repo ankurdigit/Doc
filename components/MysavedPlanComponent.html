@@ -1,0 +1,969 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MysavedPlanComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/mysaved-plan/mysaved-plan.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-mysaved-plan</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./mysaved-plan.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./mysaved-plan.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#back" >back</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(location: Location)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/retail-life/mysaved-plan/mysaved-plan.component.ts:9</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>location</td>
+                                                  
+                                                        <td>
+                                                                    <code>Location</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="back"></a>
+                    <span class="name">
+                        <span ><b>back</b></span>
+                        <a href="#back"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>back()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="16"
+                                    class="link-to-prism">src/app/retail-life/mysaved-plan/mysaved-plan.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="13"
+                                    class="link-to-prism">src/app/retail-life/mysaved-plan/mysaved-plan.component.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { Location } from &#x27;@angular/common&#x27;
+
+@Component({
+  selector: &#x27;app-mysaved-plan&#x27;,
+  templateUrl: &#x27;./mysaved-plan.component.html&#x27;,
+  styleUrls: [&#x27;./mysaved-plan.component.css&#x27;]
+})
+export class MysavedPlanComponent implements OnInit {
+
+  constructor(private location: Location) { }
+
+  ngOnInit(): void {
+  }
+
+  back(): void {
+    this.location.back()
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;head&gt;
+  &lt;script src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/jquery-3.6.0.min.js&quot;&gt;&lt;/script&gt;
+  &lt;link rel&#x3D;&quot;stylesheet&quot; href&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/bootstrap.min.css&quot; /&gt;
+&lt;/head&gt;
+&lt;app-header&gt;&lt;/app-header&gt;
+
+&lt;body&gt;
+  &lt;div id&#x3D;&quot;sec-header&quot;&gt;
+    &lt;h4&gt;My saved plans&lt;/h4&gt;
+    &lt;p id&#x3D;&quot;backtxt&quot; (click)&#x3D;&quot;back()&quot;&gt;
+      &lt;span class&#x3D;&quot;b-icon&quot;&gt;&lt;img class&#x3D;&quot;back-icon&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Group.svg&quot; alt&#x3D;&quot;&quot; /&gt; &lt;/span&gt;Back
+      to plan page
+    &lt;/p&gt;
+    &lt;p id&#x3D;&quot;right-txt&quot;&gt;
+      Tax adjusted return
+      &lt;label class&#x3D;&quot;switch&quot;&gt;
+        &lt;input type&#x3D;&quot;checkbox&quot; /&gt;
+        &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+      &lt;/label&gt;
+    &lt;/p&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;container-fluid&quot; id&#x3D;&quot;first&quot;&gt;
+    &lt;div class&#x3D;&quot;search-container&quot;&gt;
+      &lt;input type&#x3D;&quot;text&quot; placeholder&#x3D;&quot;Search for User&quot; name&#x3D;&quot;search&quot; id&#x3D;&quot;search&quot; /&gt;
+      &lt;img class&#x3D;&quot;search&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Search.svg&quot; alt&#x3D;&quot;&quot; /&gt;
+    &lt;/div&gt;
+    &lt;a&gt;&lt;u&gt;See All Quotes &gt;&gt;&lt;/u&gt;&lt;/a&gt;
+  &lt;/div&gt;
+  &lt;!-- &lt;div class&#x3D;&quot;container-fluid&quot; id&#x3D;&quot;first&quot;&gt;
+        &lt;div class&#x3D;&quot;search-container&quot;&gt;
+            &lt;input type&#x3D;&quot;text&quot; placeholder&#x3D;&quot;Search for User&quot; name&#x3D;&quot;search&quot; id&#x3D;&quot;search&quot; /&gt;
+            &lt;i class&#x3D;&quot;fa fa-search&quot;&gt;&lt;/i&gt;
+            &lt;a&gt;&lt;u&gt;See All Quotes &gt;&gt;&lt;/u&gt;&lt;/a&gt;
+        &lt;/div&gt;
+    &lt;/div&gt; --&gt;
+  &lt;div class&#x3D;&quot;container-fluid&quot; id&#x3D;&quot;second&quot;&gt;
+    &lt;table&gt;
+      &lt;thead&gt;
+        &lt;tr&gt;
+          &lt;th class&#x3D;&quot;text-start&quot;&gt;No.&lt;/th&gt;
+          &lt;th&gt;QUOTE&lt;/th&gt;
+          &lt;th&gt;PLAN&lt;/th&gt;
+          &lt;th&gt;YOU PAY&lt;/th&gt;
+          &lt;th colspan&#x3D;&quot;3&quot;&gt;YOU GET&lt;/th&gt;
+          &lt;th&gt;RETURN&lt;/th&gt;
+          &lt;th&gt;PERIOD&lt;/th&gt;
+        &lt;/tr&gt;
+      &lt;/thead&gt;
+      &lt;tbody&gt;
+        &lt;tr&gt;
+          &lt;td class&#x3D;&quot;text-start&quot;&gt;
+            &lt;div class&#x3D;&quot;alignment&quot;&gt;
+              &lt;span class&#x3D;&quot;bold-text&quot;&gt;1&lt;/span&gt;
+              &lt;!-- &lt;input type&#x3D;&quot;checkbox&quot; id&#x3D;&quot;checkbox&quot; /&gt; --&gt;
+              &lt;mat-checkbox&gt;&lt;/mat-checkbox&gt;
+              &lt;span&gt;
+                &lt;img class&#x3D;&quot;label-important&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg&quot; /&gt;
+              &lt;/span&gt;
+              &lt;span&gt;
+                &lt;img class&#x3D;&quot;bookmark&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/bookmark.svg&quot; /&gt;
+              &lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+
+          &lt;td&gt;D00001 &lt;br /&gt;&lt;span class&#x3D;&quot;light-text&quot;&gt;(12/09/24)&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;Income&lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;10L&lt;/span&gt;&lt;br /&gt;(over 10 yr)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text &quot;&gt;30L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;3x return&lt;/span&gt;&lt;br /&gt;(At 11th yr)
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;&lt;span class&#x3D;&quot;bold-text &quot;&gt;1Cr&lt;/span&gt;&lt;br /&gt;(Life Cover)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text &quot;&gt;3L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;4%&lt;/span&gt;&lt;br /&gt;(Tax Saving)
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;12%&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;11yrs&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td class&#x3D;&quot;text-start&quot;&gt;
+            &lt;div class&#x3D;&quot;alignment&quot;&gt;
+              &lt;span class&#x3D;&quot;bold-text&quot;&gt;2&lt;/span&gt;
+              &lt;!-- &lt;input type&#x3D;&quot;checkbox&quot; id&#x3D;&quot;checkbox&quot; /&gt; --&gt;
+              &lt;mat-checkbox&gt;&lt;/mat-checkbox&gt;
+              &lt;span&gt;
+                &lt;img class&#x3D;&quot;label-important&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg&quot; /&gt;
+              &lt;/span&gt;
+              &lt;i class&#x3D;&quot;fa fa-bookmark-o&quot;&gt;&lt;/i&gt;
+              &lt;span id&#x3D;&quot;green-box&quot;&gt;
+                &lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/gif/trofy.gif&quot; id&#x3D;&quot;trofy-gif&quot; /&gt;
+                &lt;span style&#x3D;&quot;margin-left:30px&quot;&gt; 23 people brought this&lt;/span&gt;
+              &lt;/span&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;D00001 &lt;br /&gt;&lt;span class&#x3D;&quot;light-text&quot;&gt;(12/09/24)&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;Lump-sum&lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;10L&lt;/span&gt;&lt;br /&gt;(over 10 yr)&lt;/td&gt;
+          &lt;td style&#x3D;&quot;background: #ebfeec;&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;50L&lt;span class&#x3D;&quot;power-text&quot;&gt;5x return&lt;/span&gt;&lt;/span
+            &gt;&lt;br /&gt;(Over 10 yr)
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;1Cr&lt;/span&gt;&lt;br /&gt;(Life Cover)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;3L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;4%&lt;/span&gt;&lt;br /&gt;(Tax Saving)
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;20%&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;20yrs&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td class&#x3D;&quot;text-start&quot;&gt;
+            &lt;div class&#x3D;&quot;alignment&quot;&gt;
+              &lt;span class&#x3D;&quot;bold-text&quot;&gt;3&lt;/span&gt;
+              &lt;!-- &lt;input type&#x3D;&quot;checkbox&quot; id&#x3D;&quot;checkbox&quot; /&gt; --&gt;
+              &lt;mat-checkbox&gt;&lt;/mat-checkbox&gt;
+              &lt;span&gt;
+                &lt;img class&#x3D;&quot;label-important&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg&quot; /&gt;
+              &lt;/span&gt;
+              &lt;i class&#x3D;&quot;fa fa-bookmark-o&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;D00001 &lt;br /&gt;&lt;span class&#x3D;&quot;light-text&quot;&gt;(12/09/24)&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;Lump-sum&lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;10L&lt;/span&gt;&lt;br /&gt;(over 10 yr)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;20L&lt;span class&#x3D;&quot;power-text&quot;&gt;2x return&lt;/span&gt;&lt;/span
+            &gt;&lt;br /&gt;(At 11th yr)
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;1Cr&lt;/span&gt;&lt;br /&gt;(Life Cover)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;3L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;4%&lt;/span&gt;&lt;br /&gt;(Tax Saving)
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;8%&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;11yrs&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td class&#x3D;&quot;text-start&quot;&gt;
+            &lt;div class&#x3D;&quot;alignment&quot;&gt;
+              &lt;span class&#x3D;&quot;bold-text&quot;&gt;4&lt;/span&gt;
+              &lt;!-- &lt;input type&#x3D;&quot;checkbox&quot; id&#x3D;&quot;checkbox&quot; /&gt; --&gt;
+              &lt;mat-checkbox&gt;&lt;/mat-checkbox&gt;
+              &lt;span&gt;
+                &lt;img class&#x3D;&quot;label-important&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important.svg&quot; /&gt;
+              &lt;/span&gt;
+              &lt;i class&#x3D;&quot;fa fa-bookmark-o&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;D00001 &lt;br /&gt;&lt;span class&#x3D;&quot;light-text&quot;&gt;(12/09/24)&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;Lump-sum&lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;10L&lt;/span&gt;&lt;br /&gt;(over 10 yr)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;20L&lt;span class&#x3D;&quot;power-text&quot;&gt;2x return&lt;/span&gt;&lt;/span
+            &gt;&lt;br /&gt;(At 11th yr)
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;1Cr&lt;/span&gt;&lt;br /&gt;(Life Cover)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;3L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;4%&lt;/span&gt;&lt;br /&gt;(Tax Saving)
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;8%&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;11yrs&lt;/td&gt;
+        &lt;/tr&gt;
+
+        &lt;tr&gt;
+          &lt;td class&#x3D;&quot;text-start&quot;&gt;
+            &lt;div class&#x3D;&quot;alignment&quot;&gt;
+              &lt;span class&#x3D;&quot;bold-text&quot;&gt;5&lt;/span&gt;
+              &lt;!-- &lt;input type&#x3D;&quot;checkbox&quot; id&#x3D;&quot;checkbox&quot; /&gt; --&gt;
+              &lt;mat-checkbox&gt;&lt;/mat-checkbox&gt;
+              &lt;span&gt; &lt;img class&#x3D;&quot;label-important&quot; src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important.svg&quot; /&gt; &lt;/span
+              &gt;&lt;i class&#x3D;&quot;fa fa-bookmark-o&quot;&gt;&lt;/i&gt;
+            &lt;/div&gt;
+          &lt;/td&gt;
+          &lt;td&gt;D00001 &lt;br /&gt;&lt;span class&#x3D;&quot;light-text&quot;&gt;(12/09/24)&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;Lump-sum&lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;10L&lt;/span&gt;&lt;br /&gt;(over 10 yr)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;20L&lt;span class&#x3D;&quot;power-text&quot;&gt;2x return&lt;/span&gt;&lt;/span
+            &gt;&lt;br /&gt;(At 11th yr)
+          &lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;1Cr&lt;/span&gt;&lt;br /&gt;(Life Cover)&lt;/td&gt;
+          &lt;td class&#x3D;&quot;yellow-background&quot;&gt;
+            &lt;span class&#x3D;&quot;bold-text&quot;&gt;3L&lt;/span&gt;&lt;span class&#x3D;&quot;power-text&quot;&gt;4%&lt;/span&gt;&lt;br /&gt;(Tax Saving)
+          &lt;/td&gt;
+          &lt;td&gt;&lt;span class&#x3D;&quot;bold-text&quot;&gt;8%&lt;/span&gt;&lt;/td&gt;
+          &lt;td&gt;11yrs&lt;/td&gt;
+        &lt;/tr&gt;
+      &lt;/tbody&gt;
+    &lt;/table&gt;
+  &lt;/div&gt;
+&lt;/body&gt;
+&lt;app-footer&gt;&lt;/app-footer&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./mysaved-plan.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">* {
+  font-size: &#x27;Mulish&#x27;;
+}
+
+body {
+  background: #fafafa;
+}
+#sec-header {
+  padding: 20px;
+  background: #fafafa;
+  height: 72px;
+  position: relative;
+}
+#sec-header h4 {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+  position: relative;
+  color: #000000;
+}
+#backtxt {
+  position: absolute;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 16px;
+  top: 20px;
+  cursor: pointer;
+  color: #444444;
+}
+#right-txt {
+  font-size: 18px !important;
+  position: relative;
+  text-align: end;
+  bottom: 30px;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 16px;
+  color: #444444;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 18px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #dddddd;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: &#x27;&#x27;;
+  height: 11px;
+  width: 11px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #ffffff;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+input:checked + .slider {
+  background-color: #2196f3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(11px);
+  -ms-transform: translateX(11px);
+  transform: translateX(11px);
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+
+:host ::ng-deep .fa-arrow-circle-o-left {
+  float: none;
+  width: 9%;
+  margin-right: 4px;
+}
+
+.search-container {
+  max-width: 255px;
+  width: 100%;
+  display: inline-flex;
+  position: relative;
+}
+.container-fluid {
+  width: unset !important;
+  padding: 15px !important;
+  margin-right: 20px !important;
+  margin-left: 20px !important;
+  background: #ffffff;
+  border-radius: 8px;
+}
+.search {
+  position: absolute;
+  right: 13px;
+  top: 15px;
+}
+#search {
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  height: 48px;
+}
+u {
+  font-size: 18px;
+  color: #ffaa00;
+  font-family: &#x27;Mulish&#x27;;
+  margin-left: 10px;
+  text-decoration-line: underline;
+  font-weight: 700;
+}
+
+#second {
+  margin-top: 15px;
+  margin-bottom: 30px;
+}
+table {
+  background: #ffffff;
+}
+
+th {
+  font-family: &#x27;Mulish&#x27;;
+  text-align: center;
+  color: #444444;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 12px 16px;
+}
+td {
+  text-align: center;
+  font-family: &#x27;Mulish&#x27;;
+  color: #444444;
+  font-weight: 400;
+  font-size: 15px;
+  padding: 24px 16px;
+}
+.bold-text {
+  font-weight: 800;
+  font-size: 15px;
+  font-family: &#x27;Mulish&#x27;;
+  color: #444444;
+}
+
+.light-text {
+  color: #999999;
+}
+
+.power-text {
+  position: relative;
+  top: -6px;
+  border-radius: 6px;
+  background: #e4ecff;
+  padding: 1px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: &#x27;Mulish&#x27;;
+  border: 2px solid #fff;
+}
+#green-box {
+  position: absolute;
+  border: 1px solid #dddddd;
+  background: #0bb68b;
+  color: #ffffff;
+  border-radius: 4px;
+  font-size: 11px;
+  left: 14px;
+  width: 120%;
+  padding: 3px 0px;
+  top: -44px;
+  font-size: 9px;
+}
+
+.alignment {
+  display: inline-flex;
+  align-items: center;
+  gap: 25px;
+  position: relative;
+}
+
+img {
+  width: 26px;
+}
+
+.yellow-background {
+  background: #fffaeb;
+}
+
+.fa-bookmark-o {
+  font-size: 19px;
+}
+
+.label-important {
+  margin-top: -5px;
+}
+p {
+  font-family: &#x27;Mulish&#x27;;
+}
+
+#trofy-gif {
+  width: 27px;
+  position: absolute;
+  left: 2px;
+  top: -5px;
+}
+.text-start {
+  text-align: start;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+input:checked + .slider {
+  background-color: #0bb68b;
+}
+input:focus + .slider {
+  box-shadow: 0 0 1px #0bb68b;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #ffbb00;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><head>  <script src="https://cdn.godigit.com/digitPlusAssets/jquery-3.6.0.min.js"></script>  <link rel="stylesheet" href="https://cdn.godigit.com/digitPlusAssets/bootstrap.min.css" /></head><app-header></app-header><body>  <div id="sec-header">    <h4>My saved plans</h4>    <p id="backtxt" (click)="back()">      <span class="b-icon"><img class="back-icon" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Group.svg" alt="" /> </span>Back      to plan page    </p>    <p id="right-txt">      Tax adjusted return      <label class="switch">        <input type="checkbox" />        <span class="slider round"></span>      </label>    </p>  </div>  <div class="container-fluid" id="first">    <div class="search-container">      <input type="text" placeholder="Search for User" name="search" id="search" />      <img class="search" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Search.svg" alt="" />    </div>    <a><u>See All Quotes >></u></a>  </div>  <!-- <div class="container-fluid" id="first">        <div class="search-container">            <input type="text" placeholder="Search for User" name="search" id="search" />            <i class="fa fa-search"></i>            <a><u>See All Quotes >></u></a>        </div>    </div> -->  <div class="container-fluid" id="second">    <table>      <thead>        <tr>          <th class="text-start">No.</th>          <th>QUOTE</th>          <th>PLAN</th>          <th>YOU PAY</th>          <th colspan="3">YOU GET</th>          <th>RETURN</th>          <th>PERIOD</th>        </tr>      </thead>      <tbody>        <tr>          <td class="text-start">            <div class="alignment">              <span class="bold-text">1</span>              <!-- <input type="checkbox" id="checkbox" /> -->              <mat-checkbox></mat-checkbox>              <span>                <img class="label-important" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg" />              </span>              <span>                <img class="bookmark" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/bookmark.svg" />              </span>            </div>          </td>          <td>D00001 <br /><span class="light-text">(12/09/24)</span></td>          <td>Income</td>          <td><span class="bold-text">10L</span><br />(over 10 yr)</td>          <td class="yellow-background">            <span class="bold-text ">30L</span><span class="power-text">3x return</span><br />(At 11th yr)          </td>          <td class="yellow-background"><span class="bold-text ">1Cr</span><br />(Life Cover)</td>          <td class="yellow-background">            <span class="bold-text ">3L</span><span class="power-text">4%</span><br />(Tax Saving)          </td>          <td><span class="bold-text">12%</span></td>          <td>11yrs</td>        </tr>        <tr>          <td class="text-start">            <div class="alignment">              <span class="bold-text">2</span>              <!-- <input type="checkbox" id="checkbox" /> -->              <mat-checkbox></mat-checkbox>              <span>                <img class="label-important" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg" />              </span>              <i class="fa fa-bookmark-o"></i>              <span id="green-box">                <img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/gif/trofy.gif" id="trofy-gif" />                <span style="margin-left:30px"> 23 people brought this</span>              </span>            </div>          </td>          <td>D00001 <br /><span class="light-text">(12/09/24)</span></td>          <td>Lump-sum</td>          <td><span class="bold-text">10L</span><br />(over 10 yr)</td>          <td style="background: #ebfeec;">            <span class="bold-text">50L<span class="power-text">5x return</span></span            ><br />(Over 10 yr)          </td>          <td class="yellow-background"><span class="bold-text">1Cr</span><br />(Life Cover)</td>          <td class="yellow-background">            <span class="bold-text">3L</span><span class="power-text">4%</span><br />(Tax Saving)          </td>          <td><span class="bold-text">20%</span></td>          <td>20yrs</td>        </tr>        <tr>          <td class="text-start">            <div class="alignment">              <span class="bold-text">3</span>              <!-- <input type="checkbox" id="checkbox" /> -->              <mat-checkbox></mat-checkbox>              <span>                <img class="label-important" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important (1).svg" />              </span>              <i class="fa fa-bookmark-o"></i>            </div>          </td>          <td>D00001 <br /><span class="light-text">(12/09/24)</span></td>          <td>Lump-sum</td>          <td><span class="bold-text">10L</span><br />(over 10 yr)</td>          <td class="yellow-background">            <span class="bold-text">20L<span class="power-text">2x return</span></span            ><br />(At 11th yr)          </td>          <td class="yellow-background"><span class="bold-text">1Cr</span><br />(Life Cover)</td>          <td class="yellow-background">            <span class="bold-text">3L</span><span class="power-text">4%</span><br />(Tax Saving)          </td>          <td><span class="bold-text">8%</span></td>          <td>11yrs</td>        </tr>        <tr>          <td class="text-start">            <div class="alignment">              <span class="bold-text">4</span>              <!-- <input type="checkbox" id="checkbox" /> -->              <mat-checkbox></mat-checkbox>              <span>                <img class="label-important" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important.svg" />              </span>              <i class="fa fa-bookmark-o"></i>            </div>          </td>          <td>D00001 <br /><span class="light-text">(12/09/24)</span></td>          <td>Lump-sum</td>          <td><span class="bold-text">10L</span><br />(over 10 yr)</td>          <td class="yellow-background">            <span class="bold-text">20L<span class="power-text">2x return</span></span            ><br />(At 11th yr)          </td>          <td class="yellow-background"><span class="bold-text">1Cr</span><br />(Life Cover)</td>          <td class="yellow-background">            <span class="bold-text">3L</span><span class="power-text">4%</span><br />(Tax Saving)          </td>          <td><span class="bold-text">8%</span></td>          <td>11yrs</td>        </tr>        <tr>          <td class="text-start">            <div class="alignment">              <span class="bold-text">5</span>              <!-- <input type="checkbox" id="checkbox" /> -->              <mat-checkbox></mat-checkbox>              <span> <img class="label-important" src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/label_important.svg" /> </span              ><i class="fa fa-bookmark-o"></i>            </div>          </td>          <td>D00001 <br /><span class="light-text">(12/09/24)</span></td>          <td>Lump-sum</td>          <td><span class="bold-text">10L</span><br />(over 10 yr)</td>          <td class="yellow-background">            <span class="bold-text">20L<span class="power-text">2x return</span></span            ><br />(At 11th yr)          </td>          <td class="yellow-background"><span class="bold-text">1Cr</span><br />(Life Cover)</td>          <td class="yellow-background">            <span class="bold-text">3L</span><span class="power-text">4%</span><br />(Tax Saving)          </td>          <td><span class="bold-text">8%</span></td>          <td>11yrs</td>        </tr>      </tbody>    </table>  </div></body><app-footer></app-footer></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'MysavedPlanComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MysavedPlanComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

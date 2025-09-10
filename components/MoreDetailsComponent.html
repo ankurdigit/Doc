@@ -1,0 +1,640 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  MoreDetailsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/modal/more-details/more-details.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-more-details</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./more-details.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./more-details.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="8" class="link-to-prism">src/app/retail-life/modal/more-details/more-details.component.ts:8</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="12"
+                                    class="link-to-prism">src/app/retail-life/modal/more-details/more-details.component.ts:12</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+
+@Component({
+  selector: &#x27;app-more-details&#x27;,
+  templateUrl: &#x27;./more-details.component.html&#x27;,
+  styleUrls: [&#x27;./more-details.component.css&#x27;]
+})
+export class MoreDetailsComponent implements OnInit {
+
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;h2 mat-dialog-title&gt;Share some more details&lt;/h2&gt;
+
+&lt;div mat-dialog-content&gt;
+    &lt;p id&#x3D;&quot;sub_header&quot;&gt;Digit can recommend plans basis the information you give&lt;/p&gt;
+
+    &lt;label class&#x3D;&quot;card-topic &quot;&gt;What’s your purpose of investment?&lt;/label&gt;
+&lt;mat-radio-group class&#x3D;&quot; policyType_group col-12 radio-group&quot;&gt;
+  &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+    &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+      &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;child_education&quot;&gt;&lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;Child’s Education&lt;/span&gt;&lt;/mat-radio-button&gt;
+    &lt;/div&gt;
+      &amp;NonBreakingSpace;
+    &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+      &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;savings&quot;
+        &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Savings&lt;/span&gt;&lt;/mat-radio-button
+      &gt;
+    &lt;/div&gt;
+    &amp;NonBreakingSpace;
+    &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+        &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;retirement_plan&quot;
+          &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Retirement plan &lt;/span&gt;&lt;/mat-radio-button
+        &gt;
+      &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/mat-radio-group&gt;
+
+&lt;label class&#x3D;&quot;card-topic &quot;&gt;What’s your purpose of investment?&lt;/label&gt;
+
+
+&lt;mat-radio-group class&#x3D;&quot; policyType_group col-12 radio-group&quot;&gt;
+    &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+        &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;child_education_1&quot;&gt;&lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;Child’s Education&lt;/span&gt;&lt;/mat-radio-button&gt;
+      &lt;/div&gt;
+        &amp;NonBreakingSpace;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+        &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;savings_1&quot;
+          &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Savings&lt;/span&gt;&lt;/mat-radio-button
+        &gt;
+      &lt;/div&gt;
+      &amp;NonBreakingSpace;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;retirement_plan_1&quot;
+            &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Retirement plan &lt;/span&gt;&lt;/mat-radio-button
+          &gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-radio-group&gt;
+
+  &lt;label class&#x3D;&quot;card-topic &quot;&gt;What’s your purpose of investment?&lt;/label&gt;
+
+  &lt;mat-radio-group class&#x3D;&quot; policyType_group col-12 radio-group&quot;&gt;
+    &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+        &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;child_education_2&quot;&gt;&lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;Child’s Education&lt;/span&gt;&lt;/mat-radio-button&gt;
+      &lt;/div&gt;
+        &amp;NonBreakingSpace;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+        &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;savings_2&quot;
+          &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Savings&lt;/span&gt;&lt;/mat-radio-button
+        &gt;
+      &lt;/div&gt;
+      &amp;NonBreakingSpace;
+      &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;retirement_plan_2&quot;
+            &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Retirement plan &lt;/span&gt;&lt;/mat-radio-button
+          &gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-radio-group&gt;
+&lt;/div&gt;
+&lt;mat-dialog-actions align&#x3D;&quot;center&quot;&gt;
+    &lt;button style&#x3D;&quot;width: 55%;background-color: #ffbb00 !important;&quot; mat-button mat-dialog-close cdkFocusInitial&gt;Recommend Plan&lt;/button&gt;
+    &lt;button style&#x3D;&quot;width: 40%;background-color: #ffbb00 !important;&quot; mat-button [mat-dialog-close]&#x3D;&quot;true&quot; &gt;Skip&lt;/button&gt;
+  &lt;/mat-dialog-actions&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./more-details.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">::ng-deep.mat-mdc-dialog-container {
+  border-top: 6px solid #ffbb00 !important;
+}
+
+::ng-deep .mat-mdc-dialog-title {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 23px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #000000;
+  margin: 0 0 4px;
+}
+
+#sub_header {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #000000;
+}
+/* radio button style */
+.input_section_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0px;
+}
+
+.radio-group {
+  padding: 0px;
+  float: none !important;
+}
+
+.policyType_radio {
+  padding-left: 0px;
+  padding-top: 0px;
+  display: flex;
+  float: none !important;
+}
+
+.selected_border {
+  border: 1px solid #999999 !important;
+}
+
+.policyType_card {
+  padding: 9px 10px;
+  border-radius: 4px;
+}
+
+.card-topic {
+  padding: 12px 0px !important;
+  font-weight: 400 !important;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 14px !important;
+  color: #000000;
+}
+.forRadioLabel {
+  font-size: 12px !important;
+  font-weight: 400;
+  font-family: &#x27;Mulish&#x27;;
+  color: #444444;
+}
+.radio-card {
+  box-shadow: none;
+  border: 1px solid #ddd;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label {
+  margin: 0px !important;
+}
+
+:host ::ng-deep .mat-mdc-radio-button {
+  display: flex !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-frame {
+  border: 1px solid #dddddd;
+  border-width: 1px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  color: #000000;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-layout::after {
+  content: &#x27;&#x27; !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-outer-circle {
+  border-width: 1px !important;
+  /* border-color: #dddddd !important; */
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:hsot ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><h2 mat-dialog-title>Share some more details</h2><div mat-dialog-content>    <p id="sub_header">Digit can recommend plans basis the information you give</p>    <label class="card-topic ">What’s your purpose of investment?</label><mat-radio-group class=" policyType_group col-12 radio-group">  <div class="policyType_radio">    <div class="card policyType_card radio-card">      <mat-radio-button class="radioButton" value="child_education"><span class="forRadioLabel">Child’s Education</span></mat-radio-button>    </div>      &NonBreakingSpace;    <div class="card policyType_card radio-card">      <mat-radio-button class="radioButton" value="savings"        ><span style="white-space: pre-line;" class="forRadioLabel">Savings</span></mat-radio-button      >    </div>    &NonBreakingSpace;    <div class="card policyType_card radio-card">        <mat-radio-button class="radioButton" value="retirement_plan"          ><span style="white-space: pre-line;" class="forRadioLabel">Retirement plan </span></mat-radio-button        >      </div>  </div></mat-radio-group><label class="card-topic ">What’s your purpose of investment?</label><mat-radio-group class=" policyType_group col-12 radio-group">    <div class="policyType_radio">      <div class="card policyType_card radio-card">        <mat-radio-button class="radioButton" value="child_education_1"><span class="forRadioLabel">Child’s Education</span></mat-radio-button>      </div>        &NonBreakingSpace;      <div class="card policyType_card radio-card">        <mat-radio-button class="radioButton" value="savings_1"          ><span style="white-space: pre-line;" class="forRadioLabel">Savings</span></mat-radio-button        >      </div>      &NonBreakingSpace;      <div class="card policyType_card radio-card">          <mat-radio-button class="radioButton" value="retirement_plan_1"            ><span style="white-space: pre-line;" class="forRadioLabel">Retirement plan </span></mat-radio-button          >        </div>    </div>  </mat-radio-group>  <label class="card-topic ">What’s your purpose of investment?</label>  <mat-radio-group class=" policyType_group col-12 radio-group">    <div class="policyType_radio">      <div class="card policyType_card radio-card">        <mat-radio-button class="radioButton" value="child_education_2"><span class="forRadioLabel">Child’s Education</span></mat-radio-button>      </div>        &NonBreakingSpace;      <div class="card policyType_card radio-card">        <mat-radio-button class="radioButton" value="savings_2"          ><span style="white-space: pre-line;" class="forRadioLabel">Savings</span></mat-radio-button        >      </div>      &NonBreakingSpace;      <div class="card policyType_card radio-card">          <mat-radio-button class="radioButton" value="retirement_plan_2"            ><span style="white-space: pre-line;" class="forRadioLabel">Retirement plan </span></mat-radio-button          >        </div>    </div>  </mat-radio-group></div><mat-dialog-actions align="center">    <button style="width: 55%;background-color: #ffbb00 !important;" mat-button mat-dialog-close cdkFocusInitial>Recommend Plan</button>    <button style="width: 40%;background-color: #ffbb00 !important;" mat-button [mat-dialog-close]="true" >Skip</button>  </mat-dialog-actions></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'MoreDetailsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'MoreDetailsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

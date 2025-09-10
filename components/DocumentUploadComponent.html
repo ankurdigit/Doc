@@ -1,0 +1,1584 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  DocumentUploadComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-document-upload</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./document-upload.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./document-upload.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                    <span class="modifier"></span>
+                                    <span class="modifier">Public</span>
+                                <a href="#data" >data</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addnewnomineeForm" >addnewnomineeForm</a>
+                            </li>
+                            <li>
+                                <a href="#closeDialog" >closeDialog</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, dialogRef: <a href="../components/DocumentUploadComponent.html" target="_self">MatDialogRef&lt;DocumentUploadComponent&gt;</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts:10</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>data</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>dialogRef</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../components/DocumentUploadComponent.html" target="_self" >MatDialogRef&lt;DocumentUploadComponent&gt;</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addnewnomineeForm"></a>
+                    <span class="name">
+                        <span ><b>addnewnomineeForm</b></span>
+                        <a href="#addnewnomineeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addnewnomineeForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="22"
+                                    class="link-to-prism">src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="closeDialog"></a>
+                    <span class="name">
+                        <span ><b>closeDialog</b></span>
+                        <a href="#closeDialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>closeDialog()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="19"
+                                    class="link-to-prism">src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="16"
+                                    class="link-to-prism">src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="data"></a>
+                    <span class="name">
+                            <span class="modifier"></span>
+                            <span class="modifier">Public</span>
+                        <span ><b>data</b></span>
+                        <a href="#data"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <b>Decorators : </b>
+                        <br />
+                        <code>
+                            @Inject(MAT_DIALOG_DATA)<br />
+                        </code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/retail-life/modal/document-upload/document-upload/document-upload.component.ts:12</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit, Inject } from &#x27;@angular/core&#x27;;
+import { MAT_DIALOG_DATA, MatDialogRef } from &#x27;@angular/material/dialog&#x27;;
+
+
+@Component({
+  selector: &#x27;app-document-upload&#x27;,
+  templateUrl: &#x27;./document-upload.component.html&#x27;,
+  styleUrls: [&#x27;./document-upload.component.css&#x27;]
+})
+export class DocumentUploadComponent implements OnInit {
+  constructor(
+    @Inject(MAT_DIALOG_DATA) public data: any,
+    private dialogRef: MatDialogRef&lt;DocumentUploadComponent&gt;
+  ) { }
+
+  ngOnInit(): void {
+  }
+
+  closeDialog() {
+    this.dialogRef.close(false)
+  }
+  addnewnomineeForm() {
+
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div&gt;
+  &lt;span class&#x3D;&quot;material-icons cursor-pointer&quot; class&#x3D;&quot;cross&quot; (click)&#x3D;&quot;closeDialog()&quot;&gt;X&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;div class&#x3D;&quot;custom-popup&quot;&gt;
+  &lt;div class&#x3D;&quot;top-section&quot;&gt;
+    &lt;button class&#x3D;&quot;mobile-view-header-btn&quot;&gt;
+      &lt;span&gt;Ask customer to upload&lt;/span&gt;
+      &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload_vector.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+
+    &lt;div class&#x3D;&quot;header-section&quot;&gt;
+      &lt;div class&#x3D;&quot;document-upload-title&quot;&gt;Document Upload&lt;/div&gt;
+      &lt;div class&#x3D;&quot;document-upload-desc1&quot;&gt;
+        Please upload the below documents needed to fill the proposal form
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;document-upload-desc2&quot;&gt;
+        Max file size is 2MB, supported files types are jpeg, jpg, pdf and png
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;button class&#x3D;&quot;header-button&quot;&gt;
+      &lt;span&gt;Ask customer to upload&lt;/span&gt;
+      &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload_vector.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+    &lt;/button&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;photograph-section&quot;&gt;
+    &lt;div class&#x3D;&quot;title-common&quot;&gt;1. Photograph&lt;/div&gt;
+    &lt;div class&#x3D;&quot;buttons photo-btn&quot;&gt;
+      &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+      &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+        &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+        &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+        &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Photograph&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+            style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;kyc-section&quot;&gt;
+    &lt;div class&#x3D;&quot;title-common&quot;&gt;2. KYC documents&lt;/div&gt;
+    &lt;div class&#x3D;&quot;kyc-details-for-mobile-view&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot; floatLabel&#x3D;&quot;always&quot; style&#x3D;&quot;width: 100% !important;&quot;&gt;
+        &lt;mat-label&gt;Type of Document&lt;/mat-label&gt;
+        &lt;mat-select&gt;
+          &lt;mat-option value&#x3D;&quot;Aadhaar&quot;&gt;Aadhaar&lt;/mat-option&gt;
+          &lt;mat-option value&#x3D;&quot;PAN&quot;&gt;PAN&lt;/mat-option&gt;
+          &lt;mat-option value&#x3D;&quot;Voter ID&quot;&gt;Voter ID&lt;/mat-option&gt;
+          &lt;mat-option value&#x3D;&quot;Driving license&quot;&gt;Driving license &lt;/mat-option&gt;
+        &lt;/mat-select&gt;
+      &lt;/mat-form-field&gt;
+      &lt;button class&#x3D;&quot;upload-btn-for-mobile&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;mat-radio-group class&#x3D;&quot;policyType_group radio-group kyc-btn&quot;&gt;
+      &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+        &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button value&#x3D;&quot;value&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span
+              class&#x3D;&quot;forRadioLabel&quot;&gt;Aadhaar&lt;/span&gt;&lt;/mat-radio-button&gt;
+        &lt;/div&gt;
+        &amp;NonBreakingSpace;
+        &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+              class&#x3D;&quot;forRadioLabel&quot;&gt;PAN&lt;/span&gt;&lt;/mat-radio-button&gt;
+        &lt;/div&gt;
+        &amp;NonBreakingSpace;
+        &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button value&#x3D;&quot;cash&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+              class&#x3D;&quot;forRadioLabel&quot;&gt;Voter ID&lt;/span&gt;&lt;/mat-radio-button&gt;
+        &lt;/div&gt;
+        &amp;NonBreakingSpace;
+        &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+          &lt;mat-radio-button value&#x3D;&quot;cash&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+              class&#x3D;&quot;forRadioLabel&quot;&gt;Driving license&lt;/span&gt;&lt;/mat-radio-button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/mat-radio-group&gt;
+    &lt;div class&#x3D;&quot;buttons&quot; id&#x3D;&quot;upload-aadhar-button-desktop&quot;&gt;
+      &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+      &lt;button class&#x3D;&quot;upload-btn&quot; id&#x3D;&quot;upload-photo-btn&quot;&gt;
+        &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+        &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+        &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Photograph&lt;/span&gt;
+      &lt;/button&gt;
+      &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+            style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial; margin-left: -18px; margin-top: 24px;&quot;&gt;
+      &lt;div class&#x3D;&quot;col-12&quot; style&#x3D;&quot;float: initial;padding: 0px 16px;&quot; id&#x3D;&quot;add-doc-btn&quot;&gt;
+        &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;next-button&quot; matTooltip&#x3D;&quot;Add new Sibiling&quot; matTooltipClass&#x3D;&quot;tooltipClass&quot;
+          matTooltipPosition&#x3D;&quot;below&quot; (click)&#x3D;&quot;addnewnomineeForm()&quot; style&#x3D;&quot;display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2px;
+            padding: 10px;&quot;&gt;
+          &lt;span style&#x3D;&quot;color: #444; font-family: Mulish; font-size: 15px;&quot;&gt;Add one more document&lt;/span&gt; &lt;img
+            src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg&quot; /&gt;
+        &lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;address-section&quot;&gt;
+      &lt;div class&#x3D;&quot;title-common&quot;&gt;3. Current Address Proof*&lt;/div&gt;
+      &lt;div style&#x3D;&quot;color: #444;
+      font-family: Mulish;
+      font-size: 16px;
+      font-weight: 300;
+      margin: 16px 0;&quot; id&#x3D;&quot;address-content&quot;&gt;*Only required if you’re current address different from permanent address
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;address-text-container&quot;&gt;&lt;span&gt;&lt;label class&#x3D;&quot;switch&quot;&gt;
+            &lt;input type&#x3D;&quot;checkbox&quot;&gt;
+            &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+          &lt;/label&gt;&lt;/span&gt;&lt;span class&#x3D;&quot;address-text&quot;&gt;Current address is different from the permanent address&lt;/span&gt;&lt;/div&gt;
+      &lt;mat-radio-group class&#x3D;&quot;policyType_group col-12 radio-group kyc-btn&quot;&gt;
+        &lt;div class&#x3D;&quot;col-8 policyType_radio&quot;&gt;
+          &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+            &lt;mat-radio-button value&#x3D;&quot;value&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;Bank
+                Statement&lt;/span&gt;&lt;/mat-radio-button&gt;
+          &lt;/div&gt;
+          &amp;NonBreakingSpace;
+          &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+            &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                class&#x3D;&quot;forRadioLabel&quot;&gt;Passport&lt;/span&gt;&lt;/mat-radio-button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/mat-radio-group&gt;
+      &lt;div class&#x3D;&quot;buttons&quot; id&#x3D;&quot;upload-bank-btn&quot;&gt;
+        &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+        &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+          &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+          &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Bank Statement&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+              style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;current-address-for-mobile&quot;&gt;
+        &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot; floatLabel&#x3D;&quot;always&quot;
+          style&#x3D;&quot;width: 100% !important;&quot;&gt;
+          &lt;mat-label&gt;Type of Document&lt;/mat-label&gt;
+          &lt;mat-select&gt;
+            &lt;mat-option value&#x3D;&quot;bankStatement&quot;&gt;Bank Statement&lt;/mat-option&gt;
+            &lt;mat-option value&#x3D;&quot;passport&quot;&gt;Passport&lt;/mat-option&gt;
+          &lt;/mat-select&gt;
+        &lt;/mat-form-field&gt;
+        &lt;button class&#x3D;&quot;upload-btn-for-mobile&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot;
+              alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+      &lt;/div&gt;
+
+
+      &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+      &lt;div class&#x3D;&quot;nominee-section&quot;&gt;
+        &lt;div class&#x3D;&quot;title-common&quot;&gt;4. Nominee/s Documents&lt;/div&gt;
+        &lt;div class&#x3D;&quot;nominee-details-for-mobile-view&quot;&gt;
+          &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot; floatLabel&#x3D;&quot;always&quot;
+            style&#x3D;&quot;width: 100% !important;&quot;&gt;
+            &lt;mat-label&gt;Type of Document&lt;/mat-label&gt;
+            &lt;mat-select&gt;
+              &lt;mat-option value&#x3D;&quot;Aadhaar&quot;&gt;Aadhaar&lt;/mat-option&gt;
+              &lt;mat-option value&#x3D;&quot;PAN&quot;&gt;PAN&lt;/mat-option&gt;
+              &lt;mat-option value&#x3D;&quot;Voter ID&quot;&gt;Voter ID&lt;/mat-option&gt;
+              &lt;mat-option value&#x3D;&quot;Driving license&quot;&gt;Driving license &lt;/mat-option&gt;
+            &lt;/mat-select&gt;
+          &lt;/mat-form-field&gt;
+          &lt;button class&#x3D;&quot;upload-btn-for-mobile&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot;
+                alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;mat-radio-group class&#x3D;&quot;policyType_group radio-group kyc-btn&quot;&gt;
+          &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+              &lt;mat-radio-button value&#x3D;&quot;value&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span
+                  class&#x3D;&quot;forRadioLabel&quot;&gt;Aadhaar&lt;/span&gt;&lt;/mat-radio-button&gt;
+            &lt;/div&gt;
+            &amp;NonBreakingSpace;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+              &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                  class&#x3D;&quot;forRadioLabel&quot;&gt;PAN&lt;/span&gt;&lt;/mat-radio-button&gt;
+            &lt;/div&gt;
+            &amp;NonBreakingSpace;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+              &lt;mat-radio-button value&#x3D;&quot;cash&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                  class&#x3D;&quot;forRadioLabel&quot;&gt;Voter ID&lt;/span&gt;&lt;/mat-radio-button&gt;
+            &lt;/div&gt;
+            &amp;NonBreakingSpace;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+              &lt;mat-radio-button value&#x3D;&quot;cash&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                  class&#x3D;&quot;forRadioLabel&quot;&gt;Driving license&lt;/span&gt;&lt;/mat-radio-button&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/mat-radio-group&gt;
+        &lt;div class&#x3D;&quot;buttons&quot;&gt;
+          &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+          &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+            &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+            &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+            &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Aadhaar&lt;/span&gt;
+          &lt;/button&gt;
+          &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+                style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial; margin-left: -18px; margin-top: 24px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-12&quot; style&#x3D;&quot;float: initial;padding: 0px 16px; display: flex; gap: 16px;&quot;&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;next-button&quot; matTooltip&#x3D;&quot;Add new Sibiling&quot; matTooltipClass&#x3D;&quot;tooltipClass&quot;
+              matTooltipPosition&#x3D;&quot;below&quot; (click)&#x3D;&quot;addnewnomineeForm()&quot; style&#x3D;&quot;display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2px;
+                padding: 10px;&quot; id&#x3D;&quot;nominee_button&quot;&gt;
+              &lt;span style&#x3D;&quot;color: #444; font-family: Mulish; font-size: 15px;&quot;&gt;Add Nominee&lt;/span&gt; &lt;img
+                src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg&quot; /&gt;
+            &lt;/button&gt;
+            &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;next-button&quot; matTooltip&#x3D;&quot;Add new Sibiling&quot; matTooltipClass&#x3D;&quot;tooltipClass&quot;
+              matTooltipPosition&#x3D;&quot;below&quot; (click)&#x3D;&quot;addnewnomineeForm()&quot; style&#x3D;&quot;display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 2px;
+                padding: 10px;&quot; id&#x3D;&quot;nominee_button&quot;&gt;
+              &lt;span style&#x3D;&quot;color: #444; font-family: Mulish; font-size: 15px;&quot;&gt;Add one more document&lt;/span&gt; &lt;img
+                src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg&quot; /&gt;
+            &lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;fatca-section&quot;&gt;
+          &lt;div  class&#x3D;&quot;title-common&quot; style&#x3D;&quot;margin-bottom: 13px;&quot;&gt;5. FATCA/ CRS-Self Certification Form*&lt;/div&gt;
+          &lt;div class&#x3D;&quot;buttons&quot;&gt;
+            &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+            &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+              &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Photograph&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+                  style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;payment-section&quot;&gt;
+          &lt;div class&#x3D;&quot;title-common&quot;&gt;6. Payment Documents*&lt;/div&gt;
+          &lt;div id&#x3D;&quot;payment_heading&quot;&gt;*Only required if you’re payment is done.&lt;/div&gt;
+          &lt;mat-radio-group class&#x3D;&quot;policyType_group col-12 radio-group kyc-btn&quot;&gt;
+            &lt;div class&#x3D;&quot;col-8 policyType_radio&quot;&gt;
+              &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+                &lt;mat-radio-button value&#x3D;&quot;value&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span
+                    class&#x3D;&quot;forRadioLabel&quot;&gt;Cheque&lt;/span&gt;&lt;/mat-radio-button&gt;
+              &lt;/div&gt;
+              &amp;NonBreakingSpace;
+              &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+                &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                    class&#x3D;&quot;forRadioLabel&quot;&gt;Net Banking&lt;/span&gt;&lt;/mat-radio-button&gt;
+              &lt;/div&gt;
+              &amp;NonBreakingSpace;
+              &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+                &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                    class&#x3D;&quot;forRadioLabel&quot;&gt;Cash&lt;/span&gt;&lt;/mat-radio-button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/mat-radio-group&gt;
+          &lt;div class&#x3D;&quot;buttons&quot; id&#x3D;&quot;upload-btn-desktop-view&quot;&gt;
+            &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+            &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+              &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Cheque&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+                  style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;payment-details-for-mobile-view&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot; floatLabel&#x3D;&quot;always&quot;
+              style&#x3D;&quot;width: 100% !important;&quot;&gt;
+              &lt;mat-label&gt;Type of Document&lt;/mat-label&gt;
+              &lt;mat-select&gt;
+                &lt;mat-option value&#x3D;&quot;cheque&quot;&gt;Cheque&lt;/mat-option&gt;
+                &lt;mat-option value&#x3D;&quot;netbanking&quot;&gt;Net Banking&lt;/mat-option&gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+            &lt;button class&#x3D;&quot;upload-btn-for-mobile&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot;
+                  alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;line&quot;&gt;&lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;financial-section&quot;&gt;
+          &lt;div class&#x3D;&quot;title-common&quot;&gt;7. Financial / additional document upload*&lt;/div&gt;
+          &lt;div id&#x3D;&quot;payment_heading&quot;&gt;*Only required if you’re payment is done.&lt;/div&gt;
+          &lt;mat-radio-group class&#x3D;&quot;policyType_group col-12 radio-group kyc-btn&quot;&gt;
+            &lt;div class&#x3D;&quot;col-8 policyType_radio&quot;&gt;
+              &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+                &lt;mat-radio-button value&#x3D;&quot;value&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span
+                    class&#x3D;&quot;forRadioLabel&quot;&gt;PAN&lt;/span&gt;&lt;/mat-radio-button&gt;
+              &lt;/div&gt;
+              &amp;NonBreakingSpace;
+              &lt;div class&#x3D;&quot;card policyType_card radio-card&quot;&gt;
+                &lt;mat-radio-button value&#x3D;&quot;netbanking&quot; class&#x3D;&quot;radioButton&quot;&gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot;
+                    class&#x3D;&quot;forRadioLabel&quot;&gt;Form 60&lt;/span&gt;&lt;/mat-radio-button&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/mat-radio-group&gt;
+          &lt;div class&#x3D;&quot;buttons&quot;&gt;
+            &lt;button class&#x3D;&quot;preview-btn&quot;&gt;&lt;span class&#x3D;&quot;preview-btn-text&quot;&gt;Preview&lt;/span&gt;&lt;/button&gt;
+            &lt;button class&#x3D;&quot;upload-btn&quot;&gt;
+              &lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg&quot; alt&#x3D;&quot;&quot;&gt;&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload&quot;&gt;Upload&lt;/span&gt;
+              &lt;span class&#x3D;&quot;upload-file-type&quot;&gt;Photograph&lt;/span&gt;
+            &lt;/button&gt;
+            &lt;button class&#x3D;&quot;delete-btn&quot;&gt;&lt;span&gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg&quot; alt&#x3D;&quot;&quot;
+                  style&#x3D;&quot;height: 14px;&quot;&gt;&lt;/span&gt;&lt;/button&gt;
+          &lt;/div&gt;
+
+
+          &lt;div class&#x3D;&quot;footer-btns&quot;&gt;
+            &lt;button class&#x3D;&quot;submit-btn&quot;&gt;Submit&lt;/button&gt;
+            &lt;button class&#x3D;&quot;share-btn&quot;&gt;Share payment link&lt;/button&gt;
+          &lt;/div&gt;
+
+      &lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./document-upload.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.dialog-responsive {
+  max-width: &#x27;60vw&#x27;;
+  width: &#x27;100%&#x27;;
+}
+
+.circle {
+  width: 20px;
+  height: 20px;
+  background: red;
+  border-radius: 50px;
+}
+
+.cross {
+  float: right;
+  margin-top: -20px !important;
+  margin-bottom: 8px !important;
+  cursor: pointer;
+  font-size: 14px;
+  background: #f5f5f5;
+  border-radius: 51%;
+  padding: 0px 7px 0px 7px;
+}
+
+.custom-popup {
+  height: 80vh;
+  padding: 12px;
+  overflow-y: scroll;
+  overflow: scroll;
+  overflow-x: hidden !important;
+}
+
+.document-upload-title {
+  color: #444;
+  font-family: Mulish;
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: normal;
+}
+
+.document-upload-desc1 {
+  color: #444;
+  font-family: Mulish;
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: normal;
+}
+
+.document-upload-desc2 {
+  color: #444;
+  font-family: Mulish;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 300;
+  line-height: normal;
+}
+
+.header-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  flex: 2;
+}
+.header-button {
+  display: flex;
+  padding: 10px 16px;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  border-radius: 8px;
+  background: #f5f5f5;
+}
+.header-button &gt; span {
+  color: #444;
+  font-family: Mulish;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 14px;
+}
+.top-section {
+  display: flex;
+  justify-content: space-between;
+}
+
+.line {
+  background: #ddd;
+  width: 100%;
+  height: 0.5px;
+  margin: 16px 0px;
+}
+
+.title-common {
+  color: #444;
+  font-family: Mulish;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+}
+
+.buttons {
+  display: flex;
+  height: 56px;
+  /* padding: 17px 0; */
+  gap: 10px;
+  margin-bottom: -16px;
+}
+
+.photo-btn {
+  margin-top: 16px;
+}
+
+.kyc-btn {
+  margin: 24px 0;
+  margin-bottom: 12px;
+}
+
+.preview-btn {
+  color: #999;
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 8px;
+}
+
+.preview-btn-text {
+  font-family: Mulish;
+  font-size: 15px;
+  font-weight: 600;
+  color: #999;
+}
+
+.upload-btn {
+  border-radius: 8px;
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 5px;
+  padding: 10px;
+  border: 1.5px #dddddd dotted;
+}
+
+.delete-btn {
+  color: #999;
+  border-radius: 8px;
+  background: #fafafa;
+  padding: 10px;
+}
+
+.delete-btn-text {
+  font-family: Mulish;
+  font-size: 16px;
+  font-weight: 600;
+  color: #999;
+}
+
+.upload {
+  color: #999;
+  font-family: Mulish;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.upload-file-type {
+  color: #999;
+  font-family: Mulish;
+  font-size: 15px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 14px;
+}
+
+.upload-btn &gt; span &gt; img {
+  height: 12px;
+}
+
+.radio-group {
+  display: flex;
+  padding: 0px;
+  float: none !important;
+}
+
+.forRadioLabel {
+  font-size: 15px !important;
+  font-weight: 400;
+  font-family: &#x27;Mulish&#x27;;
+  color: #444444;
+}
+
+.policyType_radio {
+  padding-left: 0px;
+  padding-top: 0px;
+  display: flex;
+  float: none !important;
+  gap: 5px;
+}
+
+.policyType_card {
+  padding: 10px;
+  border-radius: 10px;
+}
+
+.card-topic {
+  padding-bottom: 12px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+.radio-card {
+  box-shadow: none;
+  border: 1px solid #ddd;
+  width: 175px;
+}
+.next-button {
+  background: #f5f5f5 !important;
+  border-radius: 10px !important;
+  letter-spacing: 0px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.address-text {
+  color: #444;
+  font-family: Mulish;
+  font-size: 15px;
+  font-weight: 400;
+}
+
+.address-text-container {
+  background-color: #ebfeec;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+/* The switch - the box around the slider */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 30px;
+  height: 17px;
+  margin: 0 10px;
+  margin-right: 15px;
+}
+
+/* Hide default HTML checkbox */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* The slider */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: &#x27;&#x27;;
+  height: 13px;
+  width: 13px;
+  left: 2px;
+  bottom: 2px;
+  background-color: white;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+input:checked + .slider {
+  background-color: #0bb68b;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #0bb68b;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(13px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.footer-btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.footer-btns .submit-btn {
+  border-radius: 8px;
+  background: #fb0;
+  color: #444;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 30px 6px 30px;
+}
+
+.footer-btns .share-btn {
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #444;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 6px 30px 6px 30px;
+}
+#payment_heading {
+  color: #444;
+  font-family: Mulish;
+  font-size: 16px;
+  font-weight: 300;
+  margin: 16px 0;
+}
+.mobile-view-header-btn {
+  display: none;
+}
+.kyc-details-for-mobile-view {
+  display: none !important;
+}
+.nominee-details-for-mobile-view {
+  display: none !important;
+}
+.current-address-for-mobile {
+  display: none !important;
+}
+.payment-details-for-mobile-view {
+  display: none !important;
+}
+#upload-btn-desktop-view {
+  display: flex !important;
+}
+@media only screen and (max-width: 600px) {
+  ::ng-deep .cdk-overlay-pane {
+    max-width: unset !important;
+  }
+  .dialog-responsive {
+    max-width: 100vw !important;
+    width: 100%;
+  }
+  .upload-btn {
+    width: 100%;
+  }
+  #upload-photo-btn {
+    display: none;
+  }
+  .delete-btn,
+  .preview-btn {
+    display: none;
+  }
+  #address-content {
+    color: #444;
+    font-family: Mulish;
+    font-size: 12px !important;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  .title-common {
+    color: #444;
+    font-family: Mulish;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+  }
+  .address-text {
+    color: #444;
+    font-family: Mulish;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+  }
+  #nominee_button {
+    padding: 8px !important;
+  }
+  #nominee_button img {
+    max-width: unset !important;
+  }
+  #payment_heading {
+    color: #444;
+    font-family: Mulish;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+  }
+  .footer-btns {
+    display: grid !important;
+  }
+  .top-section {
+    display: block;
+  }
+  .header-button {
+    display: none;
+  }
+  .mobile-view-header-btn {
+    display: flex;
+    padding: 13px 16px;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 4px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    background: #f5f5f5;
+  }
+  .mobile-view-header-btn span {
+    color: #444;
+    font-family: Mulish;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+  }
+  .policyType_radio {
+    display: none;
+  }
+  .kyc-details-for-mobile-view {
+    display: flex !important;
+    margin-bottom: -4rem;
+    margin-top: 15px;
+    gap: 15px;
+  }
+  .nominee-details-for-mobile-view {
+    display: flex !important;
+    margin-bottom: -2rem;
+    margin-top: 2rem;
+    gap: 15px;
+  }
+  .payment-details-for-mobile-view {
+    display: flex !important;
+    margin-bottom: -1rem;
+    margin-top: -15px;
+    gap: 15px;
+  }
+  .dialog-responsive {
+    max-width: 100vw !important;
+  }
+  .custom-popup {
+    max-width: unset !important;
+    overflow-x: hidden !important;
+    height: 90vh !important;
+    padding: 0px 3px 0px 2px !important;
+  }
+  .upload-btn-for-mobile {
+    border-radius: 8px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 5px;
+    padding: 10px;
+    border: 1.5px #dddddd dotted;
+    height: 48px;
+    width: 60px;
+  }
+  #add-doc-btn {
+    display: none;
+  }
+  .address-text-container {
+    width: 100% !important;
+    border-radius: 8px !important;
+    display: flex;
+  }
+  .switch {
+    vertical-align: middle;
+    margin-top: 15px;
+    margin-left: auto;
+  }
+  #upload-bank-btn {
+    display: none;
+  }
+  .current-address-for-mobile {
+    display: flex !important;
+    gap: 15px;
+    margin-top: -15px;
+  }
+  /* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+  ::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+    color: #fa0 !important;
+    opacity: 0.7;
+  }
+  /* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+  ::ng-deep .mat-form-field-label {
+    color: #999999 !important;
+    font-size: 14px !important;
+    font-family: &#x27;Mulish&#x27;;
+  }
+  mat-label {
+    color: #949494;
+  }
+  #upload-aadhar-button-desktop {
+    display: none !important;
+  }
+  .address-text-container {
+    margin-top: -8px !important;
+  }
+  .cross {
+    margin: auto !important;
+  }
+  #upload-btn-desktop-view {
+    display: none !important;
+  }
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-mdc-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: #ffbb00 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-mdc-radio-button.mat-accent.mat-radio-checked .mat-radio-outer-circle {
+  border-color: #ffbb00 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-dialog-container {
+  transform: none;
+  border-top: 9px solid #fb0 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label-content {
+  padding-left: 0px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-container {
+  display: none !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-container {
+  display: block !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-outer-circle {
+  border-width: 1px !important;
+  border-color: #dddddd !important;
+  display: block;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-checked .mat-radio-outer-circle {
+  /* border-width: 1px !important;
+    border-color: #dddddd !important; */
+  border-color: #ffbb00 !important;
+  display: block;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-mdc-radio-button.mat-accent .mat-radio-inner-circle {
+  background-color: #ffbb00 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-inner-circle {
+  display: block;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #ffbb00;
+}
+.life_type .forRadioLabel {
+  font-size: 18px !important;
+  font-weight: 400;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-label-content {
+  padding-left: 8px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow-wrapper {
+  width: max-content !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-label-wrapper {
+  top: -23px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-label {
+  top: 34px !important;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div>  <span class="material-icons cursor-pointer" class="cross" (click)="closeDialog()">X</span></div><div class="custom-popup">  <div class="top-section">    <button class="mobile-view-header-btn">      <span>Ask customer to upload</span>      <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload_vector.svg" alt=""></span>    </button>    <div class="header-section">      <div class="document-upload-title">Document Upload</div>      <div class="document-upload-desc1">        Please upload the below documents needed to fill the proposal form      </div>      <div class="document-upload-desc2">        Max file size is 2MB, supported files types are jpeg, jpg, pdf and png      </div>    </div>    <button class="header-button">      <span>Ask customer to upload</span>      <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload_vector.svg" alt=""></span>    </button>  </div>  <div class="line"></div>  <div class="photograph-section">    <div class="title-common">1. Photograph</div>    <div class="buttons photo-btn">      <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>      <button class="upload-btn">        <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>        <span class="upload">Upload</span>        <span class="upload-file-type">Photograph</span>      </button>      <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""            style="height: 14px;"></span></button>    </div>  </div>  <div class="line"></div>  <div class="kyc-section">    <div class="title-common">2. KYC documents</div>    <div class="kyc-details-for-mobile-view">      <mat-form-field appearance="outline" class="input-full-width" floatLabel="always" style="width: 100% !important;">        <mat-label>Type of Document</mat-label>        <mat-select>          <mat-option value="Aadhaar">Aadhaar</mat-option>          <mat-option value="PAN">PAN</mat-option>          <mat-option value="Voter ID">Voter ID</mat-option>          <mat-option value="Driving license">Driving license </mat-option>        </mat-select>      </mat-form-field>      <button class="upload-btn-for-mobile"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span></button>    </div>    <mat-radio-group class="policyType_group radio-group kyc-btn">      <div class="policyType_radio">        <div class="card policyType_card radio-card">          <mat-radio-button value="value" class="radioButton"><span              class="forRadioLabel">Aadhaar</span></mat-radio-button>        </div>        &NonBreakingSpace;        <div class="card policyType_card radio-card">          <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"              class="forRadioLabel">PAN</span></mat-radio-button>        </div>        &NonBreakingSpace;        <div class="card policyType_card radio-card">          <mat-radio-button value="cash" class="radioButton"><span style="white-space: pre-line;"              class="forRadioLabel">Voter ID</span></mat-radio-button>        </div>        &NonBreakingSpace;        <div class="card policyType_card radio-card">          <mat-radio-button value="cash" class="radioButton"><span style="white-space: pre-line;"              class="forRadioLabel">Driving license</span></mat-radio-button>        </div>      </div>    </mat-radio-group>    <div class="buttons" id="upload-aadhar-button-desktop">      <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>      <button class="upload-btn" id="upload-photo-btn">        <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>        <span class="upload">Upload</span>        <span class="upload-file-type">Photograph</span>      </button>      <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""            style="height: 14px;"></span></button>    </div>    <div class="row" style="float: initial; margin-left: -18px; margin-top: 24px;">      <div class="col-12" style="float: initial;padding: 0px 16px;" id="add-doc-btn">        <button type="button" class="next-button" matTooltip="Add new Sibiling" matTooltipClass="tooltipClass"          matTooltipPosition="below" (click)="addnewnomineeForm()" style="display: flex;            justify-content: space-between;            align-items: center;            gap: 2px;            padding: 10px;">          <span style="color: #444; font-family: Mulish; font-size: 15px;">Add one more document</span> <img            src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg" />        </button>      </div>    </div>    <div class="line"></div>    <div class="address-section">      <div class="title-common">3. Current Address Proof*</div>      <div style="color: #444;      font-family: Mulish;      font-size: 16px;      font-weight: 300;      margin: 16px 0;" id="address-content">*Only required if you’re current address different from permanent address      </div>      <div class="address-text-container"><span><label class="switch">            <input type="checkbox">            <span class="slider round"></span>          </label></span><span class="address-text">Current address is different from the permanent address</span></div>      <mat-radio-group class="policyType_group col-12 radio-group kyc-btn">        <div class="col-8 policyType_radio">          <div class="card policyType_card radio-card">            <mat-radio-button value="value" class="radioButton"><span class="forRadioLabel">Bank                Statement</span></mat-radio-button>          </div>          &NonBreakingSpace;          <div class="card policyType_card radio-card">            <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"                class="forRadioLabel">Passport</span></mat-radio-button>          </div>        </div>      </mat-radio-group>      <div class="buttons" id="upload-bank-btn">        <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>        <button class="upload-btn">          <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>          <span class="upload">Upload</span>          <span class="upload-file-type">Bank Statement</span>        </button>        <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""              style="height: 14px;"></span></button>      </div>      <div class="current-address-for-mobile">        <mat-form-field appearance="outline" class="input-full-width" floatLabel="always"          style="width: 100% !important;">          <mat-label>Type of Document</mat-label>          <mat-select>            <mat-option value="bankStatement">Bank Statement</mat-option>            <mat-option value="passport">Passport</mat-option>          </mat-select>        </mat-form-field>        <button class="upload-btn-for-mobile"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg"              alt=""></span></button>      </div>      <div class="line"></div>      <div class="nominee-section">        <div class="title-common">4. Nominee/s Documents</div>        <div class="nominee-details-for-mobile-view">          <mat-form-field appearance="outline" class="input-full-width" floatLabel="always"            style="width: 100% !important;">            <mat-label>Type of Document</mat-label>            <mat-select>              <mat-option value="Aadhaar">Aadhaar</mat-option>              <mat-option value="PAN">PAN</mat-option>              <mat-option value="Voter ID">Voter ID</mat-option>              <mat-option value="Driving license">Driving license </mat-option>            </mat-select>          </mat-form-field>          <button class="upload-btn-for-mobile"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg"                alt=""></span></button>        </div>        <mat-radio-group class="policyType_group radio-group kyc-btn">          <div class="policyType_radio">            <div class="card policyType_card radio-card">              <mat-radio-button value="value" class="radioButton"><span                  class="forRadioLabel">Aadhaar</span></mat-radio-button>            </div>            &NonBreakingSpace;            <div class="card policyType_card radio-card">              <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"                  class="forRadioLabel">PAN</span></mat-radio-button>            </div>            &NonBreakingSpace;            <div class="card policyType_card radio-card">              <mat-radio-button value="cash" class="radioButton"><span style="white-space: pre-line;"                  class="forRadioLabel">Voter ID</span></mat-radio-button>            </div>            &NonBreakingSpace;            <div class="card policyType_card radio-card">              <mat-radio-button value="cash" class="radioButton"><span style="white-space: pre-line;"                  class="forRadioLabel">Driving license</span></mat-radio-button>            </div>          </div>        </mat-radio-group>        <div class="buttons">          <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>          <button class="upload-btn">            <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>            <span class="upload">Upload</span>            <span class="upload-file-type">Aadhaar</span>          </button>          <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""                style="height: 14px;"></span></button>        </div>        <div class="row" style="float: initial; margin-left: -18px; margin-top: 24px;">          <div class="col-12" style="float: initial;padding: 0px 16px; display: flex; gap: 16px;">            <button type="button" class="next-button" matTooltip="Add new Sibiling" matTooltipClass="tooltipClass"              matTooltipPosition="below" (click)="addnewnomineeForm()" style="display: flex;                justify-content: space-between;                align-items: center;                gap: 2px;                padding: 10px;" id="nominee_button">              <span style="color: #444; font-family: Mulish; font-size: 15px;">Add Nominee</span> <img                src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg" />            </button>            <button type="button" class="next-button" matTooltip="Add new Sibiling" matTooltipClass="tooltipClass"              matTooltipPosition="below" (click)="addnewnomineeForm()" style="display: flex;                justify-content: space-between;                align-items: center;                gap: 2px;                padding: 10px;" id="nominee_button">              <span style="color: #444; font-family: Mulish; font-size: 15px;">Add one more document</span> <img                src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/plus_icon.svg" />            </button>          </div>        </div>        <div class="line"></div>        <div class="fatca-section">          <div  class="title-common" style="margin-bottom: 13px;">5. FATCA/ CRS-Self Certification Form*</div>          <div class="buttons">            <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>            <button class="upload-btn">              <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>              <span class="upload">Upload</span>              <span class="upload-file-type">Photograph</span>            </button>            <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""                  style="height: 14px;"></span></button>          </div>        </div>        <div class="line"></div>        <div class="payment-section">          <div class="title-common">6. Payment Documents*</div>          <div id="payment_heading">*Only required if you’re payment is done.</div>          <mat-radio-group class="policyType_group col-12 radio-group kyc-btn">            <div class="col-8 policyType_radio">              <div class="card policyType_card radio-card">                <mat-radio-button value="value" class="radioButton"><span                    class="forRadioLabel">Cheque</span></mat-radio-button>              </div>              &NonBreakingSpace;              <div class="card policyType_card radio-card">                <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"                    class="forRadioLabel">Net Banking</span></mat-radio-button>              </div>              &NonBreakingSpace;              <div class="card policyType_card radio-card">                <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"                    class="forRadioLabel">Cash</span></mat-radio-button>              </div>            </div>          </mat-radio-group>          <div class="buttons" id="upload-btn-desktop-view">            <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>            <button class="upload-btn">              <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>              <span class="upload">Upload</span>              <span class="upload-file-type">Cheque</span>            </button>            <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""                  style="height: 14px;"></span></button>          </div>          <div class="payment-details-for-mobile-view">            <mat-form-field appearance="outline" class="input-full-width" floatLabel="always"              style="width: 100% !important;">              <mat-label>Type of Document</mat-label>              <mat-select>                <mat-option value="cheque">Cheque</mat-option>                <mat-option value="netbanking">Net Banking</mat-option>              </mat-select>            </mat-form-field>            <button class="upload-btn-for-mobile"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg"                  alt=""></span></button>          </div>        </div>        <div class="line"></div>        <div class="financial-section">          <div class="title-common">7. Financial / additional document upload*</div>          <div id="payment_heading">*Only required if you’re payment is done.</div>          <mat-radio-group class="policyType_group col-12 radio-group kyc-btn">            <div class="col-8 policyType_radio">              <div class="card policyType_card radio-card">                <mat-radio-button value="value" class="radioButton"><span                    class="forRadioLabel">PAN</span></mat-radio-button>              </div>              &NonBreakingSpace;              <div class="card policyType_card radio-card">                <mat-radio-button value="netbanking" class="radioButton"><span style="white-space: pre-line;"                    class="forRadioLabel">Form 60</span></mat-radio-button>              </div>            </div>          </mat-radio-group>          <div class="buttons">            <button class="preview-btn"><span class="preview-btn-text">Preview</span></button>            <button class="upload-btn">              <span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/upload.svg" alt=""></span>              <span class="upload">Upload</span>              <span class="upload-file-type">Photograph</span>            </button>            <button class="delete-btn"><span><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/delete.svg" alt=""                  style="height: 14px;"></span></button>          </div>          <div class="footer-btns">            <button class="submit-btn">Submit</button>            <button class="share-btn">Share payment link</button>          </div>      </div></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'DocumentUploadComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'DocumentUploadComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

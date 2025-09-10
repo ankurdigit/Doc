@@ -1,0 +1,2691 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  FamilyInsuranceDetailsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/family-insurance-details/family-insurance-details.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-family-insurance-details</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./family-insurance-details.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./family-insurance-details.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#displayFnFamilyRole" >displayFnFamilyRole</a>
+                            </li>
+                            <li>
+                                <a href="#displayFnInsurer" >displayFnInsurer</a>
+                            </li>
+                            <li>
+                                <a href="#insuredDropDownValues" >insuredDropDownValues</a>
+                            </li>
+                            <li>
+                                <a href="#minDate" >minDate</a>
+                            </li>
+                            <li>
+                                <a href="#NumberEighteen" >NumberEighteen</a>
+                            </li>
+                            <li>
+                                <a href="#numberHundredTwenty" >numberHundredTwenty</a>
+                            </li>
+                            <li>
+                                <a href="#numberHundreed" >numberHundreed</a>
+                            </li>
+                            <li>
+                                <a href="#numberZero" >numberZero</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#shared" >shared</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validationService" >validationService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addNewInsuranceMember" >addNewInsuranceMember</a>
+                            </li>
+                            <li>
+                                <a href="#applyFilterFamilyRoleLifeAssured" >applyFilterFamilyRoleLifeAssured</a>
+                            </li>
+                            <li>
+                                <a href="#applyFilterInsurer" >applyFilterInsurer</a>
+                            </li>
+                            <li>
+                                <a href="#checkdob" >checkdob</a>
+                            </li>
+                            <li>
+                                <a href="#familyDetailsPreFill" >familyDetailsPreFill</a>
+                            </li>
+                            <li>
+                                <a href="#isPersonRelationpolicyExist" >isPersonRelationpolicyExist</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onOptionSelected" >onOptionSelected</a>
+                            </li>
+                            <li>
+                                <a href="#preventCopyPaste" >preventCopyPaste</a>
+                            </li>
+                            <li>
+                                <a href="#removeInsuranceMember" >removeInsuranceMember</a>
+                            </li>
+                            <li>
+                                <a href="#validateAge" >validateAge</a>
+                            </li>
+                            <li>
+                                <a href="#validateFamilyInsurer" >validateFamilyInsurer</a>
+                            </li>
+                            <li>
+                                <a href="#validateFamilyRelationship" >validateFamilyRelationship</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(validationService: <a href="../injectables/ValidationService.html" target="_self">ValidationService</a>, shared: <a href="../injectables/SharedserviceService.html" target="_self">SharedserviceService</a>, cdr: ChangeDetectorRef)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:22</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>validationService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shared</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>cdr</td>
+                                                  
+                                                        <td>
+                                                                    <code>ChangeDetectorRef</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addNewInsuranceMember"></a>
+                    <span class="name">
+                        <span ><b>addNewInsuranceMember</b></span>
+                        <a href="#addNewInsuranceMember"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addNewInsuranceMember()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="32"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyFilterFamilyRoleLifeAssured"></a>
+                    <span class="name">
+                        <span ><b>applyFilterFamilyRoleLifeAssured</b></span>
+                        <a href="#applyFilterFamilyRoleLifeAssured"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>applyFilterFamilyRoleLifeAssured(evt: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, i: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="59"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>evt</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applyFilterInsurer"></a>
+                    <span class="name">
+                        <span ><b>applyFilterInsurer</b></span>
+                        <a href="#applyFilterInsurer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>applyFilterInsurer(evt: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="130"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:130</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>evt</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkdob"></a>
+                    <span class="name">
+                        <span ><b>checkdob</b></span>
+                        <a href="#checkdob"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkdob(index: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="177"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:177</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="familyDetailsPreFill"></a>
+                    <span class="name">
+                        <span ><b>familyDetailsPreFill</b></span>
+                        <a href="#familyDetailsPreFill"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>familyDetailsPreFill(i: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, evt: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="190"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:190</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>evt</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isPersonRelationpolicyExist"></a>
+                    <span class="name">
+                        <span ><b>isPersonRelationpolicyExist</b></span>
+                        <a href="#isPersonRelationpolicyExist"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isPersonRelationpolicyExist(selectedValue: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, i: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="241"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:241</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>selectedValue</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="30"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onOptionSelected"></a>
+                    <span class="name">
+                        <span ><b>onOptionSelected</b></span>
+                        <a href="#onOptionSelected"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onOptionSelected(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, i: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="236"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:236</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="preventCopyPaste"></a>
+                    <span class="name">
+                        <span ><b>preventCopyPaste</b></span>
+                        <a href="#preventCopyPaste"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>preventCopyPaste(event: ClipboardEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="102"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:102</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>ClipboardEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeInsuranceMember"></a>
+                    <span class="name">
+                        <span ><b>removeInsuranceMember</b></span>
+                        <a href="#removeInsuranceMember"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeInsuranceMember(index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="99"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:99</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateAge"></a>
+                    <span class="name">
+                        <span ><b>validateAge</b></span>
+                        <a href="#validateAge"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validateAge(evt: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, index: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="86"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:86</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>evt</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>index</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateFamilyInsurer"></a>
+                    <span class="name">
+                        <span ><b>validateFamilyInsurer</b></span>
+                        <a href="#validateFamilyInsurer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validateFamilyInsurer(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, i: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="152"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:152</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateFamilyRelationship"></a>
+                    <span class="name">
+                        <span ><b>validateFamilyRelationship</b></span>
+                        <a href="#validateFamilyRelationship"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validateFamilyRelationship(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, i: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank">number</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="106"
+                                    class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:106</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>i</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayFnFamilyRole"></a>
+                    <span class="name">
+                        <span ><b>displayFnFamilyRole</b></span>
+                        <a href="#displayFnFamilyRole"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="75" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:75</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="displayFnInsurer"></a>
+                    <span class="name">
+                        <span ><b>displayFnInsurer</b></span>
+                        <a href="#displayFnInsurer"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>() &#x3D;&gt; {...}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="144" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:144</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="insuredDropDownValues"></a>
+                    <span class="name">
+                        <span ><b>insuredDropDownValues</b></span>
+                        <a href="#insuredDropDownValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[{ label: &#x27;Go digit&#x27;, value: &#x27;Go digit&#x27; }]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="minDate"></a>
+                    <span class="name">
+                        <span ><b>minDate</b></span>
+                        <a href="#minDate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Date(new Date().getFullYear() - 120, 0, 1)</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="NumberEighteen"></a>
+                    <span class="name">
+                        <span ><b>NumberEighteen</b></span>
+                        <a href="#NumberEighteen"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>18</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberHundredTwenty"></a>
+                    <span class="name">
+                        <span ><b>numberHundredTwenty</b></span>
+                        <a href="#numberHundredTwenty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>120</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberHundreed"></a>
+                    <span class="name">
+                        <span ><b>numberHundreed</b></span>
+                        <a href="#numberHundreed"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>100</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberZero"></a>
+                    <span class="name">
+                        <span ><b>numberZero</b></span>
+                        <a href="#numberZero"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shared"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>shared</b></span>
+                        <a href="#shared"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validationService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validationService</b></span>
+                        <a href="#validationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/retail-life/family-insurance-details/family-insurance-details.component.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { ChangeDetectorRef, Component, OnInit } from &#x27;@angular/core&#x27;;
+import { ValidationService } from &#x27;../shared/validation.service&#x27;;
+import { SharedserviceService } from &#x27;../shared/sharedservice.service&#x27;;
+// import {
+//   MatBottomSheet,
+//   MatBottomSheetRef
+// } from &#x27;@angular/material/bottom-sheet&#x27;;
+// import { ErrorBottomSheetComponent } from &#x27;../modal/error-bottom-sheet/error-bottom-sheet.component&#x27;;
+import { filter } from &#x27;rxjs&#x27;;
+
+@Component({
+  selector: &#x27;app-family-insurance-details&#x27;,
+  templateUrl: &#x27;./family-insurance-details.component.html&#x27;,
+  styleUrls: [&#x27;./family-insurance-details.component.css&#x27;]
+})
+export class FamilyInsuranceDetailsComponent implements OnInit {
+  insuredDropDownValues: any &#x3D; [{ label: &#x27;Go digit&#x27;, value: &#x27;Go digit&#x27; }];
+  numberZero: any &#x3D; 0;
+  numberHundredTwenty: any &#x3D; 120;
+  minDate &#x3D; new Date(new Date().getFullYear() - 120, 0, 1);
+  NumberEighteen: any &#x3D; 18;
+  numberHundreed: any &#x3D; 100;
+  constructor(
+    public validationService: ValidationService,
+    public shared: SharedserviceService,
+    private cdr : ChangeDetectorRef
+    // private matBottomSheet: MatBottomSheet
+  ) {}
+
+  ngOnInit(): void {}
+
+  addNewInsuranceMember() {
+    const lastInsuranceMember &#x3D; this.validationService.familyInsuranceDetailsLA[
+      this.validationService.familyInsuranceDetailsLA.length - 1
+    ];
+
+    if (
+      lastInsuranceMember &amp;&amp;
+      (!lastInsuranceMember.relationShip ||
+        !lastInsuranceMember.policyNumber ||
+        !lastInsuranceMember.insurer ||
+        !lastInsuranceMember.sumAssured)
+    ) {
+      this.validationService.openSnackBar(
+        &#x27;Please enter all Family Member Insurance details&#x27;,
+        &#x27;Close&#x27;
+      );
+    } else {
+      this.validationService.familyInsuranceDetailsLA.push({
+        name: &#x27;&#x27;,
+        relationShip: &#x27;&#x27;,
+        age: &#x27;&#x27;,
+        policyNumber: &#x27;&#x27;,
+        insurer: &#x27;&#x27;,
+        sumAssured: &#x27;&#x27;
+      });
+    }
+  }
+  applyFilterFamilyRoleLifeAssured(evt: string, i: any) {
+    let event &#x3D; evt;
+    evt &#x3D; evt + &#x27;&#x27;;
+    if (!evt)
+      this.shared.familyInsuranceDetailsRelationshiplist &#x3D; this.shared.allFamilyInsuranceRelationship;
+    else {
+      this.shared.familyInsuranceDetailsRelationshiplist &#x3D; this.shared.allFamilyInsuranceRelationship.filter(
+        (item: any) &#x3D;&gt;
+          item.value + &#x27;&#x27; &#x3D;&#x3D;&#x3D; evt ||
+          item[&#x27;label&#x27;].toLocaleLowerCase().indexOf(evt.toLocaleLowerCase()) &gt;&#x3D;
+            0
+      );
+    }
+    this.familyDetailsPreFill(i, event);
+  }
+
+  displayFnFamilyRole &#x3D; (key: any) &#x3D;&gt; {
+    let selection &#x3D; this.shared.allFamilyInsuranceRelationship.find(
+      (e: any) &#x3D;&gt; {
+        return e.value &#x3D;&#x3D;&#x3D; key;
+      }
+    );
+    if (selection) {
+      return selection.label;
+    }
+  };
+
+  validateAge(evt: any, index: number) {
+    if (evt.target.value) {
+      if (Number(evt.target.value) &lt;&#x3D; this.numberZero) {
+        this.shared.notifyAndReturnFalse(&#x27;Age cannot be negative or zero&#x27;);
+        this.validationService.familyInsuranceDetailsLA[index].age &#x3D; &#x27;&#x27;;
+      }
+      if (Number(evt.target.value) &gt; this.numberHundredTwenty) {
+        this.shared.notifyAndReturnFalse(&#x27;Age cannot be greater than 120&#x27;);
+        this.validationService.familyInsuranceDetailsLA[index].age &#x3D; &#x27;&#x27;;
+      }
+    }
+  }
+
+  removeInsuranceMember(index: number) {
+    this.validationService.familyInsuranceDetailsLA.splice(index, 1);
+  }
+  preventCopyPaste(event: ClipboardEvent) {
+    event.preventDefault();
+  }
+
+  validateFamilyRelationship(event: any, i: number) {
+    if (
+      !this.shared.checkIfValueIsEmpty(
+        this.validationService.familyInsuranceDetailsLA[i].relationShip
+      )
+    ) {
+      let valueFilter: any &#x3D; this.shared.allFamilyInsuranceRelationship.filter(
+        (item: any) &#x3D;&gt;
+          item.label.toLowerCase() &#x3D;&#x3D;&#x3D; event.target.value.toLowerCase()
+      );
+      if (this.shared.checkIfValueIsEmpty(valueFilter)) {
+        this.validationService.familyInsuranceDetailsLA[i].relationShip &#x3D; &#x27;&#x27;;
+        this.shared.emptyToastNotifications();
+        let notification &#x3D; {
+          type: &#x27;warning&#x27;,
+          message: &#x27;Please select valid Relationship&#x27;
+        };
+        this.shared.setToastrNotifications(notification);
+      } else {
+        this.validationService.familyInsuranceDetailsLA[i].relationShip &#x3D;
+          valueFilter[0].value;
+      }
+    }
+  }
+  applyFilterInsurer(evt: any) {
+    let value &#x3D; evt + &#x27;&#x27;;
+    if (!value)
+      this.shared.insuranceprovidervalueLA &#x3D; this.shared.insuranceprovidervalue;
+    else {
+      this.shared.insuranceprovidervalueLA &#x3D; this.shared.insuranceprovidervalue.filter(
+        (item: any) &#x3D;&gt;
+          item.value + &#x27;&#x27; &#x3D;&#x3D;&#x3D; value ||
+          item[&#x27;label&#x27;]
+            .toLocaleLowerCase()
+            .indexOf(value.toLocaleLowerCase()) &gt;&#x3D; 0
+      );
+    }
+  }
+  displayFnInsurer &#x3D; (key: any) &#x3D;&gt; {
+    let selection &#x3D; this.shared.insuranceprovidervalue.find((e: any) &#x3D;&gt; {
+      return e.value &#x3D;&#x3D;&#x3D; key;
+    });
+    if (selection) {
+      return selection.label;
+    }
+  };
+  validateFamilyInsurer(event: any, i: number) {
+    if (
+      !this.shared.checkIfValueIsEmpty(
+        this.validationService.familyInsuranceDetailsLA[i].insurer
+      )
+    ) {
+      let valueFilter: any &#x3D; this.shared.insuranceprovidervalue.filter(
+        (item: any) &#x3D;&gt;
+          item.label.toLowerCase() &#x3D;&#x3D;&#x3D; event.target.value.toLowerCase()
+      );
+      if (this.shared.checkIfValueIsEmpty(valueFilter)) {
+        this.validationService.familyInsuranceDetailsLA[i].insurer &#x3D; &#x27;&#x27;;
+        this.shared.emptyToastNotifications();
+        let notification &#x3D; {
+          type: &#x27;warning&#x27;,
+          message: &#x27;Please select valid Insurer&#x27;
+        };
+        this.shared.setToastrNotifications(notification);
+      } else {
+        this.validationService.familyInsuranceDetailsLA[i].insurer &#x3D;
+          valueFilter[0].value;
+      }
+    }
+  }
+
+  checkdob(index: any): void {
+    const currentDate &#x3D; new Date();
+    currentDate.setHours(0, 0, 0, 0);
+    const minDate &#x3D; new Date(new Date().getFullYear() - 120, 0, 1);
+    if (!this.shared.checkIfValueIsEmpty(this.validationService.familyInsuranceDetailsLA) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(this.validationService.familyInsuranceDetailsLA[index]) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(this.validationService.familyInsuranceDetailsLA[index].age) &amp;&amp;
+      (this.validationService.familyInsuranceDetailsLA[index].age &gt; currentDate || this.validationService.familyInsuranceDetailsLA[index].age &lt; minDate)) {
+      this.shared.notifyAndReturnFalse(&quot;Date of Birth cannot be a future Date&quot;, &#x27;warning&#x27;);
+      this.validationService.familyInsuranceDetailsLA[index].age &#x3D; null;
+    }
+  }
+
+  familyDetailsPreFill(i: any, evt: any) {
+    if (
+      (this.shared.isLaMinor ||
+      this.shared.isStudentOrHouseWise(&#x27;La&#x27;) ||
+      this.shared.isStudentOrHouseWise(&#x27;laTwo&#x27;)) &amp;&amp; !this.shared.checkIfValueIsEmpty(evt)
+    ) {
+      let label &#x3D; this.shared.familyInsuranceDetailsRelationshiplist.filter(
+        (data: any) &#x3D;&gt; data.label &#x3D;&#x3D;&#x3D; evt
+      )[0]?.label;
+        let persondetailsData &#x3D; this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27; ? this.shared.personalDetails.lifeassuredpersonalDetails : this.shared.personalDetails.lifeassuredtwopersonalDetails;
+      if (
+        label &amp;&amp;
+        (label.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;father&#x27; ||
+          label.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;spouse&#x27; ||
+          label.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;husband&#x27;) &amp;&amp;
+        !this.shared.checkIfValueIsEmpty(
+          persondetailsData.relationshipType
+        ) &amp;&amp;
+        (label.toLowerCase() &#x3D;&#x3D;&#x3D;
+        persondetailsData.relationshipType.toLowerCase() ||
+          (persondetailsData.relationshipType.toLowerCase() &#x3D;&#x3D;&#x3D;
+            &#x27;spouse&#x27; &amp;&amp;
+            label.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;husband&#x27;))
+      ) {
+      
+        let fatherName &#x3D;&quot;&quot;;
+        fatherName &#x3D; this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27;
+            ? this.shared.personalDetails.lifeassuredpersonalDetails.fatherName
+            : this.shared.personalDetails.lifeassuredtwopersonalDetails
+                .fatherName;
+              if (!this.shared.checkIfValueIsEmpty(fatherName)) {
+                this.validationService.familyInsuranceDetailsLA[i].name &#x3D; fatherName;
+              }
+      } else if (label &amp;&amp; label.toLowerCase() &#x3D;&#x3D;&#x3D; &#x27;mother&#x27;) {
+        let motherName &#x3D;&quot;&quot;;
+        motherName &#x3D;  this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27;
+            ? this.shared.personalDetails.lifeassuredpersonalDetails.motherName
+            : this.shared.personalDetails.lifeassuredtwopersonalDetails
+                .motherName;
+                if (!this.shared.checkIfValueIsEmpty(motherName)) {
+                  this.validationService.familyInsuranceDetailsLA[i].name &#x3D; motherName;
+                }
+      }
+    }
+  }
+
+onOptionSelected(event: any , i: any) {
+    const selectedValue &#x3D; event.option.value;
+    this.isPersonRelationpolicyExist(selectedValue, event, i);
+  }
+
+  isPersonRelationpolicyExist(selectedValue: any , event:any, i: any) {
+    let relationExist &#x3D; this.validationService.familyInsuranceDetailsLA.filter((item: any) &#x3D;&gt; item.relationShip &#x3D;&#x3D;&#x3D; selectedValue);
+    if(!this.shared.checkIfValueIsEmpty(relationExist) &amp;&amp; relationExist.length &gt; 1) {
+      this.shared.notifyAndReturnFalse(&#x27;This relationship already exists.&#x27;);
+      this.validationService.familyInsuranceDetailsLA[i].relationShip &#x3D; &#x27;&#x27;;
+      event.option.value &#x3D; &#x27;&#x27;;
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div class&#x3D;&quot;container gap pr-0&quot;&gt;
+  &lt;div
+    style&#x3D;&quot;margin-top: 20px;&quot;
+    class&#x3D;&quot;table-container&quot;
+    id&#x3D;&quot;familyDetail&quot;
+    (click)&#x3D;&quot;shared.inProgressSection(&#x27;familyDetail&#x27;)&quot;
+  &gt;
+    &lt;div class&#x3D;&quot;family-insurance-header m-heading&quot;&gt;
+      Insurance Details of Family Members &lt;span *ngIf&#x3D;&quot;shared.isLaMinorSumAssuredGreaterthanFiftylakhs || !shared.isLaMinor&quot;&gt; (Mandatory if
+      &lt;span style&#x3D;&quot;font-size: 20px;&quot;&gt;
+        {{
+          shared.toTitleCase(
+            shared.personalDetails.lifeassuredpersonalDetails.firstName
+          )
+        }}
+        {{
+          shared.toTitleCase(
+            shared.personalDetails.lifeassuredpersonalDetails.middleName
+          )
+        }}
+        {{
+          shared.toTitleCase(
+            shared.personalDetails.lifeassuredpersonalDetails.lastName
+          )
+        }}
+      &lt;/span&gt;
+      is a Minor/Student/Housewife)
+      &lt;/span&gt;
+    &lt;/div&gt;
+
+    
+    &lt;div class&#x3D;&quot;col-lg-12 alert-box&quot;&gt;
+      &lt;img
+        src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/alert.svg&quot;
+        alt&#x3D;&quot;&quot;
+        style&#x3D;&quot;height: 22px;&quot;
+      /&gt;
+      &lt;span class&#x3D;&quot;m-sub-heading&quot;
+        &gt;These details are collected by us to assess the risks in providing
+        coverage as well as to prevent any fraudulent activities&lt;/span
+      &gt;
+    &lt;/div&gt;
+    &lt;div
+      *ngFor&#x3D;&quot;
+        let familyInsurance of validationService.familyInsuranceDetailsLA;
+        let j &#x3D; index;
+        let i &#x3D; index
+      &quot;
+    &gt;
+      &lt;button
+        style&#x3D;&quot;background: transparent;border-radius: 8px;float: right;&quot;
+        *ngIf&#x3D;&quot;validationService.familyInsuranceDetailsLA.length &gt; 1 &amp;&amp; j !&#x3D; 0&quot;
+      &gt;
+        &lt;img
+          style&#x3D;&quot;cursor: pointer;height: 18px;&quot;
+          src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/color-delete.svg&quot;
+          alt&#x3D;&quot;Delete image&quot;
+          (click)&#x3D;&quot;removeInsuranceMember(j)&quot;
+        /&gt;
+      &lt;/button&gt;
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;col-lg-12 pb-0 mt-10&quot;&gt;
+          &lt;h3 class&#x3D;&quot;m-sub-heading&quot; style&#x3D;&quot;color: #444;&quot;&gt;
+            Family Member {{ j + 1 }} Details
+          &lt;/h3&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;col-lg-12 px-0 pt-0 m-pb&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Name&lt;/mat-label&gt;
+              &lt;input
+                maxlength&#x3D;&quot;150&quot;
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                placeholder&#x3D;&quot;Name&quot;
+                name&#x3D;&quot;name{{ j }}&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.name&quot;
+                id&#x3D;&quot;name&quot;
+                #name{{j}}&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;validationService.allowLettersAndSpacesOnly($event)&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                [required]&#x3D;&quot;
+                (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                 &quot;
+                (paste)&#x3D;&quot;preventCopyPaste($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Relationship&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                appUppercase
+                name&#x3D;&quot;relationShipInsurance{{ j }}&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.relationShip&quot;
+                #relationShip&#x3D;&quot;ngModel&quot;
+                id&#x3D;&quot;relationShip&quot;
+                [matAutocomplete]&#x3D;&quot;auto&quot;
+                (ngModelChange)&#x3D;&quot;applyFilterFamilyRoleLifeAssured($event, j)&quot;
+                (blur)&#x3D;&quot;validateFamilyRelationship($event, i)&quot;
+                (focus)&#x3D;&quot;
+                  applyFilterFamilyRoleLifeAssured($event.target.value, j)
+                &quot;
+                (keydown.enter)&#x3D;&quot;$event.preventDefault()&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                 [required]&#x3D;&quot;
+                 (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                 (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                &quot;
+              /&gt;
+              &lt;!-- (selectionChange)&#x3D;&quot;onSelect($event.value, j)&quot; --&gt;
+              &lt;!-- &lt;mat-icon matSuffix class&#x3D;&quot;dropdownArrow&quot;&gt;keyboard_arrow_down&lt;/mat-icon&gt; --&gt;
+              &lt;mat-autocomplete
+                autoActiveFirstOption
+                #auto&#x3D;&quot;matAutocomplete&quot;
+                [displayWith]&#x3D;&quot;displayFnFamilyRole&quot;
+                (optionSelected)&#x3D;&quot;onOptionSelected($event, j)&quot;
+              &gt;
+                &lt;mat-option
+                  *ngFor&#x3D;&quot;
+                    let data of shared.familyInsuranceDetailsRelationshiplist
+                  &quot;
+                  [value]&#x3D;&quot;data.value&quot;
+                  &gt;{{ data.label }}&lt;/mat-option
+                &gt;
+              &lt;/mat-autocomplete&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;!-- &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Age&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                placeholder&#x3D;&quot;Age&quot;
+                name&#x3D;&quot;age{{ j }}&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.age&quot;
+                id&#x3D;&quot;age&quot;
+                #age{{j}}&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event, false)&quot;
+                maxlength&#x3D;&quot;3&quot;
+                (blur)&#x3D;&quot;validateAge($event, j)&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                [required]&#x3D;&quot;shared.isMandatoryField&quot;
+              /&gt;
+            &lt;/mat-form-field&gt; --&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width dobIcon&quot;&gt;
+              &lt;mat-label&gt;Date Of Birth&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                class&#x3D;&quot;date-input&quot;
+                [matDatepicker]&#x3D;&quot;picker&quot;
+                (dblclick)&#x3D;&quot;picker.open()&quot;
+                name&#x3D;&quot;age{{ j }}&quot;
+                [matDatepickerFilter]&#x3D;&quot;disableFutureDate&quot;
+                placeholder&#x3D;&quot;DD-MMM-YYYY&quot;
+                (keypress)&#x3D;&quot;shared.allowNumberAndAlphabets($event, true)&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.age&quot;
+                id&#x3D;&quot;age&quot;
+                #age{{j}}&#x3D;&quot;ngModel&quot;
+                [min]&#x3D;&quot;minDate&quot;
+                [max]&#x3D;&quot;shared.getToday&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                [required]&#x3D;&quot;
+                (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                &quot;
+                (keyup)&#x3D;&quot;shared.dateDivisionFormat($event)&quot;
+                (blur)&#x3D;&quot;validationService.isValidDateFormat($event)&quot;
+                (dateChange)&#x3D;&quot;checkdob(j)&quot;
+              /&gt;
+              &lt;mat-datepicker-toggle matSuffix [for]&#x3D;&quot;picker&quot;&gt;
+                &lt;img
+                  src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/date_picker_icon.svg&quot;
+                  style&#x3D;&quot;width: 16px;&quot;
+                  matDatepickerToggleIcon
+                /&gt;
+              &lt;/mat-datepicker-toggle&gt;
+              &lt;mat-datepicker #picker&gt;&lt;/mat-datepicker&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;row&quot;&gt;
+        &lt;div class&#x3D;&quot;col-lg-12 px-0 m-pt&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Insurer&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                name&#x3D;&quot;insurer{{ j }}&quot;
+                #insurer{{j}}&#x3D;&quot;ngModel&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.insurer&quot;
+                id&#x3D;&quot;insurer&quot;
+                (ngModelChange)&#x3D;&quot;applyFilterInsurer($event)&quot;
+                [matAutocomplete]&#x3D;&quot;InsurerAutoComplete&quot;
+                (focus)&#x3D;&quot;applyFilterInsurer($event.target.value)&quot;
+                (blur)&#x3D;&quot;validateFamilyInsurer($event, i)&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                 [required]&#x3D;&quot;
+                (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                &quot; 
+              /&gt;
+              &lt;mat-autocomplete
+                autoActiveFirstOption
+                #InsurerAutoComplete&#x3D;&quot;matAutocomplete&quot;
+                [displayWith]&#x3D;&quot;displayFnInsurer&quot;
+              &gt;
+                &lt;mat-option
+                  *ngFor&#x3D;&quot;let option of shared.insuranceprovidervalueLA&quot;
+                  [value]&#x3D;&quot;option.value&quot;
+                  class&#x3D;&quot;mat-option-txt&quot;
+                &gt;{{option.label}}
+                &lt;/mat-option&gt;
+              &lt;/mat-autocomplete&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Policy Number&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                appUppercase
+                autocomplete&#x3D;&quot;none&quot;
+                placeholder&#x3D;&quot;Policy Number&quot;
+                maxlength&#x3D;&quot;16&quot;
+                name&#x3D;&quot;policyNumber{{ j }}&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.policyNumber&quot;
+                id&#x3D;&quot;policyNumber&quot;
+                #policyNumber{{j}}&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.allowNumberAndAlphabets($event, false)&quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                 [required]&#x3D;&quot;
+                 (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                 (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                 &quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 m-col-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Sum Assured&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                maxlength&#x3D;&quot;12&quot;
+                autocomplete&#x3D;&quot;none&quot;
+                placeholder&#x3D;&quot;Sum Assured&quot;
+                name&#x3D;&quot;sumAssured{{ j }}&quot;
+                [(ngModel)]&#x3D;&quot;familyInsurance.sumAssured&quot;
+                required
+                id&#x3D;&quot;sumAssured&quot;
+                #sumAssured{{j}}&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event, false)&quot;
+                (paste)&#x3D;&quot;preventCopyPaste($event)&quot;
+                (blur)&#x3D;&quot;
+                  familyInsurance.sumAssured &#x3D; shared.addComasToNumberValues(
+                    familyInsurance.sumAssured
+                  )
+                &quot;
+                [disabled]&#x3D;&quot;shared.readOnly()&quot;
+                 [required]&#x3D;&quot;
+                 (shared.isLaMinor &amp;&amp; shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||
+                 (!shared.isLaMinor &amp;&amp; shared.isMandatoryField)
+                &quot;
+              /&gt;
+              &lt;span
+                *ngIf&#x3D;&quot;!shared.checkIfValueIsEmpty(familyInsurance.sumAssured)&quot;
+                matPrefix
+                style&#x3D;&quot;font-size: 16px;color:#444444;font-weight:400 ; top: -6px;
+    position: relative;
+    left: 4px;&quot;
+                &gt;₹&lt;/span
+              &gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;row&quot;&gt;
+      &lt;div class&#x3D;&quot;col-lg-12 px-0&quot;&gt;
+        &lt;div class&#x3D;&quot;col-lg-4&quot;&gt;
+          &lt;button
+            class&#x3D;&quot;add-member&quot;
+            type&#x3D;&quot;button&quot;
+            (click)&#x3D;&quot;addNewInsuranceMember()&quot;
+          &gt;
+            Add New Member
+            &lt;img
+              src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/plusicon.svg&quot;
+            /&gt;
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./family-insurance-details.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">td:first-child {
+  padding-left: 12px !important;
+}
+::ng-deep .mat-mdc-form-field {
+  font-size: 15px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-required-marker {
+  color: red;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline.mat-form-field-disabled
+  .mat-form-field-outline {
+  color: rgba(0, 0, 0, 0.06);
+  background: #eee;
+  border-radius: 6px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of button that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-label:not(.mat-form-field-can-float)
+  .mat-form-field-label
+  .mat-mdc-icon-button.mat-button-disabled.mat-button-disabled {
+  background-color: #eee;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float
+  .mat-form-field-label {
+  background: white;
+  width: fit-content;
+  padding: 0px 10px;
+  border-radius: 6px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 17px !important;
+  font-family: &quot;Mulish&quot; !important;
+  height: 22px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 13px 0 23px 0 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-form-field-invalid .mat-form-field-label {
+  color: red !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-focused .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 18px !important;
+  background: white !important;
+  width: max-content !important;
+  font-weight: 500;
+}
+
+#page_header {
+  font-family: &quot;Mulish&quot;;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+  margin-top: 10px;
+}
+.gap {
+  margin-bottom: 25px;
+  border-radius: 4px;
+}
+
+#page_header {
+  font-family: &quot;Mulish&quot;;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+}
+
+::ng-deep .mat-mdc-form-field {
+  font-size: 12px;
+  height: 48px !important;
+  width: 100% !important;
+}
+
+.card-topic {
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  font-family: &quot;Mulish&quot; !important;
+  color: #444444;
+  margin-top: 10px;
+}
+
+.col_div {
+  padding: 0 !important;
+}
+
+.input-full-width {
+  width: 100%;
+}
+
+.next-button {
+  background: #f5f5f5 !important;
+  border-radius: 10px !important;
+  margin-top: 20px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of button that may no longer apply for the MDC version. */
+::ng-deep .mat-button-wrapper {
+  font-size: 12px !important;
+  color: #444444 !important;
+  font-weight: 500 !important;
+}
+/* radio button style */
+.forRadioLabel {
+  font-size: 12px !important;
+  font-weight: 400;
+}
+
+.input_section_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0px;
+}
+
+.radio-group {
+  padding: 0px;
+  float: none !important;
+}
+
+.policyType_radio {
+  padding-left: 0px;
+  padding-top: 0px;
+  display: flex;
+  float: none !important;
+  gap: 10px;
+}
+
+.selected_border {
+  border: 1px solid #999999 !important;
+}
+
+.policyType_card {
+  padding: 9px 10px;
+  border-radius: 4px;
+}
+
+.radio-card {
+  box-shadow: none;
+  border: 1px solid #ddd;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label {
+  margin: 0px !important;
+}
+
+:host ::ng-deep .mat-mdc-radio-button {
+  display: flex !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-frame {
+  border: 1px solid #dddddd;
+  border-width: 1px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  color: #000000;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-layout::after {
+  content: &quot;&quot; !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-outer-circle {
+  border-width: 1px !important;
+  border-color: #dddddd !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+  height: 55px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .custom-class.mat-form-field-appearance-outline
+  .mat-form-field-flex {
+  height: 55px;
+  width: 150px;
+}
+
+.error-message {
+  font-size: 14px;
+  color: red;
+  margin-top: 15px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-infix {
+  display: flex !important;
+  align-items: center !important;
+  height: 60px !important;
+}
+
+:host ::ng-deep svg:not(:root) {
+  color: #878484;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-tab-body-content {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow {
+  border-style: solid !important;
+  border-width: 0 2px 2px 0 !important;
+  border-right: 2px solid !important;
+  content: &quot;&quot; !important;
+  display: inline-block !important;
+  padding: 3px !important;
+  transform: rotate(45deg) !important;
+  vertical-align: middle !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .col-4 {
+    flex: 0 0 100% !important;
+    max-width: 100% !important;
+    padding-left: 0;
+    padding-right: 0px;
+    margin: auto !important;
+  }
+  .m-view-row {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+  }
+  .m-col-4 {
+    padding-right: 0px;
+  }
+  .m-heading {
+    font-size: 16px !important;
+    font-weight: 800;
+  }
+  .m-sub-heading {
+    font-size: 14px !important;
+    font-weight: 800;
+    font-family: &quot;Mulish&quot;;
+  }
+  .m-pt {
+    padding-top: 0px;
+  }
+  .m-pb {
+    padding-bottom: 0px;
+  }
+  .container {
+    height: auto;
+    border-radius: 15px !important;
+    border: 2px solid rgba(0, 0, 0, 0.125);
+  }
+}
+
+table,
+th,
+td {
+  border: 1px solid black;
+  border-collapse: collapse;
+}
+
+td,
+th {
+  text-align: center;
+  font-weight: 700;
+  font-size: 16px;
+  font-family: &quot;mulish&quot;;
+}
+
+td {
+  font-weight: 500;
+  font-size: 12px;
+  font-family: &quot;mulish&quot;;
+  height: 85px;
+}
+
+thead {
+  background: #f5f5f5;
+}
+
+.alert-box {
+  background: #fffaeb;
+  color: #444;
+  font-family: Mulish;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  line-height: 20.08px;
+}
+
+.family-insurance-header {
+  color: #444;
+  font-family: &quot;Mulish&quot;;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.center-table {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table-container table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .custom-class.mat-form-field-appearance-outline
+  .mat-form-field-flex {
+  height: 55px;
+  width: 100%;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline
+  .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-input-element {
+  caret-color: #999999;
+}
+.add-member {
+  height: 48px;
+  width: 158px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #f5f5f5 !important;
+  border: transparent;
+  font-size: 13px;
+  font-family: &quot;Mulish&quot;;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow-wrapper {
+  width: max-content !important;
+}
+.dropdownArrow {
+  position: absolute;
+  top: -19px;
+  right: 0px;
+  color: rgba(0, 0, 0, 0.54);
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-prefix,
+.mat-form-field-appearance-outline .mat-form-field-suffix {
+  transform: translate(-4px, -3px) !important;
+}
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-input-element {
+  caret-color: #999999;
+  font-family: &quot;Mulish&quot;;
+  position: relative;
+  top: -1px;
+}
+.container {
+  height: auto;
+  background: white !important;
+  border-radius: 10px !important;
+}
+
+.mat-option-txt{
+  white-space: break-spaces;
+  word-wrap: break-word;
+  line-height: 1.2; 
+  margin: 0; 
+  padding: 8px 16px; 
+  text-align: left; 
+  height: auto;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div class="container gap pr-0">  <div    style="margin-top: 20px;"    class="table-container"    id="familyDetail"    (click)="shared.inProgressSection(\'familyDetail\')"  >    <div class="family-insurance-header m-heading">      Insurance Details of Family Members <span *ngIf="shared.isLaMinorSumAssuredGreaterthanFiftylakhs || !shared.isLaMinor"> (Mandatory if      <span style="font-size: 20px;">        {{          shared.toTitleCase(            shared.personalDetails.lifeassuredpersonalDetails.firstName          )        }}        {{          shared.toTitleCase(            shared.personalDetails.lifeassuredpersonalDetails.middleName          )        }}        {{          shared.toTitleCase(            shared.personalDetails.lifeassuredpersonalDetails.lastName          )        }}      </span>      is a Minor/Student/Housewife)      </span>    </div>        <div class="col-lg-12 alert-box">      <img        src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/alert.svg"        alt=""        style="height: 22px;"      />      <span class="m-sub-heading"        >These details are collected by us to assess the risks in providing        coverage as well as to prevent any fraudulent activities</span      >    </div>    <div      *ngFor="        let familyInsurance of validationService.familyInsuranceDetailsLA;        let j = index;        let i = index      "    >      <button        style="background: transparent;border-radius: 8px;float: right;"        *ngIf="validationService.familyInsuranceDetailsLA.length > 1 && j != 0"      >        <img          style="cursor: pointer;height: 18px;"          src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/color-delete.svg"          alt="Delete image"          (click)="removeInsuranceMember(j)"        />      </button>      <div class="row">        <div class="col-lg-12 pb-0 mt-10">          <h3 class="m-sub-heading" style="color: #444;">            Family Member {{ j + 1 }} Details          </h3>        </div>      </div>      <div class="row">        <div class="col-lg-12 px-0 pt-0 m-pb">          <div class="col-lg-4 m-col-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Name</mat-label>              <input                maxlength="150"                matInput                autocomplete="none"                placeholder="Name"                name="name{{ j }}"                [(ngModel)]="familyInsurance.name"                id="name"                #name{{j}}="ngModel"                (keypress)="validationService.allowLettersAndSpacesOnly($event)"                [disabled]="shared.readOnly()"                [required]="                (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                (!shared.isLaMinor && shared.isMandatoryField)                 "                (paste)="preventCopyPaste($event)"              />            </mat-form-field>          </div>          <div class="col-lg-4 m-col-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Relationship</mat-label>              <input                matInput                appUppercase                name="relationShipInsurance{{ j }}"                [(ngModel)]="familyInsurance.relationShip"                #relationShip="ngModel"                id="relationShip"                [matAutocomplete]="auto"                (ngModelChange)="applyFilterFamilyRoleLifeAssured($event, j)"                (blur)="validateFamilyRelationship($event, i)"                (focus)="                  applyFilterFamilyRoleLifeAssured($event.target.value, j)                "                (keydown.enter)="$event.preventDefault()"                [disabled]="shared.readOnly()"                 [required]="                 (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                 (!shared.isLaMinor && shared.isMandatoryField)                "              />              <!-- (selectionChange)="onSelect($event.value, j)" -->              <!-- <mat-icon matSuffix class="dropdownArrow">keyboard_arrow_down</mat-icon> -->              <mat-autocomplete                autoActiveFirstOption                #auto="matAutocomplete"                [displayWith]="displayFnFamilyRole"                (optionSelected)="onOptionSelected($event, j)"              >                <mat-option                  *ngFor="                    let data of shared.familyInsuranceDetailsRelationshiplist                  "                  [value]="data.value"                  >{{ data.label }}</mat-option                >              </mat-autocomplete>            </mat-form-field>          </div>          <div class="col-lg-4 m-col-4">            <!-- <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Age</mat-label>              <input                matInput                autocomplete="none"                placeholder="Age"                name="age{{ j }}"                [(ngModel)]="familyInsurance.age"                id="age"                #age{{j}}="ngModel"                (keypress)="shared.allowNumbersInTextFields($event, false)"                maxlength="3"                (blur)="validateAge($event, j)"                [disabled]="shared.readOnly()"                [required]="shared.isMandatoryField"              />            </mat-form-field> -->            <mat-form-field appearance="outline" class="input-full-width dobIcon">              <mat-label>Date Of Birth</mat-label>              <input                matInput                autocomplete="none"                class="date-input"                [matDatepicker]="picker"                (dblclick)="picker.open()"                name="age{{ j }}"                [matDatepickerFilter]="disableFutureDate"                placeholder="DD-MMM-YYYY"                (keypress)="shared.allowNumberAndAlphabets($event, true)"                [(ngModel)]="familyInsurance.age"                id="age"                #age{{j}}="ngModel"                [min]="minDate"                [max]="shared.getToday"                [disabled]="shared.readOnly()"                [required]="                (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                (!shared.isLaMinor && shared.isMandatoryField)                "                (keyup)="shared.dateDivisionFormat($event)"                (blur)="validationService.isValidDateFormat($event)"                (dateChange)="checkdob(j)"              />              <mat-datepicker-toggle matSuffix [for]="picker">                <img                  src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/date_picker_icon.svg"                  style="width: 16px;"                  matDatepickerToggleIcon                />              </mat-datepicker-toggle>              <mat-datepicker #picker></mat-datepicker>            </mat-form-field>          </div>        </div>      </div>      <div class="row">        <div class="col-lg-12 px-0 m-pt">          <div class="col-lg-4 m-col-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Insurer</mat-label>              <input                matInput                name="insurer{{ j }}"                #insurer{{j}}="ngModel"                [(ngModel)]="familyInsurance.insurer"                id="insurer"                (ngModelChange)="applyFilterInsurer($event)"                [matAutocomplete]="InsurerAutoComplete"                (focus)="applyFilterInsurer($event.target.value)"                (blur)="validateFamilyInsurer($event, i)"                [disabled]="shared.readOnly()"                 [required]="                (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                (!shared.isLaMinor && shared.isMandatoryField)                "               />              <mat-autocomplete                autoActiveFirstOption                #InsurerAutoComplete="matAutocomplete"                [displayWith]="displayFnInsurer"              >                <mat-option                  *ngFor="let option of shared.insuranceprovidervalueLA"                  [value]="option.value"                  class="mat-option-txt"                >{{option.label}}                </mat-option>              </mat-autocomplete>            </mat-form-field>          </div>          <div class="col-lg-4 m-col-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Policy Number</mat-label>              <input                matInput                appUppercase                autocomplete="none"                placeholder="Policy Number"                maxlength="16"                name="policyNumber{{ j }}"                [(ngModel)]="familyInsurance.policyNumber"                id="policyNumber"                #policyNumber{{j}}="ngModel"                (keypress)="shared.allowNumberAndAlphabets($event, false)"                [disabled]="shared.readOnly()"                 [required]="                 (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                 (!shared.isLaMinor && shared.isMandatoryField)                 "              />            </mat-form-field>          </div>          <div class="col-lg-4 m-col-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Sum Assured</mat-label>              <input                matInput                maxlength="12"                autocomplete="none"                placeholder="Sum Assured"                name="sumAssured{{ j }}"                [(ngModel)]="familyInsurance.sumAssured"                required                id="sumAssured"                #sumAssured{{j}}="ngModel"                (keypress)="shared.allowNumbersInTextFields($event, false)"                (paste)="preventCopyPaste($event)"                (blur)="                  familyInsurance.sumAssured = shared.addComasToNumberValues(                    familyInsurance.sumAssured                  )                "                [disabled]="shared.readOnly()"                 [required]="                 (shared.isLaMinor && shared.isLaMinorSumAssuredGreaterthanFiftylakhs) ||                 (!shared.isLaMinor && shared.isMandatoryField)                "              />              <span                *ngIf="!shared.checkIfValueIsEmpty(familyInsurance.sumAssured)"                matPrefix                style="font-size: 16px;color:#444444;font-weight:400 ; top: -6px;    position: relative;    left: 4px;"                >₹</span              >            </mat-form-field>          </div>        </div>      </div>    </div>    <div class="row">      <div class="col-lg-12 px-0">        <div class="col-lg-4">          <button            class="add-member"            type="button"            (click)="addNewInsuranceMember()"          >            Add New Member            <img              src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/plusicon.svg"            />          </button>        </div>      </div>    </div>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'FamilyInsuranceDetailsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'FamilyInsuranceDetailsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

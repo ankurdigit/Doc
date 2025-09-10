@@ -1,0 +1,3463 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  CombiProposalFormComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-combi-proposal-form</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./combi-proposal-form.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./combi-proposal-form.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#applicationId" >applicationId</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#combiShareservice" >combiShareservice</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#commonService" >commonService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#datepipe" >datepipe</a>
+                            </li>
+                            <li>
+                                <a href="#isConfirmed" >isConfirmed</a>
+                            </li>
+                            <li>
+                                <a href="#isMobile" >isMobile</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#loaderService" >loaderService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#numberConstant" >numberConstant</a>
+                            </li>
+                            <li>
+                                <a href="#numberTwelve" >numberTwelve</a>
+                            </li>
+                            <li>
+                                <a href="#read" >read</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#shared" >shared</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validationService" >validationService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#checkFormValidation" >checkFormValidation</a>
+                            </li>
+                            <li>
+                                <a href="#downloadProposalForm" >downloadProposalForm</a>
+                            </li>
+                            <li>
+                                <a href="#finalMidJourneySave" >finalMidJourneySave</a>
+                            </li>
+                            <li>
+                                <a href="#financialEligibility" >financialEligibility</a>
+                            </li>
+                            <li>
+                                <a href="#isDeclarationFilled" >isDeclarationFilled</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#openOtpBottomSheet" >openOtpBottomSheet</a>
+                            </li>
+                            <li>
+                                <a href="#saveApplicationData" >saveApplicationData</a>
+                            </li>
+                            <li>
+                                <a href="#saveProposalForm" >saveProposalForm</a>
+                            </li>
+                            <li>
+                                <a href="#saveQuestionDetailsGlow" >saveQuestionDetailsGlow</a>
+                            </li>
+                            <li>
+                                <a href="#updateQuote" >updateQuote</a>
+                            </li>
+                            <li>
+                                <a href="#validateCheckBoxField" >validateCheckBoxField</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(combiShareservice: <a href="../injectables/CombiSharedService.html" target="_self">CombiSharedService</a>, shared: <a href="../injectables/SharedserviceService.html" target="_self">SharedserviceService</a>, validationService: <a href="../injectables/ValidationService.html" target="_self">ValidationService</a>, numberConstant: <a href="../injectables/NumberConstants.html" target="_self">NumberConstants</a>, commonService: <a href="../injectables/CommonserviceService.html" target="_self">CommonserviceService</a>, datepipe: DatePipe, bottomSheet: MatBottomSheet, route: ActivatedRoute, breakpointObserver: BreakpointObserver, loaderService: <a href="../injectables/LoaderService.html" target="_self">LoaderService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:27</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>combiShareservice</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CombiSharedService.html" target="_self" >CombiSharedService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shared</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>validationService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>numberConstant</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/NumberConstants.html" target="_self" >NumberConstants</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>commonService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>datepipe</td>
+                                                  
+                                                        <td>
+                                                                    <code>DatePipe</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>bottomSheet</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatBottomSheet</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>route</td>
+                                                  
+                                                        <td>
+                                                                    <code>ActivatedRoute</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>breakpointObserver</td>
+                                                  
+                                                        <td>
+                                                                    <code>BreakpointObserver</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>loaderService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkFormValidation"></a>
+                    <span class="name">
+                        <span ><b>checkFormValidation</b></span>
+                        <a href="#checkFormValidation"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkFormValidation()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="60"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:60</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="downloadProposalForm"></a>
+                    <span class="name">
+                        <span ><b>downloadProposalForm</b></span>
+                        <a href="#downloadProposalForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>downloadProposalForm(type: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, communication: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, quoteFlag: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1013"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:1013</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>type</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>communication</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>quoteFlag</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="finalMidJourneySave"></a>
+                    <span class="name">
+                        <span ><b>finalMidJourneySave</b></span>
+                        <a href="#finalMidJourneySave"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>finalMidJourneySave(mainRequestForLa: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, isFinalSave: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="645"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:645</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>mainRequestForLa</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>isFinalSave</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="financialEligibility"></a>
+                    <span class="name">
+                        <span ><b>financialEligibility</b></span>
+                        <a href="#financialEligibility"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>financialEligibility()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1079"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:1079</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isDeclarationFilled"></a>
+                    <span class="name">
+                        <span ><b>isDeclarationFilled</b></span>
+                        <a href="#isDeclarationFilled"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>isDeclarationFilled()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="951"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:951</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openOtpBottomSheet"></a>
+                    <span class="name">
+                        <span ><b>openOtpBottomSheet</b></span>
+                        <a href="#openOtpBottomSheet"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openOtpBottomSheet()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="1008"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:1008</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveApplicationData"></a>
+                    <span class="name">
+                        <span ><b>saveApplicationData</b></span>
+                        <a href="#saveApplicationData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveApplicationData(data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="925"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:925</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveProposalForm"></a>
+                    <span class="name">
+                        <span ><b>saveProposalForm</b></span>
+                        <a href="#saveProposalForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveProposalForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="687"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:687</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="saveQuestionDetailsGlow"></a>
+                    <span class="name">
+                        <span ><b>saveQuestionDetailsGlow</b></span>
+                        <a href="#saveQuestionDetailsGlow"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>saveQuestionDetailsGlow()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="169"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:169</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="updateQuote"></a>
+                    <span class="name">
+                        <span ><b>updateQuote</b></span>
+                        <a href="#updateQuote"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>updateQuote()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="938"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:938</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validateCheckBoxField"></a>
+                    <span class="name">
+                        <span ><b>validateCheckBoxField</b></span>
+                        <a href="#validateCheckBoxField"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>validateCheckBoxField(question: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, role: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="667"
+                                    class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:667</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>question</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>role</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="applicationId"></a>
+                    <span class="name">
+                        <span ><b>applicationId</b></span>
+                        <a href="#applicationId"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="combiShareservice"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>combiShareservice</b></span>
+                        <a href="#combiShareservice"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CombiSharedService.html" target="_self" >CombiSharedService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="commonService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>commonService</b></span>
+                        <a href="#commonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="datepipe"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>datepipe</b></span>
+                        <a href="#datepipe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>DatePipe</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isConfirmed"></a>
+                    <span class="name">
+                        <span ><b>isConfirmed</b></span>
+                        <a href="#isConfirmed"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMobile"></a>
+                    <span class="name">
+                        <span ><b>isMobile</b></span>
+                        <a href="#isMobile"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loaderService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loaderService</b></span>
+                        <a href="#loaderService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberConstant"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>numberConstant</b></span>
+                        <a href="#numberConstant"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/NumberConstants.html" target="_self" >NumberConstants</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberTwelve"></a>
+                    <span class="name">
+                        <span ><b>numberTwelve</b></span>
+                        <a href="#numberTwelve"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>12</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="read"></a>
+                    <span class="name">
+                        <span ><b>read</b></span>
+                        <a href="#read"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shared"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>shared</b></span>
+                        <a href="#shared"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validationService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validationService</b></span>
+                        <a href="#validationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/retail-life/combi-proposal-form/combi-proposal-form.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { of } from &#x27;rxjs&#x27;;
+import { switchMap, catchError } from &#x27;rxjs/operators&#x27;;
+import { CombiSharedService } from &#x27;../shared/combi-shared.service&#x27;;
+import { SharedserviceService } from &#x27;../shared/sharedservice.service&#x27;;
+import { ValidationService } from &#x27;../shared/validation.service&#x27;;
+import { forkJoin } from &#x27;rxjs&#x27;;
+import { NumberConstants } from &#x27;../constants/NumberConstants&#x27;;
+import { CommonserviceService } from &#x27;../shared/common/commonservice.service&#x27;;
+import { DatePipe } from &#x27;@angular/common&#x27;;
+import { MatBottomSheet } from &#x27;@angular/material/bottom-sheet&#x27;;
+import { CombiOtpBottomsheetComponent } from &#x27;../combi-otp-bottomsheet/combi-otp-bottomsheet.component&#x27;;
+import { ActivatedRoute } from &#x27;@angular/router&#x27;;
+import { BreakpointObserver, Breakpoints } from &#x27;@angular/cdk/layout&#x27;;
+import { LoaderService } from &#x27;src/app/loader.service&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+@Component({
+  selector: &#x27;app-combi-proposal-form&#x27;,
+  templateUrl: &#x27;./combi-proposal-form.component.html&#x27;,
+  styleUrls: [&#x27;./combi-proposal-form.component.css&#x27;]
+})
+export class CombiProposalFormComponent implements OnInit {
+  isMobile &#x3D; false;
+  isConfirmed &#x3D; false;
+  read &#x3D; false;
+  numberTwelve: any &#x3D; 12;
+  applicationId: any &#x3D; &#x27;&#x27;;
+  constructor(
+    public combiShareservice: CombiSharedService,
+    public shared: SharedserviceService,
+    public validationService: ValidationService,
+    public numberConstant: NumberConstants,
+    public commonService: CommonserviceService,
+    public datepipe: DatePipe,
+    private bottomSheet: MatBottomSheet,
+    private route: ActivatedRoute,
+    private breakpointObserver: BreakpointObserver,
+    public loaderService: LoaderService
+  ) { }
+
+  ngOnInit(): void {
+    this.route.paramMap.subscribe(params &#x3D;&gt; {
+      this.applicationId &#x3D; params.get(&#x27;id&#x27;);
+      if(!this.shared.checkIfValueIsEmpty(this.applicationId)) {
+        sessionStorage.setItem(&#x27;applicationIdMotor&#x27;, this.applicationId);
+        sessionStorage.setItem(&#x27;applicationid&#x27;, this.applicationId);
+        this.shared.isAgentPortalflow &#x3D; false;
+        this.shared.loadingAgentportal &#x3D; false;
+      } else {
+        this.shared.isAgentPortalflow &#x3D; true;
+        this.shared.loadingAgentportal &#x3D; true;
+      }
+    });
+    this.combiShareservice.domeinRelationList();
+    this.breakpointObserver.observe([Breakpoints.Handset]).subscribe(result &#x3D;&gt; {
+      this.isMobile &#x3D; result.matches;
+    });
+  }
+
+  checkFormValidation() {
+    let isValid: any &#x3D; true;
+
+    // personal details validation
+    if(this.shared.checkIfValueIsEmpty(this.shared.documentUploadFileNames[&#x27;personalDetailsPhotographFileName&#x27;])){
+     this.shared.notifyAndReturnFalse(
+        &#x27;Please upload photograph in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+ 
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.shared.employeeDetails.lifeAssured.yearlyIncome
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(
+        &#x27;Please enter yearly income in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+
+      if (
+      this.shared.checkIfValueIsEmpty(
+        this.shared.employeeDetails.lifeAssured.highestEducation
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(
+        &#x27;Please Select Hightest education in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+
+
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.shared.employeeDetails.lifeAssured.occupation
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(
+        &#x27;Please enter occupation in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.shared.employeeDetails.lifeAssured.natureOfWork
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(
+        &#x27;Please enter nature of work in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.shared.personalDetails.lifeassuredpersonalDetails.fatherName
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(
+        &#x27;Please enter father name in personal details&#x27;
+      );
+      isValid &#x3D; false;
+      return false;
+    }
+
+    // nominee details validation
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.combiShareservice.nominees[0].fullName
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(&#x27;Please enter nominee name &#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.combiShareservice.nominees[0].dateOfBirth
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(&#x27;Please enter nominee date of birth &#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (
+      this.shared.checkIfValueIsEmpty(
+        this.combiShareservice.nominees[0].relationship
+      )
+    ) {
+      this.shared.notifyAndReturnFalse(&#x27;Please enter nominee relationship&#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (isValid) {
+      this.saveQuestionDetailsGlow();
+    }
+  }
+
+  saveQuestionDetailsGlow() {
+    if (
+      !this.shared.checkIfValueIsEmpty(
+        this.shared.listOfDomainValuesForCheckBox
+      )
+    ) {
+      let lifeAssuredkeys: any &#x3D; Object.keys(
+        this.shared.personUwAnswers[&#x27;lifeAssured&#x27;]
+      );
+
+      lifeAssuredkeys.forEach((singleKey: any) &#x3D;&gt; {
+        if (
+          isNaN(Number(singleKey)) &amp;&amp;
+          !this.shared.checkIfValueIsEmpty(
+            this.shared.personUwAnswers[&#x27;lifeAssured&#x27;][singleKey]
+          ) &amp;&amp;
+          this.shared.listOfDomainValuesForCheckBox.includes(
+            this.shared.personUwAnswers[&#x27;lifeAssured&#x27;][singleKey]
+          )
+        ) {
+          delete this.shared.personUwAnswers[&#x27;lifeAssured&#x27;][singleKey];
+        }
+      });
+    }
+    let isValid &#x3D; true;
+
+    // validation for medical and non medical questions :
+    if (
+      !this.shared.checkIfValueIsEmpty(this.shared.personUwResponseObj) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(this.shared.personUwMasterObj) &amp;&amp;
+      isValid
+    ) {
+      this.shared.personUwMasterObj.forEach(
+        (singlePersonObj: any, singlePersonIndex: any) &#x3D;&gt; {
+          if (
+            !this.shared.checkIfValueIsEmpty(singlePersonObj[&#x27;questionList&#x27;]) &amp;&amp;
+            isValid
+          ) {
+            let role: any &#x3D;
+              singlePersonObj[&#x27;role&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssured&#x27; ? &#x27;life assured&#x27; : &#x27;&#x27;;
+            singlePersonObj[&#x27;questionList&#x27;].forEach((singleSection: any) &#x3D;&gt; {
+              if (
+                !this.shared.checkIfValueIsEmpty(singleSection[&#x27;questions&#x27;]) &amp;&amp;
+                isValid
+              ) {
+
+                singleSection[&#x27;questions&#x27;].forEach((singleQuestionObj: any) &#x3D;&gt; {
+                  if(!this.shared.checkIfValueIsEmpty(singleQuestionObj) &amp;&amp; 
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;haveEIAAccount&#x27; ||
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;prefrdServPrvdr&#x27; ||
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;Nationality&#x27; ||
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;PEP&#x27; ||
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;recvSftCopy&#x27; || 
+                  singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;eiaServProvider&#x27;
+                  
+                ){
+                  
+                  // validation for basic questions
+                  if (
+                    !this.shared.checkIfValueIsEmpty(singleQuestionObj) &amp;&amp;
+                    !this.shared.checkIfValueIsEmpty(
+                      singleQuestionObj[&#x27;optionalQuestion&#x27;]
+                    ) &amp;&amp;
+                    singleQuestionObj[&#x27;isShowQuestionInUI&#x27;] &amp;&amp;
+                    isValid &amp;&amp;
+                    singleQuestionObj[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;IMAGE TEXT&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] !&#x3D;&#x3D; &#x27;QHT&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;DECLARATION&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] !&#x3D;&#x3D;
+                    &#x27;hardCopyLang&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;PASSPORT_UPLOAD&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] !&#x3D;&#x3D; &#x27;QHTF&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;cammundaQuestionCode&#x27;] !&#x3D;&#x3D; &#x27;QHTI&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;optionalQuestion&#x27;].toString() &#x3D;&#x3D;&#x3D; &#x27;N&#x27; &amp;&amp;
+                    ((singleQuestionObj[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;CHECKBOX&#x27; &amp;&amp;
+                      this.shared.checkIfValueIsEmpty(
+                        this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][
+                        singleQuestionObj[&#x27;questionId&#x27;]
+                        ]
+                      )) ||
+                      (singleQuestionObj[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;CHECKBOX&#x27; &amp;&amp;
+                        !this.validateCheckBoxField(
+                          singleQuestionObj,
+                          singlePersonObj[&#x27;role&#x27;]
+                        ))) &amp;&amp;
+                    isValid
+                  ) {
+                    isValid &#x3D; false;
+                    let questionId: any &#x3D;
+                      singleQuestionObj[&#x27;questionId&#x27;] +
+                      &#x27;_&#x27; +
+                      singlePersonObj[&#x27;role&#x27;];
+                    this.shared.focusToElement(questionId);
+                    if (
+                      this.shared.selectedQuestionTab !&#x3D;&#x3D;
+                      singlePersonObj[&#x27;role&#x27;]
+                    ) {
+                      this.shared.selectedQuestionTab &#x3D; singlePersonObj[&#x27;role&#x27;];
+                      this.shared.selectedQuestionTabIndex &#x3D; singlePersonIndex;
+                      this.shared.removeSubQuestionValues();
+                    }
+                    if (!this.shared.isMobileView()) {
+                      this.shared.setToastrNotifications({
+                        type: &#x27;warning&#x27;,
+                        message:
+                          &#x27;Please enter all the details in &#x27; +
+                          singleSection[&#x27;sectionName&#x27;] +
+                          &#x27; for &#x27; +
+                          role
+                      });
+                    }
+                    isValid &#x3D; false;
+                    return false;
+                  }
+
+                  if (
+                    singleQuestionObj[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;PASSPORT_UPLOAD&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;optionalQuestion&#x27;] &#x3D;&#x3D;&#x3D; &#x27;N&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;isShowQuestionInUI&#x27;]
+                  ) {
+                    let filteredPersonPassportObj: any &#x3D; this.validationService.questionsPassportUploadObj.filter(
+                      (singleObj: any) &#x3D;&gt;
+                        singleObj[&#x27;personType&#x27;] &#x3D;&#x3D;&#x3D; singlePersonObj[&#x27;role&#x27;] &amp;&amp;
+                        this.shared.checkIfValueIsEmpty(singleObj[&#x27;dmsId&#x27;])
+                    );
+                    if (
+                      !this.shared.checkIfValueIsEmpty(
+                        filteredPersonPassportObj
+                      )
+                    ) {
+                      this.shared.focusToElement(
+                        &#x60;${filteredPersonPassportObj[0][&#x27;questionType&#x27;]}_${filteredPersonPassportObj[0][&#x27;type&#x27;]
+                        }_${filteredPersonPassportObj[0][&#x27;personType&#x27;]}&#x60;
+                      );
+                      if (!this.shared.isMobileView()) {
+                        this.shared.setToastrNotifications({
+                          type: &#x27;warning&#x27;,
+                          message:
+                            &#x27;Please upload passport &#x27; +
+                            filteredPersonPassportObj[0][&#x27;label&#x27;] +
+                            &#x27; document for &#x27; +
+                            role
+                        });
+                      }
+
+                      isValid &#x3D; false;
+                      return false;
+                    }
+                  }
+                  // validation for declaration questions
+                  if (
+                    isValid &amp;&amp;
+                    singleQuestionObj.questionType &#x3D;&#x3D;&#x3D; &#x27;DECLARATION&#x27; &amp;&amp;
+                    singleQuestionObj[&#x27;isShowQuestionInUI&#x27;] &amp;&amp;
+                    !this.shared.checkIfValueIsEmpty(
+                      singleQuestionObj[&#x27;optionalQuestion&#x27;]
+                    ) &amp;&amp;
+                    singleQuestionObj[&#x27;optionalQuestion&#x27;] &#x3D;&#x3D;&#x3D; &#x27;N&#x27;
+                  ) {
+                    if (
+                      (isValid &amp;&amp;
+                        !this.shared.checkIfValueIsEmpty(
+                          this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]]
+                        ) &amp;&amp;
+                        (!this.shared.checkIfValueIsEmpty(
+                          singleQuestionObj[&#x27;domainValues&#x27;]
+                        ) &amp;&amp;
+                          !this.shared.checkIfValueIsEmpty(
+                            singleQuestionObj[&#x27;domainValues&#x27;][0]
+                          ) &amp;&amp;
+                          !this.shared.checkIfValueIsEmpty(
+                            singleQuestionObj[&#x27;domainValues&#x27;][0][
+                            &#x27;domainInternalValue&#x27;
+                            ]
+                          ) &amp;&amp;
+                          ((!this.shared.checkIfValueIsEmpty(
+                            this.shared.personUwAnswers[
+                            singlePersonObj[&#x27;role&#x27;]
+                            ][
+                            singleQuestionObj[&#x27;domainValues&#x27;][0][
+                            &#x27;domainInternalValue&#x27;
+                            ]
+                            ]
+                          ) &amp;&amp;
+                            this.shared.personUwAnswers[
+                            singlePersonObj[&#x27;role&#x27;]
+                            ][
+                            singleQuestionObj[&#x27;domainValues&#x27;][0][
+                            &#x27;domainInternalValue&#x27;
+                            ]
+                            ] &#x3D;&#x3D;&#x3D; &#x27;N&#x27;) ||
+                            this.shared.checkIfValueIsEmpty(
+                              this.shared.personUwAnswers[
+                              singlePersonObj[&#x27;role&#x27;]
+                              ][
+                              singleQuestionObj[&#x27;domainValues&#x27;][0][
+                              &#x27;domainInternalValue&#x27;
+                              ]
+                              ]
+                            )))) ||
+                      this.shared.checkIfValueIsEmpty(
+                        singleQuestionObj[&#x27;domainValues&#x27;]
+                      )
+                    ) {
+                      if (
+                        this.shared.selectedQuestionTab !&#x3D;&#x3D;
+                        singlePersonObj[&#x27;role&#x27;]
+                      ) {
+                        this.shared.selectedQuestionTab &#x3D;
+                          singlePersonObj[&#x27;role&#x27;];
+                        this.shared.selectedQuestionTabIndex &#x3D; singlePersonIndex;
+                      }
+                      isValid &#x3D; false;
+                      let questionId: any &#x3D;
+                        singleQuestionObj.questionId +
+                        &#x27;_&#x27; +
+                        singlePersonObj[&#x27;role&#x27;];
+                      this.shared.focusToElement(questionId);
+                      if (!this.shared.isMobileView()) {
+                        this.shared.setToastrNotifications({
+                          type: &#x27;warning&#x27;,
+                          message:
+                            &#x27;Please select all the details in &#x27; +
+                            singleSection[&#x27;sectionName&#x27;] +
+                            &#x27; for &#x27; +
+                            role
+                        });
+                      }
+                      return false;
+                    }
+                  }
+
+                }
+                });
+              }
+            });
+          }
+        }
+      );
+    }
+
+    if (isValid) {
+      let mainReqObj: any &#x3D; [];
+      let mainRequestForBothPersons: any &#x3D; [];
+      let mainRequestForLa: any &#x3D; [];
+      let mainRequestForPh: any &#x3D; [];
+
+        this.shared.personUwMasterObj.forEach((singlePersonObj: any) &#x3D;&gt; {
+        if (!this.shared.checkIfValueIsEmpty(singlePersonObj[&#x27;questionList&#x27;])) {
+          singlePersonObj[&#x27;questionList&#x27;].forEach((singleSection: any) &#x3D;&gt; {
+            if (!this.shared.checkIfValueIsEmpty(singleSection[&#x27;sectionName&#x27;]) &amp;&amp; (singleSection[&#x27;sectionName&#x27;].toUpperCase().replaceAll(&#x27; &#x27;, &#x27;_&#x27;) &#x3D;&#x3D;&#x3D; &#x27;TELL_US_MORE&#x27; || singleSection[&#x27;sectionName&#x27;].toUpperCase().replaceAll(&#x27; &#x27;, &#x27;_&#x27;) &#x3D;&#x3D;&#x3D; &#x27;BASIC_DETAILS&#x27;)) {
+
+              // validation for height in cm
+              let heightInCentimeterObj &#x3D; singleSection[&#x27;questions&#x27;].filter((obj: any) &#x3D;&gt; obj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;QHT&#x27;);
+              let heightInInchesObj &#x3D; singleSection[&#x27;questions&#x27;].filter((obj: any) &#x3D;&gt; obj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;QHTI&#x27;);
+              let heightInFeetObj &#x3D; singleSection[&#x27;questions&#x27;].filter((obj: any) &#x3D;&gt; obj[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;QHTF&#x27;);
+              if (this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightUnit&#x27;] &#x3D;&#x3D;&#x3D; &#x27;CM&#x27; &amp;&amp; !this.shared.checkIfValueIsEmpty(heightInCentimeterObj) &amp;&amp; !this.shared.checkIfValueIsEmpty(heightInCentimeterObj) &amp;&amp; !this.shared.checkIfValueIsEmpty(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightInput&#x27;])) {
+                // pass height in cm obj
+                if(!this.shared.checkIfValueIsEmpty(heightInCentimeterObj)){
+                let cmObjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInCentimeterObj[this.numberConstant.numberZero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (cmObjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[cmObjInAnswersindex][&#x27;answer&#x27;] &#x3D; parseInt(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightInput&#x27;]).toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInCentimeterObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: parseInt(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightInput&#x27;]).toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInCentimeterObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  })
+                }
+                }
+             
+
+
+                // height in inches
+                let heightInInches: any &#x3D; (this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightInput&#x27;] * this.shared.NumberPoint393701).toFixed(2);
+                let heightInFeet: any &#x3D; parseFloat((heightInInches / this.shared.Number12).toString().split(&#x27;.&#x27;)[1]) &gt; this.numberTwelve ? (heightInInches / this.shared.Number12).toFixed(1) : (heightInInches / this.shared.Number12).toFixed(2);
+                let inchesobjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInInchesObj[this.shared.zero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (inchesobjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[inchesobjInAnswersindex][&#x27;answer&#x27;] &#x3D; parseInt(heightInInches).toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInInchesObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: parseInt(heightInInches).toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInInchesObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  })
+                }
+                // height in feet
+
+                let feetObjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInFeetObj[this.shared.zero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (feetObjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[feetObjInAnswersindex][&#x27;answer&#x27;] &#x3D; parseFloat(heightInFeet).toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInFeetObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: parseFloat(heightInFeet).toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInFeetObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  })
+                }
+              } else if (this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsHeightUnit&#x27;] &#x3D;&#x3D;&#x3D; &#x27;FEET&#x27; &amp;&amp; !this.shared.checkIfValueIsEmpty(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionFeetInput&#x27;]) &amp;&amp; !this.shared.checkIfValueIsEmpty(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsInchesInput&#x27;])) {
+                let heightInInches: any &#x3D; (parseFloat(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionFeetInput&#x27;]) * this.shared.Number12) + parseFloat(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsInchesInput&#x27;]);
+                let heightInCm: any &#x3D; (parseFloat(heightInInches) / this.shared.NumberPoint393701).toFixed(2);
+
+                // eshwar changes modified here staRT
+                if(!this.shared.checkIfValueIsEmpty(heightInFeetObj)){
+       let feetObjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInFeetObj[this.shared.zero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (feetObjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[feetObjInAnswersindex][&#x27;answer&#x27;] &#x3D; this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionFeetInput&#x27;].toString() + &#x27;.&#x27; + this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsInchesInput&#x27;].toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInFeetObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionFeetInput&#x27;].toString() + &#x27;.&#x27; + this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][&#x27;medicalQuestionsInchesInput&#x27;].toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInFeetObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  });
+                }
+                }
+         
+                // eshwar changes modified here end
+
+    if(!this.shared.checkIfValueIsEmpty(heightInFeetObj)){
+       let inchesobjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInInchesObj[this.shared.zero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (inchesobjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[inchesobjInAnswersindex][&#x27;answer&#x27;] &#x3D; parseInt(heightInInches).toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInInchesObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: parseInt(heightInInches).toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInInchesObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  });
+                }
+    }
+         
+        if(!this.shared.checkIfValueIsEmpty(heightInCentimeterObj)){
+          let cmObjInAnswersindex: any &#x3D; mainRequestForBothPersons.findIndex((obj: any) &#x3D;&gt; (obj.questionId &#x3D;&#x3D;&#x3D; heightInCentimeterObj[this.shared.zero][&#x27;questionId&#x27;] &amp;&amp; obj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]));
+                if (cmObjInAnswersindex !&#x3D;&#x3D; this.shared.numberMinusOne) {
+                  mainRequestForBothPersons[cmObjInAnswersindex][&#x27;answer&#x27;] &#x3D; parseInt(heightInCm).toString()
+                } else {
+                  mainRequestForBothPersons.push({
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: heightInCentimeterObj[this.shared.zero][&#x27;questionId&#x27;],
+                    answer: parseInt(heightInCm).toString(),
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: heightInCentimeterObj[this.shared.zero][&#x27;clusterId&#x27;],
+                  });
+                }
+               }
+        
+              }
+
+
+            }
+            let isNoDisplayQuestionInSection: any &#x3D; !this.shared.checkIfValueIsEmpty(singleSection[&#x27;questions&#x27;]) ? singleSection[&#x27;questions&#x27;].filter((singleData: any) &#x3D;&gt; singleData[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;NODISPLAY&#x27;) : [];
+            if ((singleSection[&#x27;showSection&#x27;] || isNoDisplayQuestionInSection.length &gt; 0) &amp;&amp; !this.shared.checkIfValueIsEmpty(singleSection[&#x27;questions&#x27;])) {
+              singleSection[&#x27;questions&#x27;].forEach((singleQuestion: any) &#x3D;&gt; {
+
+                if (singleQuestion[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;hardCopyLang&#x27;) {
+                  if (singleQuestion[&#x27;isShowQuestionInUI&#x27;]) {
+                    this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]] &#x3D; &#x27;English&#x27;;
+                  } else {
+                    delete this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]];
+                  }
+                }
+                let checkedOptionsArr: any &#x3D; [];
+                if (!this.shared.checkIfValueIsEmpty(singleQuestion[&#x27;domainValues&#x27;])) {
+                  singleQuestion[&#x27;domainValues&#x27;].forEach((singleDomainValue: any) &#x3D;&gt; {
+                    if (!this.shared.checkIfValueIsEmpty(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleDomainValue[&#x27;domainInternalValue&#x27;]]) &amp;&amp; this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleDomainValue[&#x27;domainInternalValue&#x27;]]) {
+                      checkedOptionsArr.push(singleDomainValue[&#x27;domainInternalValue&#x27;]);
+                    }
+                  });
+                }
+                if (singleQuestion[&#x27;isShowQuestionInUI&#x27;] &amp;&amp; singleQuestion[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;CHECKBOX&#x27; &amp;&amp; !this.shared.checkIfValueIsEmpty(checkedOptionsArr)) {
+                  // for checkbox question
+
+                  let questionIndexInMainRequest: any &#x3D; mainRequestForBothPersons.findIndex((singleAnswerObj: any) &#x3D;&gt; (singleAnswerObj[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;] &amp;&amp; singleAnswerObj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]))
+                  if (questionIndexInMainRequest &#x3D;&#x3D;&#x3D; this.numberConstant.numberminus1) {
+                    let obj: any &#x3D; {
+                      personUWId: singleSection[&#x27;personUWId&#x27;],
+                      questionId: singleQuestion[&#x27;questionId&#x27;],
+                      answer: &#x27;&#x27;,
+                      personUWParentId: 0,
+                      createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                      clusterId: singleQuestion[&#x27;clusterId&#x27;],
+                    };
+                    obj[&#x27;answer&#x27;] &#x3D; checkedOptionsArr.toString();
+                    mainRequestForBothPersons.push(obj);
+                  } else {
+                    mainRequestForBothPersons[questionIndexInMainRequest][&#x27;answer&#x27;] &#x3D; checkedOptionsArr.toString();
+                  }
+                } else if (singleQuestion[&#x27;isShowQuestionInUI&#x27;] &amp;&amp; singleQuestion[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;CHECKBOX&#x27; &amp;&amp; !this.shared.checkIfValueIsEmpty(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]])) {
+                  let questionIndexInMainRequest: any &#x3D; mainRequestForBothPersons.findIndex((singleAnswerObj: any) &#x3D;&gt; (singleAnswerObj[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;] &amp;&amp; singleAnswerObj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]))
+                  if (questionIndexInMainRequest &#x3D;&#x3D;&#x3D; this.numberConstant.numberminus1) {
+                    let obj: any &#x3D; {
+                      personUWId: singleSection[&#x27;personUWId&#x27;],
+                      questionId: singleQuestion[&#x27;questionId&#x27;],
+                      answer: singleQuestion[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;CALENDAR&#x27; ? this.datepipe.transform(new Date(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]]), &#x27;yyyy-MM-dd&#x27;) : this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]],
+                      personUWParentId: 0,
+                      createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                      clusterId: singleQuestion[&#x27;clusterId&#x27;],
+                    };
+                    mainRequestForBothPersons.push(obj);
+                  } else {
+                    mainRequestForBothPersons[questionIndexInMainRequest][&#x27;answer&#x27;] &#x3D; singleQuestion[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;CALENDAR&#x27; ? this.datepipe.transform(new Date(this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]]), &#x27;yyyy-MM-dd&#x27;) : this.shared.personUwAnswers[singlePersonObj[&#x27;role&#x27;]][singleQuestion[&#x27;questionId&#x27;]];
+                  }
+                }
+            
+
+                if (singleQuestion[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;retFinancElgbl&#x27;) {
+                  let financialEligibilityAnswerIndex: any &#x3D; mainRequestForBothPersons.findIndex((singleAnswerObj: any) &#x3D;&gt; (singleAnswerObj[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;] &amp;&amp; singleAnswerObj[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; singleSection[&#x27;personUWId&#x27;]))
+                  let obj: any &#x3D; {
+                    personUWId: singleSection[&#x27;personUWId&#x27;],
+                    questionId: singleQuestion[&#x27;questionId&#x27;],
+                    answer: this.shared.financialEligibility,
+                    personUWParentId: 0,
+                    createdUser: this.commonService.getCookieValue(&#x27;userId&#x27;),
+                    clusterId: singleQuestion[&#x27;clusterId&#x27;],
+                  };
+                  if (financialEligibilityAnswerIndex &#x3D;&#x3D;&#x3D; this.numberConstant.numberminus1) {
+                    mainRequestForBothPersons.push(obj);
+                  } else {
+                    mainRequestForBothPersons[financialEligibilityAnswerIndex][&#x27;answer&#x27;] &#x3D; this.shared.financialEligibility;
+                  }
+                }
+
+              });
+            }
+          });
+        }
+      });
+      let distinctPersonIdFromRequest: any &#x3D; [...new Set(mainRequestForBothPersons.map((item: any) &#x3D;&gt; item.personUWId.toString()))];
+      if (!this.shared.checkIfValueIsEmpty(distinctPersonIdFromRequest)) {
+        mainRequestForLa &#x3D; mainRequestForBothPersons.filter((singleAnswer: any) &#x3D;&gt; singleAnswer[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; distinctPersonIdFromRequest[0])
+        this.shared.saveQuestionRequestLa &#x3D; mainRequestForLa;
+        if (distinctPersonIdFromRequest.length &#x3D;&#x3D;&#x3D; this.numberConstant.numberTwo) {
+          mainRequestForPh &#x3D; mainRequestForBothPersons.filter((singleAnswer: any) &#x3D;&gt; singleAnswer[&#x27;personUWId&#x27;] &#x3D;&#x3D;&#x3D; distinctPersonIdFromRequest[this.numberConstant.numberOne])
+        }
+      }
+    this.loaderService.display(true);
+ this.commonService.saveAnswers(mainRequestForLa, true).subscribe(
+  (response: any) &#x3D;&gt; {
+    if (!this.shared.checkIfValueIsEmpty(response)) {
+      this.finalMidJourneySave(mainRequestForLa , false);
+    } else {
+      this.loaderService.display(false);
+    }
+  },
+  (error: HttpErrorResponse) &#x3D;&gt; {
+     let errorMessage &#x3D; &#x27;Error while saving answers&#x27;;
+    errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+    this.shared.emptyToastNotifications();
+    this.shared.setToastrNotifications({
+      type: &#x27;error&#x27;,
+      message: errorMessage
+    });
+    this.loaderService.display(false);
+  }
+);
+
+  }
+}
+
+
+finalMidJourneySave(mainRequestForLa: any, isFinalSave: any) {
+   this.commonService.saveAnswers(mainRequestForLa, isFinalSave).subscribe(
+  (response: any) &#x3D;&gt; {
+    if (!this.shared.checkIfValueIsEmpty(response)) {
+       this.saveProposalForm();
+    } else {
+      this.loaderService.display(false);
+    }
+  },
+  (error: HttpErrorResponse) &#x3D;&gt; {
+     let errorMessage &#x3D; &#x27;Error while saving answers&#x27;;
+    errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+    this.shared.emptyToastNotifications();
+    this.shared.setToastrNotifications({
+      type: &#x27;error&#x27;,
+      message: errorMessage
+    });
+    this.loaderService.display(false);
+  }
+);
+}
+
+  validateCheckBoxField(question: any, role: string) {
+    let isValid &#x3D; false;
+    if (
+      !this.shared.checkIfValueIsEmpty(question) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(question[&#x27;domainValues&#x27;])
+    ) {
+      question[&#x27;domainValues&#x27;].forEach((option: any) &#x3D;&gt; {
+        if (
+          !this.shared.checkIfValueIsEmpty(
+            this.shared.personUwAnswers[role][option[&#x27;domainInternalValue&#x27;]]
+          ) &amp;&amp;
+          this.shared.personUwAnswers[role][option[&#x27;domainInternalValue&#x27;]]
+        ) {
+          isValid &#x3D; true;
+        }
+      });
+    }
+    return isValid;
+  }
+
+  saveProposalForm() {
+    let buildData: any &#x3D; {};
+
+    let personalDetails: any &#x3D; {
+      lifeAssured: {},
+      policyHolder: {},
+    };
+
+    let lifeAssuredRequestData: any &#x3D; {
+      person: {},
+      communication: [
+        {
+          contactType: &#x27;regular&#x27;,
+          mobileNo: &#x27;&#x27;,
+          emailId: &#x27;&#x27;
+        },
+        {
+          contactType: &#x27;alternativeNumber&#x27;,
+          mobileNo: &#x27;&#x27;,
+          emailId: &#x27;&#x27;
+        }
+      ],
+      address: {},
+      addressDocumentList: {}
+    };
+    if (!this.shared.checkIfValueIsEmpty(this.shared.personalDetails.lifeassuredpersonalDetails)) {
+      lifeAssuredRequestData[&#x27;addressDocumentList&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails[&#x27;addressDocumentList&#x27;];
+      lifeAssuredRequestData[&#x27;addressKycOcr&#x27;] &#x3D; this.validationService.addressKycOcr.lifeAssured;
+      lifeAssuredRequestData[&#x27;person&#x27;][&#x27;panRefId&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails[&#x27;panRefId&#x27;];
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailingAddressProof&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails[&#x27;mailingAddressProof&#x27;];
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressProof&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails[&#x27;currentAddressProof&#x27;];
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;permanentAddressProof&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails[&#x27;permanentAddressProof&#x27;];
+    }
+    lifeAssuredRequestData[&#x27;person&#x27;][
+      &#x27;firstName&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.firstName;
+    lifeAssuredRequestData[&#x27;person&#x27;][
+      &#x27;middleName&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.middleName;
+    lifeAssuredRequestData[&#x27;person&#x27;][
+      &#x27;lastName&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.lastName;
+    lifeAssuredRequestData[&#x27;person&#x27;][&#x27;fatherName&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.fatherName;
+    lifeAssuredRequestData[&#x27;person&#x27;][&#x27;motherName&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.motherName;
+    lifeAssuredRequestData[&#x27;person&#x27;][&#x27;gender&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.gender;
+    if (!this.shared.checkIfValueIsEmpty(this.shared.personalDetails.lifeassuredpersonalDetails.DOB)) {
+      lifeAssuredRequestData[&#x27;person&#x27;][&#x27;DOB&#x27;] &#x3D; this.datepipe
+        .transform(new Date(this.shared.personalDetails.lifeassuredpersonalDetails.DOB), &#x27;yyyy-MM-dd&#x27;)?.toString();
+    }
+    if (!this.shared.checkIfValueIsEmpty(this.shared.personalDetails.lifeassuredpersonalDetails.isDigitEmployee)) {
+      lifeAssuredRequestData[&#x27;person&#x27;][&#x27;isDigitEmployee&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.isDigitEmployee;
+    }
+    lifeAssuredRequestData[&#x27;person&#x27;][
+      &#x27;maritalStatus&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.maritalStatus;
+    lifeAssuredRequestData[&#x27;person&#x27;][
+      &#x27;panNumber&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.SingleLifePANLifeAssured;
+    lifeAssuredRequestData[&#x27;person&#x27;][&#x27;photographRefId&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.photographRefId;
+    lifeAssuredRequestData[&#x27;person&#x27;][&#x27;isNomineeOpted&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.isNomineeOpted;
+    lifeAssuredRequestData[&#x27;communication&#x27;][0][
+      &#x27;mobileNo&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mobileNo;
+    lifeAssuredRequestData[&#x27;communication&#x27;][0][
+      &#x27;emailId&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.emailId;
+    lifeAssuredRequestData[&#x27;communication&#x27;][1][
+      &#x27;mobileNo&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.alternateContactNo;
+    lifeAssuredRequestData[&#x27;communication&#x27;][1][
+      &#x27;emailId&#x27;
+    ] &#x3D; &#x27;&#x27;;
+    lifeAssuredRequestData[&#x27;address&#x27;][
+      &#x27;permanentAddress&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.permanentAddress;
+    lifeAssuredRequestData[&#x27;address&#x27;][
+      &#x27;pincode&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.pincode;
+    lifeAssuredRequestData[&#x27;address&#x27;][&#x27;city&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.city;
+    lifeAssuredRequestData[&#x27;address&#x27;][&#x27;state&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.state;
+
+
+
+    lifeAssuredRequestData[&#x27;address&#x27;][
+      &#x27;currentAddressSame&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.currentAddressSame;
+    if (this.shared.personalDetails.lifeassuredpersonalDetails.currentAddressSame) {
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddress&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.permanentAddress;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressPincode&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.pincode;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressCity&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.city;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressState&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.state;
+    } else {
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddress&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.currentAddress
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressPincode&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.currentAddressPincode;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressCity&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.currentAddressCity;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;currentAddressState&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.currentAddressState;
+    }
+
+    lifeAssuredRequestData[&#x27;address&#x27;][
+      &#x27;mailingAddressSame&#x27;
+    ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mailingAddressSame;
+
+    if (this.shared.personalDetails.lifeassuredpersonalDetails.mailingAddressSame) {
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressPincode&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.pincode;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressCity&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.city;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressState&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.state;
+      lifeAssuredRequestData[&#x27;address&#x27;][
+        &#x27;mailAddress&#x27;
+      ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.permanentAddress;
+    } else {
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressPincode&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mailAddressPincode;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressCity&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mailAddressCity;
+      lifeAssuredRequestData[&#x27;address&#x27;][&#x27;mailAddressState&#x27;] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mailAddressState;
+      lifeAssuredRequestData[&#x27;address&#x27;][
+        &#x27;mailAddress&#x27;
+      ] &#x3D; this.shared.personalDetails.lifeassuredpersonalDetails.mailAddress;
+    }
+
+    personalDetails[&#x27;lifeAssured&#x27;] &#x3D; lifeAssuredRequestData;
+    personalDetails[&#x27;policyHolder&#x27;] &#x3D; lifeAssuredRequestData;
+    buildData[&#x27;personDetails&#x27;] &#x3D; personalDetails;
+
+    // employment details
+    this.shared.employeeDetails.lifeAssured.yearlyIncome &#x3D; this.shared.removeComasAndCurrencySymbolFromNumberValues(this.shared.employeeDetails.lifeAssured.yearlyIncome);
+    buildData[&#x27;employmentDetails&#x27;] &#x3D; this.shared.employeeDetails;
+    buildData[&#x27;employmentDetails&#x27;].policyHolder &#x3D; this.shared.employeeDetails.lifeAssured;
+    buildData[&#x27;employmentDetails&#x27;].lifeAssured &#x3D; this.shared.employeeDetails.lifeAssured;
+    delete buildData[&#x27;employmentDetails&#x27;].lifeAssuredOne;
+    delete buildData[&#x27;employmentDetails&#x27;].lifeAssuredTwo;
+    buildData[&#x27;nomineeDetails&#x27;] &#x3D; this.shared.nomineeDetail_list;
+
+    // nominee details set
+
+    let nomineeFullName &#x3D; this.combiShareservice.nominees[0].fullName;
+    let names &#x3D; nomineeFullName.split(&#x27; &#x27;);
+    names &#x3D; names.filter(
+      (singleName: any) &#x3D;&gt;
+        !this.shared.checkIfValueIsEmpty(singleName)
+    );
+
+    buildData[&#x27;nomineeDetails&#x27;][0].firstName &#x3D; names[0] || &#x27;&#x27;;
+    if (names.length &#x3D;&#x3D;&#x3D; 2) {
+      buildData[&#x27;nomineeDetails&#x27;][0].middleName &#x3D; &#x27;&#x27;;
+      buildData[&#x27;nomineeDetails&#x27;][0].lastName &#x3D; names[1] || &#x27;&#x27;;
+    } else if (names.length &#x3D;&#x3D;&#x3D; 3) {
+      buildData[&#x27;nomineeDetails&#x27;][0].middleName &#x3D; names[1] || &#x27;&#x27;;
+      buildData[&#x27;nomineeDetails&#x27;][0].lastName &#x3D; names[2] || &#x27;&#x27;;
+    } else if (names.length &gt; 3) {
+      buildData[&#x27;nomineeDetails&#x27;][0].middleName &#x3D; names[1] || &#x27;&#x27;;
+      buildData[&#x27;nomineeDetails&#x27;][0].lastName &#x3D; names
+        .slice(2)
+        .join(&#x27; &#x27;);
+    }
+
+    buildData[&#x27;nomineeDetails&#x27;][0].relationship &#x3D; this.combiShareservice.nominees[0].relationship;
+    let maleRelationships &#x3D; [&#x27;B&#x27; , &#x27;V&#x27; , &#x27;H&#x27; , &#x27;Y&#x27; , &#x27;S&#x27;];
+    buildData[&#x27;nomineeDetails&#x27;][0].gender &#x3D; &#x27;Female&#x27;
+    if(maleRelationships.includes(this.combiShareservice.nominees[0].relationship) || this.shared.personalDetails.lifeassuredpersonalDetails.gender &#x3D;&#x3D;&#x3D; &#x27;Female&#x27;){
+      buildData[&#x27;nomineeDetails&#x27;][0].gender &#x3D; &#x27;Male&#x27;
+    } 
+    buildData[&#x27;nomineeDetails&#x27;][0].Dob &#x3D; this.datepipe.transform(new Date(this.combiShareservice.nominees[0].dateOfBirth), &#x27;yyyy-MM-dd&#x27;)?.toString();
+    buildData[&#x27;nomineeDetails&#x27;][0].personRole &#x3D; &#x27;nominee1&#x27;;
+    let communicationObjIndex &#x3D; this.shared.openQuoteResponse.personDetails.lifeAssured.communication.findIndex((singleObj: any) &#x3D;&gt; singleObj[&#x27;contactType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;regular&#x27;);
+    if(communicationObjIndex !&#x3D;&#x3D; -1){
+    buildData[&#x27;nomineeDetails&#x27;][0].mobileNo &#x3D; this.shared.openQuoteResponse.personDetails.lifeAssured.communication[communicationObjIndex].mobileNo;
+    buildData[&#x27;nomineeDetails&#x27;][0].emailId &#x3D; this.shared.openQuoteResponse.personDetails.lifeAssured.communication[communicationObjIndex].emailId;
+    } 
+    buildData[&#x27;nomineeDetails&#x27;][0].pincode &#x3D; this.shared.openQuoteResponse.personDetails.lifeAssured.address.pincode;
+    buildData[&#x27;nomineeDetails&#x27;][0].permanentAddress &#x3D; this.shared.openQuoteResponse.personDetails.lifeAssured.address.permanentAddress;
+
+    
+      // pass FATCA &amp;&amp; PEP
+      buildData[&#x27;personUWQuestionAnswers&#x27;] &#x3D; {
+        FATCA: [],
+        PEP: [],
+        nationalityDetails: []
+      };
+       if (!this.shared.checkIfValueIsEmpty(this.shared.personUwMasterObj)) {
+          let policyType &#x3D; this.validationService.basicDetails.policyType;
+        let LaIndex: any &#x3D; this.shared.personUwMasterObj.findIndex((singleObj: any) &#x3D;&gt;
+          policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27; ? singleObj[&#x27;role&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssured&#x27; : singleObj[&#x27;role&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssuredOne&#x27;
+        );
+
+
+          if (!this.shared.checkIfValueIsEmpty(this.shared.personUwMasterObj[LaIndex]) &amp;&amp; !this.shared.checkIfValueIsEmpty(this.shared.personUwMasterObj[LaIndex][&#x27;questionList&#x27;])) {
+          let filteredFATCAQuestionObj: any &#x3D; this.shared.personUwMasterObj[LaIndex][&#x27;questionList&#x27;].filter((section: any) &#x3D;&gt; section[&#x27;sectionName&#x27;] &#x3D;&#x3D;&#x3D; &#x27;FATCA Details&#x27;);
+          if (!this.shared.checkIfValueIsEmpty(filteredFATCAQuestionObj)) {
+            filteredFATCAQuestionObj[0][&#x27;questions&#x27;].forEach((singleQuestion: any) &#x3D;&gt; {
+              let filteredAnswerObjForLa: any &#x3D; this.shared.saveQuestionRequestLa.filter((answer: any) &#x3D;&gt; answer[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;]);
+              if (!this.shared.checkIfValueIsEmpty(filteredAnswerObjForLa)) {
+                buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;FATCA&#x27;].push(filteredAnswerObjForLa[0]);
+              }
+            });
+          }
+          let filteredPEPQuestionObj: any &#x3D; this.shared.personUwMasterObj[LaIndex][&#x27;questionList&#x27;].filter((section: any) &#x3D;&gt; section[&#x27;sectionName&#x27;] &#x3D;&#x3D;&#x3D; &#x27;PEP Details&#x27;);
+          if (!this.shared.checkIfValueIsEmpty(filteredPEPQuestionObj)) {
+            filteredPEPQuestionObj[0][&#x27;questions&#x27;].forEach((singleQuestion: any) &#x3D;&gt; {
+              let filteredAnswerObjForLa: any &#x3D; this.shared.saveQuestionRequestLa.filter((answer: any) &#x3D;&gt; answer[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;]);
+              if (!this.shared.checkIfValueIsEmpty(filteredAnswerObjForLa)) {
+                buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;PEP&#x27;].push(filteredAnswerObjForLa[0]);
+              }
+            });
+          }
+          let filteredNationalityQuestionObj: any &#x3D; this.shared.personUwMasterObj[LaIndex][&#x27;questionList&#x27;].filter((section: any) &#x3D;&gt; section[&#x27;sectionName&#x27;] &#x3D;&#x3D;&#x3D; &#x27;Nationality Details&#x27;);
+          if (!this.shared.checkIfValueIsEmpty(filteredNationalityQuestionObj)) {
+            filteredNationalityQuestionObj[0][&#x27;questions&#x27;].forEach((singleQuestion: any) &#x3D;&gt; {
+              let filteredAnswerObjForLa: any &#x3D; this.shared.saveQuestionRequestLa.filter((answer: any) &#x3D;&gt; answer[&#x27;questionId&#x27;] &#x3D;&#x3D;&#x3D; singleQuestion[&#x27;questionId&#x27;]);
+              if (!this.shared.checkIfValueIsEmpty(filteredAnswerObjForLa)) {
+                buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;].push(filteredAnswerObjForLa[0]);
+
+              }
+              // check if NRI is selected in nationality details :
+              if (singleQuestion[&#x27;cammundaQuestionCode&#x27;] &#x3D;&#x3D;&#x3D; &#x27;Nationality&#x27;) {
+                if (this.shared.personUwAnswers[&#x27;lifeAssured&#x27;][singleQuestion[&#x27;questionId&#x27;]] &#x3D;&#x3D;&#x3D; &#x27;forgnNational&#x27;) {
+                  let isPassportExists: any &#x3D; buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;].findIndex((singleAnswer: any) &#x3D;&gt; (!this.shared.checkIfValueIsEmpty(singleAnswer[&#x27;questionType&#x27;]) &amp;&amp; singleAnswer[&#x27;questionType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;PASSPORT_UPLOAD&#x27; &amp;&amp; singleAnswer[&#x27;personType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssured&#x27;));
+                  if (isPassportExists &#x3D;&#x3D;&#x3D; this.numberConstant.numberminus1) {
+                    let filteredPassportObjForLa: any &#x3D; this.validationService.questionsPassportUploadObj.filter((singleQuestion: any) &#x3D;&gt; singleQuestion[&#x27;personType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssured&#x27;);
+                    if (!this.shared.checkIfValueIsEmpty(filteredPassportObjForLa)) {
+                      buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;] &#x3D; buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;].concat(filteredPassportObjForLa);
+                    }
+                  }
+                } else {
+                  // user selected india : clear passport docs
+                  buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;] &#x3D; buildData[&#x27;personUWQuestionAnswers&#x27;][&#x27;nationalityDetails&#x27;].filter((singleNationalityObj: any) &#x3D;&gt; this.shared.checkIfValueIsEmpty(singleNationalityObj[&#x27;personType&#x27;]) || (!this.shared.checkIfValueIsEmpty(singleNationalityObj[&#x27;personType&#x27;]) &amp;&amp; (singleNationalityObj[&#x27;personType&#x27;] &#x3D;&#x3D;&#x3D; &#x27;lifeAssured&#x27; &amp;&amp; (this.shared.checkIfValueIsEmpty(singleNationalityObj[&#x27;questionType&#x27;]) || (!this.shared.checkIfValueIsEmpty(singleNationalityObj[&#x27;questionType&#x27;]) &amp;&amp; singleNationalityObj[&#x27;questionType&#x27;] !&#x3D;&#x3D; &#x27;PASSPORT_UPLOAD&#x27;))) || (this.shared.checkIfValueIsEmpty(singleNationalityObj[&#x27;personType&#x27;]))))
+                }
+              }
+            });
+          }
+        }
+
+       }
+
+
+    this.loaderService.display(true);
+    this.saveApplicationData(buildData);
+  }
+
+
+  saveApplicationData(data: any) {
+    this.commonService.saveApplicationData(data, &quot;saveApplicationData_combi-proposal-form.component.ts_926&quot;).subscribe(
+      (response: any) &#x3D;&gt; {
+        this.financialEligibility();
+      }, (error: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.shared.emptyToastNotifications();
+        let errormessage &#x3D; &#x27;Internal Server Error. Unable to handle this request.&#x27;;
+        if (error.error.displayMessage) { errormessage &#x3D; error.error.displayMessage; }
+      });
+
+  }
+
+  updateQuote() {  
+    this.commonService.updateQUOTES({}).subscribe(
+      (response: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.isConfirmed &#x3D; true;
+      }, (error: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.shared.emptyToastNotifications();
+        let errormessage &#x3D; &#x27;Internal Server Error. Unable to handle this request.&#x27;;
+        if (error.error.displayMessage) { errormessage &#x3D; error.error.displayMessage; }
+      });
+  }
+
+  isDeclarationFilled() {
+    let isValid &#x3D; true;
+    if (!this.combiShareservice.applicationRequestData.proposalFormAccurate) {
+      this.shared.emptyToastNotifications();
+      this.shared.notifyAndReturnFalse(&#x27;Declaration is Mandatory&#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (!this.combiShareservice.applicationRequestData.readAndUnderstood &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(this.shared.openQuoteResponse) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(
+        this.shared.openQuoteResponse.quickQuotecontract
+      ) &amp;&amp;
+      !this.shared.checkIfValueIsEmpty(
+        this.shared.openQuoteResponse.quickQuotecontract
+          .subInsuranceProductCode
+      ) &amp;&amp;
+      (this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MCP02&#x27; ||
+        this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MCP05&#x27; ||
+        this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MCP99&#x27; ||
+        this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MTP05&#x27; ||
+        this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MTP99&#x27; ||
+        this.shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+        &#x27;MTP02&#x27;)
+    ) {
+      this.shared.emptyToastNotifications();
+      this.shared.notifyAndReturnFalse(&#x27;Declaration is Mandatory&#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (!this.combiShareservice.applicationRequestData.conscentSharing) {
+      this.shared.emptyToastNotifications();
+      this.shared.notifyAndReturnFalse(&#x27;Declaration is Mandatory&#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+
+     if (!this.combiShareservice.applicationRequestData.cisConditionAccept) {
+      this.shared.emptyToastNotifications();
+      this.shared.notifyAndReturnFalse(&#x27;Declaration is Mandatory&#x27;);
+      isValid &#x3D; false;
+      return false;
+    }
+
+    if (isValid) {
+      this.openOtpBottomSheet();
+    }
+  }
+
+  openOtpBottomSheet() {
+    this.bottomSheet.open(CombiOtpBottomsheetComponent, {
+      panelClass: &#x27;full-width-bottom-sheet&#x27;
+    });
+  }
+  downloadProposalForm(type: any, communication:any, quoteFlag:any) {
+    if (type &#x3D;&#x3D;&#x3D; &#x27;proposal&#x27;) {
+    let documentCode &#x3D; &#x27;02&#x27;;
+    // this.validationService.downloadDMSDocument(communication, quoteFlag, documentCode, &#x27;&#x27;);
+      this.loaderService.display(true);
+        this.commonService.downloadTransctionDMS(communication, quoteFlag, documentCode, &#x27;&#x27;, false).subscribe(
+        (response: any) &#x3D;&gt; {
+          if(!this.shared.checkIfValueIsEmpty(response) &amp;&amp; response.downloadUrl){
+              let url &#x3D; response.downloadUrl;
+               window.open(url, &#x27;_blank&#x27;);
+               this.combiShareservice.documentDownload.downloadProposalForm &#x3D; true;
+          }
+          this.loaderService.display(false);
+        },
+        (error: HttpErrorResponse) &#x3D;&gt; {
+          this.combiShareservice.documentDownload.downloadProposalForm &#x3D; false;
+          this.shared.emptyToastNotifications();
+      let errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+      this.shared.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+          this.loaderService.display(false);
+        }
+      );
+    } else if (type &#x3D;&#x3D;&#x3D; &#x27;kfd&#x27;){
+      let documentCode &#x3D; &#x27;06&#x27;;
+     this.loaderService.display(true);
+       this.commonService.downloadTransctionDMS(communication, quoteFlag, documentCode, &#x27;&#x27;, false).subscribe(
+        (response: any) &#x3D;&gt; {
+          if(!this.shared.checkIfValueIsEmpty(response) &amp;&amp; response.downloadUrl){
+            this.combiShareservice.documentDownload.downloadCIS &#x3D; true;
+              let url &#x3D; response.downloadUrl;
+               window.open(url, &#x27;_blank&#x27;);
+          }
+          this.loaderService.display(false);
+        },
+        (error: HttpErrorResponse) &#x3D;&gt; {
+          this.combiShareservice.documentDownload.downloadKFD &#x3D; false;
+          this.shared.emptyToastNotifications();
+      let errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+      this.shared.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+          this.loaderService.display(false);
+        }
+      );
+    } else if (type &#x3D;&#x3D;&#x3D; &#x27;cis&#x27;){
+      let documentCode &#x3D; &#x27;06&#x27;;
+     this.loaderService.display(true);
+       this.commonService.downloadTransctionDMS(communication, quoteFlag, documentCode, &#x27;&#x27;, false).subscribe(
+        (response: any) &#x3D;&gt; {
+          if(!this.shared.checkIfValueIsEmpty(response) &amp;&amp; response.downloadUrl){
+            this.combiShareservice.documentDownload.downloadCIS &#x3D; true;
+              let url &#x3D; response.downloadUrl;
+               window.open(url, &#x27;_blank&#x27;);
+          }
+          this.loaderService.display(false);
+        },
+        (error: HttpErrorResponse) &#x3D;&gt; {
+          this.combiShareservice.documentDownload.downloadKFD &#x3D; false;
+          this.shared.emptyToastNotifications();
+      let errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+      this.shared.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+          this.loaderService.display(false);
+        }
+      );
+
+    }
+
+  }
+  financialEligibility(){
+    this.loaderService.display(true);
+    this.commonService.financiaEligiblity().subscribe(
+      (response: any) &#x3D;&gt; {
+        if (!this.shared.checkIfValueIsEmpty(response)) {
+          this.updateQuote();
+        }
+        else{
+          this.loaderService.display(false);
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        let errorMessage &#x3D;
+          &#x27;Internal Server Error. Unable to handle this request.&#x27;;
+        this.shared.emptyToastNotifications();
+        this.shared.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+        this.loaderService.display(false);
+      }
+    )
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;head&gt;
+  &lt;meta charset&#x3D;&quot;utf-8&quot; /&gt;
+  &lt;meta name&#x3D;&quot;viewport&quot; content&#x3D;&quot;width&#x3D;device-width, initial-scale&#x3D;1&quot; /&gt;
+  &lt;link
+    rel&#x3D;&quot;stylesheet&quot;
+    href&#x3D;&quot;https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css&quot;
+  /&gt;
+  &lt;script src&#x3D;&quot;https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src&#x3D;&quot;https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script src&#x3D;&quot;https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js&quot;&gt;&lt;/script&gt;
+  &lt;link href&#x3D;&quot;https://fonts.googleapis.com/css?family&#x3D;Muli&quot; rel&#x3D;&quot;stylesheet&quot; /&gt;
+&lt;/head&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+  &lt;app-combi-login
+    *ngIf&#x3D;&quot;shared.isCustomerLoginForCombi &amp;&amp; shared.isOpenQuoteExecutedForCombi&quot;
+  &gt;&lt;/app-combi-login&gt;
+  &lt;div
+    *ngIf&#x3D;&quot;
+      !shared.isCustomerLoginForCombi &amp;&amp; shared.isOpenQuoteExecutedForCombi
+    &quot;
+  &gt;
+    &lt;div class&#x3D;&quot;header&quot;&gt;
+      &lt;div class&#x3D;&quot;logo&quot;&gt;
+        &lt;img
+          src&#x3D;&quot;https://cdn.godigit.com/retail-life/digitLogo.png&quot;
+          alt&#x3D;&quot;Logo&quot;
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- product details --&gt;
+    &lt;mat-expansion-panel *ngIf&#x3D;&quot;isMobile &amp;&amp; false&quot;&gt;
+      &lt;mat-expansion-panel-header&gt;
+        Product Details
+      &lt;/mat-expansion-panel-header&gt;
+      &lt;div class&#x3D;&quot;plan-details&quot; style&#x3D;&quot;padding: 10px;&quot;&gt;
+        &lt;h4 class&#x3D;&quot;product-details&quot;&gt;Cost Breakdown&lt;/h4&gt;
+        &lt;p
+          style&#x3D;&quot;font-size: 12px;
+    color: #000000 !important;
+    font-weight: 700;&quot;
+        &gt;
+          For Life Insurance
+        &lt;/p&gt;
+        &lt;table class&#x3D;&quot;table&quot;&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Life Annualised premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 12,025&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;life Net premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 12,025&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Life GST (18%)&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 2,250&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Total Premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 21,788&lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Total GST (18%)&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 14,007&lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr&gt;
+              &lt;td
+                class&#x3D;&quot;price_summery&quot;
+                style&#x3D;&quot;color:#000000; font-weight: 700;font-size:16px&quot;
+              &gt;
+                Total Premium
+              &lt;/td&gt;
+              &lt;td
+                class&#x3D;&quot;price_summery&quot;
+                style&#x3D;&quot;text-align: right;color:#000000; font-weight: 700;font-size:16px&quot;
+              &gt;
+                ₹ 35,795
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+      &lt;div&gt;&lt;/div&gt;
+    &lt;/mat-expansion-panel&gt;
+    &lt;!-- personal details --&gt;
+    &lt;div
+      class&#x3D;&quot;image-container&quot;
+      style&#x3D;&quot;margin-top: 25px; height: 80px; position: relative;&quot;
+    &gt;
+      &lt;div class&#x3D;&quot;first-image&quot;&gt;
+        &lt;h4 class&#x3D;&quot;glow-term-insurance&quot;&gt;Digit Glow Term life insurance&lt;/h4&gt;
+      &lt;/div&gt;
+      &lt;!-- &lt;img
+        src&#x3D;&quot;https://cdn.godigit.com/retail-life/KFD_Lumpsum_V2_16022024+2.pdf+-+Page+1+of+8.png&quot;
+        class&#x3D;&quot;first-image&quot;
+      /&gt; --&gt;
+      &lt;img
+        src&#x3D;&quot;https://cdn.godigit.com/retail-life/KFD_Lumpsum_V2_16022024+2.pdf+-+Page+1+of+7.png&quot;
+        class&#x3D;&quot;full-width-image second-image&quot;
+      /&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;page-container&quot;&gt;
+      &lt;div class&#x3D;&quot;col-lg-12 mt-3&quot;&gt;
+        &lt;h3 class&#x3D;&quot;welcome-text&quot;&gt;Hi, {{ shared.kfdCustomerName }}&lt;/h3&gt;
+        &lt;h4 class&#x3D;&quot;sub-text&quot;&gt;Kindly fill the below details to continue.&lt;/h4&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;page-container&quot;&gt;
+      &lt;div class&#x3D;&quot;col-sm-9 pr-0&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;!isConfirmed&quot;&gt;
+          &lt;div
+            class&#x3D;&quot;row&quot;
+            *ngIf&#x3D;&quot;
+              validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27; &amp;&amp;
+              !validationService.basicDetails.isSamePolicyHolder
+            &quot;
+          &gt;
+            &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+              &lt;h4 class&#x3D;&quot;page-headline&quot;&gt;Life Assured&lt;/h4&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;
+              &lt;h4 class&#x3D;&quot;page-headline&quot;&gt;Policy Holder&lt;/h4&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;div class&#x3D;&quot;col-12 pr-0&quot;&gt;
+              &lt;app-combi-personal-details&gt;&lt;/app-combi-personal-details&gt;
+              &lt;div class&#x3D;&quot;row&quot;&gt;&lt;/div&gt;
+              &lt;app-combi-medical-question&gt;&lt;/app-combi-medical-question&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div&gt;
+            &lt;div
+              class&#x3D;&quot;col-12&quot;
+              style&#x3D;&quot;padding: 0px;&quot;
+              [ngClass]&#x3D;&quot;{
+                &#x27; col-md-6&#x27;: !validationService.basicDetails.isSamePolicyHolder
+              }&quot;
+            &gt;
+              &lt;app-combi-nominee-details&gt;&lt;/app-combi-nominee-details&gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;col-12 col-md-6&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;!-- &lt;div class&#x3D;&quot;row&quot;&gt;
+            &lt;div class&#x3D;&quot;col-12&quot;&gt;
+              &lt;mat-checkbox
+                name&#x3D;&quot;hardCopy&quot;
+                [(ngModel)]&#x3D;&quot;combiShareservice.applicationRequestData.hardCopy&quot;
+              &gt;
+                I want to save paper, please email me the policy copy.
+              &lt;/mat-checkbox&gt;
+            &lt;/div&gt;
+          &lt;/div&gt; --&gt;
+        &lt;/div&gt;
+
+        &lt;div *ngIf&#x3D;&quot;isConfirmed&quot;&gt;
+          &lt;h4 class&#x3D;&quot;sub-text&quot;&gt;
+            Kindly view the contents of Proposal Form
+            &lt;span
+              *ngIf&#x3D;&quot;
+                !shared.checkIfValueIsEmpty(shared.openQuoteResponse) &amp;&amp;
+                !shared.checkIfValueIsEmpty(
+                  shared.openQuoteResponse.quickQuotecontract
+                ) &amp;&amp;
+                !shared.checkIfValueIsEmpty(
+                  shared.openQuoteResponse.quickQuotecontract
+                    .subInsuranceProductCode
+                ) &amp;&amp;
+                (shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                  &#x27;MCP02&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MCP05&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MCP99&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP05&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP99&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP02&#x27;)
+              &quot;
+              &gt;and Key Feature Document (KFD)&lt;/span
+            &gt;, by clicking on the links mentioned below. This step is required
+            to gain access to the policy document. Please complete this step as
+            soon as you can.
+          &lt;/h4&gt;
+
+          &lt;div class&#x3D;&quot;col-12  col-md-6&quot;&gt;
+            &lt;div
+              class&#x3D;&quot;download-document&quot;
+              (click)&#x3D;&quot;downloadProposalForm(&#x27;proposal&#x27;, false, true)&quot;
+            &gt;
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                [ngClass]&#x3D;&quot;
+                  combiShareservice.documentDownload.downloadProposalForm
+                    ? &#x27;read&#x27;
+                    : &#x27;read-unread&#x27;
+                &quot;
+              &gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Opened&quot;
+                /&gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;!combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Unread&quot;
+                /&gt;
+
+                {{
+                  combiShareservice.documentDownload.downloadProposalForm
+                    ? &quot;Opened&quot;
+                    : &quot;Unread&quot;
+                }}
+              &lt;/button&gt;
+              &lt;div style&#x3D;&quot;display: flex;height: 100%;&quot;&gt;
+                &lt;div
+                  [ngClass]&#x3D;&quot;
+                    combiShareservice.documentDownload.downloadProposalForm
+                      ? &#x27;vertical-line-green&#x27;
+                      : &#x27;vertical-line-yellow&#x27;
+                  &quot;
+                &gt;&lt;/div&gt;
+                &lt;div class&#x3D;&quot;download-proposal-form&quot;&gt;
+                  &lt;img
+                    src&#x3D;&quot;https://cdn.godigit.com/retail-life/Vector+(1).svg&quot;
+                    style&#x3D;&quot;height: 22px !important;&quot;
+                  /&gt;
+                  &lt;span class&#x3D;&quot;under-line&quot;&gt;Download proposal form&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-12  col-md-6&quot; *ngIf&#x3D;&quot;false&quot;&gt;
+            &lt;div
+              class&#x3D;&quot;download-document&quot;
+              (click)&#x3D;&quot;downloadProposalForm(&#x27;kfd&#x27;, false, true)&quot;
+            &gt;
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                [ngClass]&#x3D;&quot;
+                  combiShareservice.documentDownload.downloadKFD
+                    ? &#x27;read&#x27;
+                    : &#x27;read-unread&#x27;
+                &quot;
+              &gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Opened&quot;
+                /&gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;!combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Unread&quot;
+                /&gt;
+
+                {{
+                  combiShareservice.documentDownload.downloadKFD
+                    ? &quot;Opened&quot;
+                    : &quot;Unread&quot;
+                }}
+              &lt;/button&gt;
+              &lt;div style&#x3D;&quot;display: flex;height: 100%;&quot;&gt;
+                &lt;div
+                  [ngClass]&#x3D;&quot;
+                    combiShareservice.documentDownload.downloadKFD
+                      ? &#x27;vertical-line-green&#x27;
+                      : &#x27;vertical-line-yellow&#x27;
+                  &quot;
+                &gt;&lt;/div&gt;
+                &lt;div class&#x3D;&quot;download-proposal-form&quot;&gt;
+                  &lt;img
+                    src&#x3D;&quot;https://cdn.godigit.com/retail-life/Vector+(1).svg&quot;
+                    style&#x3D;&quot;height: 22px !important;&quot;
+                  /&gt;
+                  &lt;span class&#x3D;&quot;under-line&quot;&gt;Download KFD document&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- download CIS document section start --&gt;
+
+          &lt;div class&#x3D;&quot;col-12  col-md-6&quot;&gt;
+            &lt;div
+              class&#x3D;&quot;download-document&quot;
+              (click)&#x3D;&quot;downloadProposalForm(&#x27;cis&#x27;, false, true)&quot;
+            &gt;
+              &lt;button
+                type&#x3D;&quot;button&quot;
+                [ngClass]&#x3D;&quot;
+                  combiShareservice.documentDownload.downloadCIS
+                    ? &#x27;read&#x27;
+                    : &#x27;read-unread&#x27;
+                &quot;
+              &gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Opened&quot;
+                /&gt;
+                &lt;img
+                  *ngIf&#x3D;&quot;!combiShareservice.documentDownload.downloadKFD&quot;
+                  src&#x3D;&quot;https://cdn.godigit.com/retail-life/ClockCountdown.svg&quot;
+                  alt&#x3D;&quot;Unread&quot;
+                /&gt;
+
+                {{
+                  combiShareservice.documentDownload.downloadCIS
+                    ? &quot;Opened&quot;
+                    : &quot;Unread&quot;
+                }}
+              &lt;/button&gt;
+              &lt;div style&#x3D;&quot;display: flex;height: 100%;&quot;&gt;
+                &lt;div
+                  [ngClass]&#x3D;&quot;
+                    combiShareservice.documentDownload.downloadCIS
+                      ? &#x27;vertical-line-green&#x27;
+                      : &#x27;vertical-line-yellow&#x27;
+                  &quot;
+                &gt;&lt;/div&gt;
+                &lt;div class&#x3D;&quot;download-proposal-form&quot;&gt;
+                  &lt;img
+                    src&#x3D;&quot;https://cdn.godigit.com/retail-life/Vector+(1).svg&quot;
+                    style&#x3D;&quot;height: 22px !important;&quot;
+                  /&gt;
+                  &lt;span class&#x3D;&quot;under-line&quot;&gt;Customer Information sheet&lt;/span&gt;
+                &lt;/div&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;!-- download cis document section end --&gt;
+
+          &lt;div class&#x3D;&quot;col-12&quot;&gt;
+            &lt;mat-checkbox
+              name&#x3D;&quot;proposalFormAccurate&quot;
+              [(ngModel)]&#x3D;&quot;
+                combiShareservice.applicationRequestData.proposalFormAccurate
+              &quot;
+            &gt;
+              I confirm that the information in the proposal form is accurate.
+            &lt;/mat-checkbox&gt;
+
+            &lt;mat-checkbox
+              name&#x3D;&quot;cisConditionAccept&quot;
+              [(ngModel)]&#x3D;&quot;
+                combiShareservice.applicationRequestData.cisConditionAccept
+              &quot;
+              style&#x3D;&quot;margin-top:20px&quot;
+            &gt;
+              I have read the above and confirm having noted the details of
+              Customer Information Sheet (CIS).
+            &lt;/mat-checkbox&gt;
+
+            &lt;mat-checkbox
+              name&#x3D;&quot;readAndUnderstood&quot;
+              [(ngModel)]&#x3D;&quot;
+                combiShareservice.applicationRequestData.readAndUnderstood
+              &quot;
+              style&#x3D;&quot;margin-top:20px&quot;
+              *ngIf&#x3D;&quot;
+                !shared.checkIfValueIsEmpty(shared.openQuoteResponse) &amp;&amp;
+                !shared.checkIfValueIsEmpty(
+                  shared.openQuoteResponse.quickQuotecontract
+                ) &amp;&amp;
+                !shared.checkIfValueIsEmpty(
+                  shared.openQuoteResponse.quickQuotecontract
+                    .subInsuranceProductCode
+                ) &amp;&amp;
+                (shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                  &#x27;MCP02&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MCP05&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MCP99&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP05&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP99&#x27; ||
+                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() &#x3D;&#x3D;&#x3D;
+                    &#x27;MTP02&#x27;)
+              &quot;
+            &gt;
+              I declare that I/we have read and understood the Key Feature
+              Document (KFD) displayed in regard to the Product and confirm our
+              acceptance to the content of the KFD.
+            &lt;/mat-checkbox&gt;
+            &lt;mat-checkbox
+              name&#x3D;&quot;conscentSharing&quot;
+              [(ngModel)]&#x3D;&quot;
+                combiShareservice.applicationRequestData.conscentSharing
+              &quot;
+              style&#x3D;&quot;margin-top:20px&quot;
+            &gt;
+              I consent to sharing and using of my KYC/CKYC &amp; all other
+              information by and between Digit Life Insurance and Digit General
+              Insurance.
+            &lt;/mat-checkbox&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class&#x3D;&quot;col-sm-3 plan-details d-none d-sm-block&quot; *ngIf&#x3D;&quot;false&quot;&gt;
+        &lt;h4 class&#x3D;&quot;product-details&quot;&gt;Cost Breakdown&lt;/h4&gt;
+        &lt;p
+          style&#x3D;&quot;font-size: 12px;
+    color: #000000 !important;
+    font-weight: 700;&quot;
+        &gt;
+          For Life Insurance
+        &lt;/p&gt;
+        &lt;table class&#x3D;&quot;table&quot;&gt;
+          &lt;tbody&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Life Annualised premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 12,025&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;life Net premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 12,025&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Life GST (18%)&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 2,250&lt;/td&gt;
+            &lt;/tr&gt;
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Total Premium&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 21,788&lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot;&gt;Total GST (18%)&lt;/td&gt;
+              &lt;td class&#x3D;&quot;price_summery&quot; style&#x3D;&quot;text-align: right;&quot;&gt;₹ 14,007&lt;/td&gt;
+            &lt;/tr&gt;
+
+            &lt;tr&gt;
+              &lt;td
+                class&#x3D;&quot;price_summery&quot;
+                style&#x3D;&quot;color:#000000; font-weight: 700;font-size:16px&quot;
+              &gt;
+                Total Premium
+              &lt;/td&gt;
+              &lt;td
+                class&#x3D;&quot;price_summery&quot;
+                style&#x3D;&quot;text-align: right;color:#000000; font-weight: 700;font-size:16px&quot;
+              &gt;
+                ₹ 35,795
+              &lt;/td&gt;
+            &lt;/tr&gt;
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;height:100px&quot;&gt;&lt;/div&gt;
+  &lt;app-toaster-notification&gt;&lt;/app-toaster-notification&gt;
+  &lt;div
+    class&#x3D;&quot;fixed-footer&quot;
+    *ngIf&#x3D;&quot;
+      !shared.isCustomerLoginForCombi &amp;&amp; shared.isOpenQuoteExecutedForCombi
+    &quot;
+  &gt;
+    &lt;button
+      (click)&#x3D;&quot;isDeclarationFilled()&quot;
+      class&#x3D;&quot;btn btn-primary continue-button&quot;
+      *ngIf&#x3D;&quot;isConfirmed&quot;
+    &gt;
+      Generate OTP
+    &lt;/button&gt;
+    &lt;button
+      class&#x3D;&quot;btn btn-primary continue-button&quot;
+      (click)&#x3D;&quot;checkFormValidation()&quot;
+      *ngIf&#x3D;&quot;!isConfirmed&quot;
+    &gt;
+      Continue
+    &lt;/button&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./combi-proposal-form.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">* {
+  font-family: Muli;
+  color: #444444 !important;
+}
+.container-fluid {
+  padding: 0;
+}
+
+.header {
+  width: 100%;
+  background-color: #f8f9fa;
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+  box-shadow: 0px 2px 4px 0px #00000029 !important;
+}
+
+.glow-term-insurance {
+  color: #ffbb00 !important;
+  font-size: 18px;
+  font-family: Muli;
+  font-weight: 900;
+  text-transform: uppercase;
+  word-wrap: break-word;
+}
+
+.logo img {
+  height: 50px;
+}
+
+.welcome-text {
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 22.59px;
+  text-align: left;
+}
+.sub-text {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24.57px;
+}
+.main-page {
+  padding: 20px 25px;
+}
+.page-container {
+  width: 98% !important;
+  margin: auto !important;
+}
+
+.full-width-image {
+  width: 100%;
+  height: 80px;
+}
+.plan-details {
+  background-color: #f8f9fa;
+  border-radius: 10px;
+  box-shadow: 0px 2px 4px 0px #00000029 !important;
+  min-height: 240px;
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+}
+
+.first-image {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+.second-image {
+  width: 100%;
+  display: block;
+  z-index: 1;
+}
+.page-headline {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 800;
+  background: #ffc110;
+  border-radius: 8px;
+  padding: 10px;
+}
+.fixed-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  background-color: #f8f9fa; /* Change this to your desired background color */
+  padding: 10px 20px; /* Adjust padding as needed */
+  box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1); /* Optional: Add a shadow for better visibility */
+  display: flex;
+  justify-content: flex-end; /* Align items to the right */
+  align-items: center;
+}
+
+.continue-button {
+  margin-right: 20px; /* Adjust margin as needed */
+  width: 327px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 800;
+  border: none;
+}
+.continue-button:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+.page-heading {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20.08px;
+  text-align: left;
+  margin-top: 20px;
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 17px !important;
+  font-family: &quot;Mulish&quot; !important;
+  height: 22px !important;
+}
+::ng-deep .mat-mdc-input-element {
+  font-size: 15px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 13px 0 23px 0 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-form-field-invalid .mat-form-field-label {
+  color: red !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep
+  .mat-form-field-appearance-outline.mat-focused
+  .mat-form-field-outline-thick {
+  color: #fa0 !important;
+  opacity: 0.7;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-focused .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 20px !important;
+  background: white !important;
+  width: max-content !important;
+  font-weight: 500;
+  font-family: &quot;Mulish&quot;;
+}
+input[type&#x3D;&quot;number&quot;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+input[type&#x3D;&quot;text&quot;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+::ng-deep .mat-mdc-form-field {
+  height: 55px;
+}
+
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-input-element {
+  caret-color: #999999;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline.mat-form-field-invalid.mat-form-field-invalid
+  .mat-form-field-outline-thick {
+  color: #ff0000 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 0px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-suffix {
+  top: -3px !important;
+  right: -4px;
+}
+.input-full-width {
+  width: 100%;
+  margin-bottom: 28px;
+}
+.btn-primary {
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-checked.mat-accent .mat-checkbox-background {
+  background-color: #ffbb00;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  font-size: 16px !important;
+  font-weight: 400 !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  line-height: 24px;
+}
+.download-document {
+  border: 0.5px solid #dddddd;
+  border-radius: 12px;
+  box-shadow: 0px 2px 24px 2px #e3e6ec7a;
+  height: 61px;
+  position: relative;
+  height: 61px;
+  cursor: pointer;
+}
+
+.read-unread {
+  position: absolute;
+  right: 0px;
+  height: 30px;
+  padding: 0;
+  width: 73px;
+  background: #fffaeb;
+  border: none;
+  border-radius: 0px 12px 0px 12px;
+  font-size: 10px;
+}
+.read {
+  position: absolute;
+  right: 0px;
+  height: 30px;
+  padding: 0;
+  width: 73px;
+  background: #ebfeec;
+  border: none;
+  border-radius: 0px 12px 0px 12px;
+  font-size: 10px;
+}
+.vertical-line-yellow {
+  border-left: 6px solid #ffbb00;
+  margin-right: 15px;
+  border-radius: 12px 0px 0px 12px;
+  margin-left: 0px;
+}
+.vertical-line-green {
+  border-left: 6px solid #0bb68b;
+  margin-right: 15px;
+  border-radius: 12px 0px 0px 12px;
+  margin-left: 0px;
+}
+
+.under-line {
+  height: max-content;
+  border-bottom: 1px solid #444444;
+  cursor: pointer !important;
+}
+.download-proposal-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 14px;
+  font-weight: 700;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow-wrapper {
+  width: max-content !important;
+}
+.product-details {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 15px;
+}
+.price_summery {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.full-width-bottom-sheet .mat-bottom-sheet-container {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 50vh !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline.mat-form-field-can-float.mat-form-field-should-float
+  .mat-form-field-label {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  color: #999999 !important;
+}
+
+@media only screen and (max-width: 600px) {
+  .glow-term-insurance {
+    font-size: 13px !important;
+    white-space: nowrap;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><head>  <meta charset="utf-8" />  <meta name="viewport" content="width=device-width, initial-scale=1" />  <link    rel="stylesheet"    href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"  />  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.slim.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>  <link href="https://fonts.googleapis.com/css?family=Muli" rel="stylesheet" /></head><div class="container-fluid">  <app-combi-login    *ngIf="shared.isCustomerLoginForCombi && shared.isOpenQuoteExecutedForCombi"  ></app-combi-login>  <div    *ngIf="      !shared.isCustomerLoginForCombi && shared.isOpenQuoteExecutedForCombi    "  >    <div class="header">      <div class="logo">        <img          src="https://cdn.godigit.com/retail-life/digitLogo.png"          alt="Logo"        />      </div>    </div>    <!-- product details -->    <mat-expansion-panel *ngIf="isMobile && false">      <mat-expansion-panel-header>        Product Details      </mat-expansion-panel-header>      <div class="plan-details" style="padding: 10px;">        <h4 class="product-details">Cost Breakdown</h4>        <p          style="font-size: 12px;    color: #000000 !important;    font-weight: 700;"        >          For Life Insurance        </p>        <table class="table">          <tbody>            <tr>              <td class="price_summery">Life Annualised premium</td>              <td class="price_summery" style="text-align: right;">₹ 12,025</td>            </tr>            <tr>              <td class="price_summery">life Net premium</td>              <td class="price_summery" style="text-align: right;">₹ 12,025</td>            </tr>            <tr>              <td class="price_summery">Life GST (18%)</td>              <td class="price_summery" style="text-align: right;">₹ 2,250</td>            </tr>            <tr>              <td class="price_summery">Total Premium</td>              <td class="price_summery" style="text-align: right;">₹ 21,788</td>            </tr>            <tr>              <td class="price_summery">Total GST (18%)</td>              <td class="price_summery" style="text-align: right;">₹ 14,007</td>            </tr>            <tr>              <td                class="price_summery"                style="color:#000000; font-weight: 700;font-size:16px"              >                Total Premium              </td>              <td                class="price_summery"                style="text-align: right;color:#000000; font-weight: 700;font-size:16px"              >                ₹ 35,795              </td>            </tr>          </tbody>        </table>      </div>      <div></div>    </mat-expansion-panel>    <!-- personal details -->    <div      class="image-container"      style="margin-top: 25px; height: 80px; position: relative;"    >      <div class="first-image">        <h4 class="glow-term-insurance">Digit Glow Term life insurance</h4>      </div>      <!-- <img        src="https://cdn.godigit.com/retail-life/KFD_Lumpsum_V2_16022024+2.pdf+-+Page+1+of+8.png"        class="first-image"      /> -->      <img        src="https://cdn.godigit.com/retail-life/KFD_Lumpsum_V2_16022024+2.pdf+-+Page+1+of+7.png"        class="full-width-image second-image"      />    </div>    <div class="page-container">      <div class="col-lg-12 mt-3">        <h3 class="welcome-text">Hi, {{ shared.kfdCustomerName }}</h3>        <h4 class="sub-text">Kindly fill the below details to continue.</h4>      </div>    </div>    <div class="page-container">      <div class="col-sm-9 pr-0">        <div *ngIf="!isConfirmed">          <div            class="row"            *ngIf="              validationService.basicDetails.policyType === \'singlelife\' &&              !validationService.basicDetails.isSamePolicyHolder            "          >            <div class="col-12 col-md-6">              <h4 class="page-headline">Life Assured</h4>            </div>            <div class="col-12 col-md-6">              <h4 class="page-headline">Policy Holder</h4>            </div>          </div>          <div class="row">            <div class="col-12 pr-0">              <app-combi-personal-details></app-combi-personal-details>              <div class="row"></div>              <app-combi-medical-question></app-combi-medical-question>            </div>          </div>          <div>            <div              class="col-12"              style="padding: 0px;"              [ngClass]="{                \' col-md-6\': !validationService.basicDetails.isSamePolicyHolder              }"            >              <app-combi-nominee-details></app-combi-nominee-details>            </div>            <div class="col-12 col-md-6"></div>          </div>          <!-- <div class="row">            <div class="col-12">              <mat-checkbox                name="hardCopy"                [(ngModel)]="combiShareservice.applicationRequestData.hardCopy"              >                I want to save paper, please email me the policy copy.              </mat-checkbox>            </div>          </div> -->        </div>        <div *ngIf="isConfirmed">          <h4 class="sub-text">            Kindly view the contents of Proposal Form            <span              *ngIf="                !shared.checkIfValueIsEmpty(shared.openQuoteResponse) &&                !shared.checkIfValueIsEmpty(                  shared.openQuoteResponse.quickQuotecontract                ) &&                !shared.checkIfValueIsEmpty(                  shared.openQuoteResponse.quickQuotecontract                    .subInsuranceProductCode                ) &&                (shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                  \'MCP02\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MCP05\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MCP99\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP05\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP99\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP02\')              "              >and Key Feature Document (KFD)</span            >, by clicking on the links mentioned below. This step is required            to gain access to the policy document. Please complete this step as            soon as you can.          </h4>          <div class="col-12  col-md-6">            <div              class="download-document"              (click)="downloadProposalForm(\'proposal\', false, true)"            >              <button                type="button"                [ngClass]="                  combiShareservice.documentDownload.downloadProposalForm                    ? \'read\'                    : \'read-unread\'                "              >                <img                  *ngIf="combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Opened"                />                <img                  *ngIf="!combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Unread"                />                {{                  combiShareservice.documentDownload.downloadProposalForm                    ? "Opened"                    : "Unread"                }}              </button>              <div style="display: flex;height: 100%;">                <div                  [ngClass]="                    combiShareservice.documentDownload.downloadProposalForm                      ? \'vertical-line-green\'                      : \'vertical-line-yellow\'                  "                ></div>                <div class="download-proposal-form">                  <img                    src="https://cdn.godigit.com/retail-life/Vector+(1).svg"                    style="height: 22px !important;"                  />                  <span class="under-line">Download proposal form</span>                </div>              </div>            </div>          </div>          <div class="col-12  col-md-6" *ngIf="false">            <div              class="download-document"              (click)="downloadProposalForm(\'kfd\', false, true)"            >              <button                type="button"                [ngClass]="                  combiShareservice.documentDownload.downloadKFD                    ? \'read\'                    : \'read-unread\'                "              >                <img                  *ngIf="combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Opened"                />                <img                  *ngIf="!combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Unread"                />                {{                  combiShareservice.documentDownload.downloadKFD                    ? "Opened"                    : "Unread"                }}              </button>              <div style="display: flex;height: 100%;">                <div                  [ngClass]="                    combiShareservice.documentDownload.downloadKFD                      ? \'vertical-line-green\'                      : \'vertical-line-yellow\'                  "                ></div>                <div class="download-proposal-form">                  <img                    src="https://cdn.godigit.com/retail-life/Vector+(1).svg"                    style="height: 22px !important;"                  />                  <span class="under-line">Download KFD document</span>                </div>              </div>            </div>          </div>          <!-- download CIS document section start -->          <div class="col-12  col-md-6">            <div              class="download-document"              (click)="downloadProposalForm(\'cis\', false, true)"            >              <button                type="button"                [ngClass]="                  combiShareservice.documentDownload.downloadCIS                    ? \'read\'                    : \'read-unread\'                "              >                <img                  *ngIf="combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Opened"                />                <img                  *ngIf="!combiShareservice.documentDownload.downloadKFD"                  src="https://cdn.godigit.com/retail-life/ClockCountdown.svg"                  alt="Unread"                />                {{                  combiShareservice.documentDownload.downloadCIS                    ? "Opened"                    : "Unread"                }}              </button>              <div style="display: flex;height: 100%;">                <div                  [ngClass]="                    combiShareservice.documentDownload.downloadCIS                      ? \'vertical-line-green\'                      : \'vertical-line-yellow\'                  "                ></div>                <div class="download-proposal-form">                  <img                    src="https://cdn.godigit.com/retail-life/Vector+(1).svg"                    style="height: 22px !important;"                  />                  <span class="under-line">Customer Information sheet</span>                </div>              </div>            </div>          </div>          <!-- download cis document section end -->          <div class="col-12">            <mat-checkbox              name="proposalFormAccurate"              [(ngModel)]="                combiShareservice.applicationRequestData.proposalFormAccurate              "            >              I confirm that the information in the proposal form is accurate.            </mat-checkbox>            <mat-checkbox              name="cisConditionAccept"              [(ngModel)]="                combiShareservice.applicationRequestData.cisConditionAccept              "              style="margin-top:20px"            >              I have read the above and confirm having noted the details of              Customer Information Sheet (CIS).            </mat-checkbox>            <mat-checkbox              name="readAndUnderstood"              [(ngModel)]="                combiShareservice.applicationRequestData.readAndUnderstood              "              style="margin-top:20px"              *ngIf="                !shared.checkIfValueIsEmpty(shared.openQuoteResponse) &&                !shared.checkIfValueIsEmpty(                  shared.openQuoteResponse.quickQuotecontract                ) &&                !shared.checkIfValueIsEmpty(                  shared.openQuoteResponse.quickQuotecontract                    .subInsuranceProductCode                ) &&                (shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                  \'MCP02\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MCP05\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MCP99\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP05\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP99\' ||                  shared.openQuoteResponse.quickQuotecontract.subInsuranceProductCode.toUpperCase() ===                    \'MTP02\')              "            >              I declare that I/we have read and understood the Key Feature              Document (KFD) displayed in regard to the Product and confirm our              acceptance to the content of the KFD.            </mat-checkbox>            <mat-checkbox              name="conscentSharing"              [(ngModel)]="                combiShareservice.applicationRequestData.conscentSharing              "              style="margin-top:20px"            >              I consent to sharing and using of my KYC/CKYC & all other              information by and between Digit Life Insurance and Digit General              Insurance.            </mat-checkbox>          </div>        </div>      </div>      <div class="col-sm-3 plan-details d-none d-sm-block" *ngIf="false">        <h4 class="product-details">Cost Breakdown</h4>        <p          style="font-size: 12px;    color: #000000 !important;    font-weight: 700;"        >          For Life Insurance        </p>        <table class="table">          <tbody>            <tr>              <td class="price_summery">Life Annualised premium</td>              <td class="price_summery" style="text-align: right;">₹ 12,025</td>            </tr>            <tr>              <td class="price_summery">life Net premium</td>              <td class="price_summery" style="text-align: right;">₹ 12,025</td>            </tr>            <tr>              <td class="price_summery">Life GST (18%)</td>              <td class="price_summery" style="text-align: right;">₹ 2,250</td>            </tr>            <tr>              <td class="price_summery">Total Premium</td>              <td class="price_summery" style="text-align: right;">₹ 21,788</td>            </tr>            <tr>              <td class="price_summery">Total GST (18%)</td>              <td class="price_summery" style="text-align: right;">₹ 14,007</td>            </tr>            <tr>              <td                class="price_summery"                style="color:#000000; font-weight: 700;font-size:16px"              >                Total Premium              </td>              <td                class="price_summery"                style="text-align: right;color:#000000; font-weight: 700;font-size:16px"              >                ₹ 35,795              </td>            </tr>          </tbody>        </table>      </div>    </div>  </div>  <div class="row" style="height:100px"></div>  <app-toaster-notification></app-toaster-notification>  <div    class="fixed-footer"    *ngIf="      !shared.isCustomerLoginForCombi && shared.isOpenQuoteExecutedForCombi    "  >    <button      (click)="isDeclarationFilled()"      class="btn btn-primary continue-button"      *ngIf="isConfirmed"    >      Generate OTP    </button>    <button      class="btn btn-primary continue-button"      (click)="checkFormValidation()"      *ngIf="!isConfirmed"    >      Continue    </button>  </div></div></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'CombiProposalFormComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'CombiProposalFormComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

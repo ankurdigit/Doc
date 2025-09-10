@@ -1,0 +1,3012 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content injectable">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Injectables</li>
+  <li class="breadcrumb-item" >SharedService</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" 
+                class="nav-link"
+                class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" 
+                class="nav-link"
+                
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info">
+        <p class="comment">
+            <h3>File</h3>
+        </p>
+        <p class="comment">
+            <code>src/app/renewal/services/shared.service.ts</code>
+        </p>
+
+
+
+
+
+            <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#agentCode" >agentCode</a>
+                            </li>
+                            <li>
+                                <a href="#autoPayStatusList" >autoPayStatusList</a>
+                            </li>
+                            <li>
+                                <a href="#businessVerticalAllVlaues" >businessVerticalAllVlaues</a>
+                            </li>
+                            <li>
+                                <a href="#businessVerticalList" >businessVerticalList</a>
+                            </li>
+                            <li>
+                                <a href="#channelHeadList" >channelHeadList</a>
+                            </li>
+                            <li>
+                                <a href="#channelHeadValues" >channelHeadValues</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#commonService" >commonService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#datepipe" >datepipe</a>
+                            </li>
+                            <li>
+                                <a href="#errMsg" >errMsg</a>
+                            </li>
+                            <li>
+                                <a href="#filters" >filters</a>
+                            </li>
+                            <li>
+                                <a href="#hierarcyDetails" >hierarcyDetails</a>
+                            </li>
+                            <li>
+                                <a href="#horizontalPosition" >horizontalPosition</a>
+                            </li>
+                            <li>
+                                <a href="#imdCodeAllVlaues" >imdCodeAllVlaues</a>
+                            </li>
+                            <li>
+                                <a href="#imdCodeList" >imdCodeList</a>
+                            </li>
+                            <li>
+                                <a href="#isHoUser" >isHoUser</a>
+                            </li>
+                            <li>
+                                <a href="#listOfInfo" >listOfInfo</a>
+                            </li>
+                            <li>
+                                <a href="#listOfSuccess" >listOfSuccess</a>
+                            </li>
+                            <li>
+                                <a href="#listOfWarning" >listOfWarning</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#loader" >loader</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#loaderService" >loaderService</a>
+                            </li>
+                            <li>
+                                <a href="#paymentstatusList" >paymentstatusList</a>
+                            </li>
+                            <li>
+                                <a href="#PremiumFrequencyList" >PremiumFrequencyList</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#rLCommonService" >rLCommonService</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#rLSharedService" >rLSharedService</a>
+                            </li>
+                            <li>
+                                <a href="#rmNameAllVlaues" >rmNameAllVlaues</a>
+                            </li>
+                            <li>
+                                <a href="#rmNameList" >rmNameList</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#router" >router</a>
+                            </li>
+                            <li>
+                                <a href="#teamLeadAllValues" >teamLeadAllValues</a>
+                            </li>
+                            <li>
+                                <a href="#teamLeadList" >teamLeadList</a>
+                            </li>
+                            <li>
+                                <a href="#toasterTimeout" >toasterTimeout</a>
+                            </li>
+                            <li>
+                                <a href="#toastrNotifications" >toastrNotifications</a>
+                            </li>
+                            <li>
+                                <a href="#verticalPosition" >verticalPosition</a>
+                            </li>
+                            <li>
+                                <a href="#zhNameAllVlaues" >zhNameAllVlaues</a>
+                            </li>
+                            <li>
+                                <a href="#zhNameList" >zhNameList</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#checkIfValueIsEmpty" >checkIfValueIsEmpty</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#clearChannelHeadData" >clearChannelHeadData</a>
+                            </li>
+                            <li>
+                                <a href="#clearHierarchyDetails" >clearHierarchyDetails</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#clearImdCodeData" >clearImdCodeData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#clearRmNameData" >clearRmNameData</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Private</span>
+                                <a href="#clearTeamLeadData" >clearTeamLeadData</a>
+                            </li>
+                            <li>
+                                <a href="#clearToastrNotifications" >clearToastrNotifications</a>
+                            </li>
+                            <li>
+                                <a href="#createFileType" >createFileType</a>
+                            </li>
+                            <li>
+                                <a href="#emptyToastNotifications" >emptyToastNotifications</a>
+                            </li>
+                            <li>
+                                <a href="#getEmployeeDetails" >getEmployeeDetails</a>
+                            </li>
+                            <li>
+                                <a href="#getHierarcyDetails" >getHierarcyDetails</a>
+                            </li>
+                            <li>
+                                <a href="#getLevelDetails" >getLevelDetails</a>
+                            </li>
+                            <li>
+                                <a href="#getLocationDetails" >getLocationDetails</a>
+                            </li>
+                            <li>
+                                <a href="#notifyAndReturnFalse" >notifyAndReturnFalse</a>
+                            </li>
+                            <li>
+                                <a href="#openSnackBar" >openSnackBar</a>
+                            </li>
+                            <li>
+                                <a href="#removeInrValues" >removeInrValues</a>
+                            </li>
+                            <li>
+                                <a href="#setToastrNotifications" >setToastrNotifications</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+            <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(_snackBar: MatSnackBar, rLCommonService: <a href="../injectables/CommonserviceService.html" target="_self">CommonserviceService</a>, loader: <a href="../injectables/LoaderService.html" target="_self">LoaderService</a>, datepipe: DatePipe, router: Router, viewportScroller: ViewportScroller, rLSharedService: <a href="../injectables/SharedserviceService.html" target="_self">SharedserviceService</a>, commonService: <a href="../injectables/CommonService.html" target="_self">CommonService</a>, loaderService: <a href="../injectables/LoaderService.html" target="_self">LoaderService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/renewal/services/shared.service.ts:59</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>_snackBar</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatSnackBar</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>rLCommonService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>loader</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>datepipe</td>
+                                                  
+                                                        <td>
+                                                                    <code>DatePipe</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>viewportScroller</td>
+                                                  
+                                                        <td>
+                                                                    <code>ViewportScroller</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>rLSharedService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>commonService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonService.html" target="_self" >CommonService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>loaderService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+            <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="checkIfValueIsEmpty"></a>
+                    <span class="name">
+                        <span ><b>checkIfValueIsEmpty</b></span>
+                        <a href="#checkIfValueIsEmpty"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>checkIfValueIsEmpty(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="125"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:125</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearChannelHeadData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>clearChannelHeadData</b></span>
+                        <a href="#clearChannelHeadData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearChannelHeadData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="377"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:377</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearHierarchyDetails"></a>
+                    <span class="name">
+                        <span ><b>clearHierarchyDetails</b></span>
+                        <a href="#clearHierarchyDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clearHierarchyDetails(source: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="349"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:349</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>source</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearImdCodeData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>clearImdCodeData</b></span>
+                        <a href="#clearImdCodeData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearImdCodeData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="395"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:395</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearRmNameData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>clearRmNameData</b></span>
+                        <a href="#clearRmNameData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearRmNameData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="389"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:389</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearTeamLeadData"></a>
+                    <span class="name">
+                            <span class="modifier">Private</span>
+                        <span ><b>clearTeamLeadData</b></span>
+                        <a href="#clearTeamLeadData"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+                        <span class="modifier-icon icon ion-ios-reset"></span>
+                    <code>clearTeamLeadData()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="383"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:383</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="clearToastrNotifications"></a>
+                    <span class="name">
+                        <span ><b>clearToastrNotifications</b></span>
+                        <a href="#clearToastrNotifications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>clearToastrNotifications()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="111"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:111</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="createFileType"></a>
+                    <span class="name">
+                        <span ><b>createFileType</b></span>
+                        <a href="#createFileType"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>createFileType(e: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="166"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:166</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>e</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="emptyToastNotifications"></a>
+                    <span class="name">
+                        <span ><b>emptyToastNotifications</b></span>
+                        <a href="#emptyToastNotifications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>emptyToastNotifications()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="147"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:147</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getEmployeeDetails"></a>
+                    <span class="name">
+                        <span ><b>getEmployeeDetails</b></span>
+                        <a href="#getEmployeeDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getEmployeeDetails(locationKey: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, levelData: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, source: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="298"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:298</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>locationKey</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>levelData</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>source</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getHierarcyDetails"></a>
+                    <span class="name">
+                        <span ><b>getHierarcyDetails</b></span>
+                        <a href="#getHierarcyDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getHierarcyDetails()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="195"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:195</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getLevelDetails"></a>
+                    <span class="name">
+                        <span ><b>getLevelDetails</b></span>
+                        <a href="#getLevelDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getLevelDetails(locationKey: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, level: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, source: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="280"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:280</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>locationKey</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>level</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>source</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getLocationDetails"></a>
+                    <span class="name">
+                        <span ><b>getLocationDetails</b></span>
+                        <a href="#getLocationDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getLocationDetails()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="257"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:257</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="notifyAndReturnFalse"></a>
+                    <span class="name">
+                        <span ><b>notifyAndReturnFalse</b></span>
+                        <a href="#notifyAndReturnFalse"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>notifyAndReturnFalse(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, notigicationtype: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="154"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:154</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                                <td>Default value</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                            </td>
+
+                                        </tr>
+                                        <tr>
+                                                <td>notigicationtype</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+                                            <td>
+                                                    <code>&#x27;warning&#x27;</code>
+                                            </td>
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openSnackBar"></a>
+                    <span class="name">
+                        <span ><b>openSnackBar</b></span>
+                        <a href="#openSnackBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openSnackBar(message: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, action: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="117"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:117</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>message</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>action</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="removeInrValues"></a>
+                    <span class="name">
+                        <span ><b>removeInrValues</b></span>
+                        <a href="#removeInrValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>removeInrValues(value: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="135"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:135</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>value</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="setToastrNotifications"></a>
+                    <span class="name">
+                        <span ><b>setToastrNotifications</b></span>
+                        <a href="#setToastrNotifications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>setToastrNotifications(notification: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="73"
+                                    class="link-to-prism">src/app/renewal/services/shared.service.ts:73</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>notification</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+            <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="agentCode"></a>
+                    <span class="name">
+                        <span ><b>agentCode</b></span>
+                        <a href="#agentCode"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/renewal/services/shared.service.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="autoPayStatusList"></a>
+                    <span class="name">
+                        <span ><b>autoPayStatusList</b></span>
+                        <a href="#autoPayStatusList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="23" class="link-to-prism">src/app/renewal/services/shared.service.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="businessVerticalAllVlaues"></a>
+                    <span class="name">
+                        <span ><b>businessVerticalAllVlaues</b></span>
+                        <a href="#businessVerticalAllVlaues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="30" class="link-to-prism">src/app/renewal/services/shared.service.ts:30</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="businessVerticalList"></a>
+                    <span class="name">
+                        <span ><b>businessVerticalList</b></span>
+                        <a href="#businessVerticalList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="31" class="link-to-prism">src/app/renewal/services/shared.service.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="channelHeadList"></a>
+                    <span class="name">
+                        <span ><b>channelHeadList</b></span>
+                        <a href="#channelHeadList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="34" class="link-to-prism">src/app/renewal/services/shared.service.ts:34</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="channelHeadValues"></a>
+                    <span class="name">
+                        <span ><b>channelHeadValues</b></span>
+                        <a href="#channelHeadValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/renewal/services/shared.service.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="commonService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>commonService</b></span>
+                        <a href="#commonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CommonService.html" target="_self" >CommonService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="69" class="link-to-prism">src/app/renewal/services/shared.service.ts:69</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="datepipe"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>datepipe</b></span>
+                        <a href="#datepipe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>DatePipe</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="65" class="link-to-prism">src/app/renewal/services/shared.service.ts:65</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="errMsg"></a>
+                    <span class="name">
+                        <span ><b>errMsg</b></span>
+                        <a href="#errMsg"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="39" class="link-to-prism">src/app/renewal/services/shared.service.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="filters"></a>
+                    <span class="name">
+                        <span ><b>filters</b></span>
+                        <a href="#filters"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    search: &#x27;&#x27;,
+    paymentStatus: &#x27;&#x27;,
+    premiumFrequency: &#x27;&#x27;,
+    renewalDueDate: { start: null as Date | null, end: null as Date | null }, // Initialize as object with start/end properties
+    autoPayStatus: &#x27;&#x27;,
+    imdCode: &#x27;&#x27;,
+    rmName: &#x27;&#x27;,
+    zhName: &#x27;&#x27;,
+    channelHead: &#x27;&#x27;,
+    teamLead: &#x27;&#x27;,
+    renewalDueStartDate: &#x27;&#x27;,
+    renewalDueEndDate: &#x27;&#x27;,
+    businessVertical: []
+  }</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="45" class="link-to-prism">src/app/renewal/services/shared.service.ts:45</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="hierarcyDetails"></a>
+                    <span class="name">
+                        <span ><b>hierarcyDetails</b></span>
+                        <a href="#hierarcyDetails"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{}</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/renewal/services/shared.service.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="horizontalPosition"></a>
+                    <span class="name">
+                        <span ><b>horizontalPosition</b></span>
+                        <a href="#horizontalPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatSnackBarHorizontalPosition</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;end&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="43" class="link-to-prism">src/app/renewal/services/shared.service.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="imdCodeAllVlaues"></a>
+                    <span class="name">
+                        <span ><b>imdCodeAllVlaues</b></span>
+                        <a href="#imdCodeAllVlaues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="27" class="link-to-prism">src/app/renewal/services/shared.service.ts:27</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="imdCodeList"></a>
+                    <span class="name">
+                        <span ><b>imdCodeList</b></span>
+                        <a href="#imdCodeList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="36" class="link-to-prism">src/app/renewal/services/shared.service.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isHoUser"></a>
+                    <span class="name">
+                        <span ><b>isHoUser</b></span>
+                        <a href="#isHoUser"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/renewal/services/shared.service.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listOfInfo"></a>
+                    <span class="name">
+                        <span ><b>listOfInfo</b></span>
+                        <a href="#listOfInfo"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="41" class="link-to-prism">src/app/renewal/services/shared.service.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listOfSuccess"></a>
+                    <span class="name">
+                        <span ><b>listOfSuccess</b></span>
+                        <a href="#listOfSuccess"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="42" class="link-to-prism">src/app/renewal/services/shared.service.ts:42</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="listOfWarning"></a>
+                    <span class="name">
+                        <span ><b>listOfWarning</b></span>
+                        <a href="#listOfWarning"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="40" class="link-to-prism">src/app/renewal/services/shared.service.ts:40</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loader"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loader</b></span>
+                        <a href="#loader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="64" class="link-to-prism">src/app/renewal/services/shared.service.ts:64</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loaderService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loaderService</b></span>
+                        <a href="#loaderService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="70" class="link-to-prism">src/app/renewal/services/shared.service.ts:70</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="paymentstatusList"></a>
+                    <span class="name">
+                        <span ><b>paymentstatusList</b></span>
+                        <a href="#paymentstatusList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="24" class="link-to-prism">src/app/renewal/services/shared.service.ts:24</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="PremiumFrequencyList"></a>
+                    <span class="name">
+                        <span ><b>PremiumFrequencyList</b></span>
+                        <a href="#PremiumFrequencyList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/renewal/services/shared.service.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rLCommonService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>rLCommonService</b></span>
+                        <a href="#rLCommonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/renewal/services/shared.service.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rLSharedService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>rLSharedService</b></span>
+                        <a href="#rLSharedService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="68" class="link-to-prism">src/app/renewal/services/shared.service.ts:68</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rmNameAllVlaues"></a>
+                    <span class="name">
+                        <span ><b>rmNameAllVlaues</b></span>
+                        <a href="#rmNameAllVlaues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/renewal/services/shared.service.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="rmNameList"></a>
+                    <span class="name">
+                        <span ><b>rmNameList</b></span>
+                        <a href="#rmNameList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="33" class="link-to-prism">src/app/renewal/services/shared.service.ts:33</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="router"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>router</b></span>
+                        <a href="#router"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Router</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="66" class="link-to-prism">src/app/renewal/services/shared.service.ts:66</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="teamLeadAllValues"></a>
+                    <span class="name">
+                        <span ><b>teamLeadAllValues</b></span>
+                        <a href="#teamLeadAllValues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="29" class="link-to-prism">src/app/renewal/services/shared.service.ts:29</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="teamLeadList"></a>
+                    <span class="name">
+                        <span ><b>teamLeadList</b></span>
+                        <a href="#teamLeadList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="35" class="link-to-prism">src/app/renewal/services/shared.service.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toasterTimeout"></a>
+                    <span class="name">
+                        <span ><b>toasterTimeout</b></span>
+                        <a href="#toasterTimeout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="37" class="link-to-prism">src/app/renewal/services/shared.service.ts:37</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toastrNotifications"></a>
+                    <span class="name">
+                        <span ><b>toastrNotifications</b></span>
+                        <a href="#toastrNotifications"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="38" class="link-to-prism">src/app/renewal/services/shared.service.ts:38</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verticalPosition"></a>
+                    <span class="name">
+                        <span ><b>verticalPosition</b></span>
+                        <a href="#verticalPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatSnackBarVerticalPosition</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;bottom&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="44" class="link-to-prism">src/app/renewal/services/shared.service.ts:44</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="zhNameAllVlaues"></a>
+                    <span class="name">
+                        <span ><b>zhNameAllVlaues</b></span>
+                        <a href="#zhNameAllVlaues"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/renewal/services/shared.service.ts:25</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="zhNameList"></a>
+                    <span class="name">
+                        <span ><b>zhNameList</b></span>
+                        <a href="#zhNameList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="32" class="link-to-prism">src/app/renewal/services/shared.service.ts:32</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+    </div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Injectable } from &#x27;@angular/core&#x27;;
+import {
+  MatSnackBar,
+  MatSnackBarHorizontalPosition,
+  MatSnackBarVerticalPosition
+} from &#x27;@angular/material/snack-bar&#x27;;
+import { CommonserviceService } from &#x27;src/app/retail-life/shared/common/commonservice.service&#x27;;
+import { LoaderService } from &#x27;../../loader.service&#x27;;
+import { DatePipe, ViewportScroller } from &#x27;@angular/common&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { SharedserviceService } from &#x27;src/app/retail-life/shared/sharedservice.service&#x27;;
+import { CommonService } from &#x27;./common.service&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+
+@Injectable({
+  providedIn: &#x27;root&#x27;
+})
+export class SharedService {
+  isHoUser: any &#x3D; false;
+  agentCode: any &#x3D; &#x27;&#x27;;
+  hierarcyDetails: any &#x3D; {};
+  PremiumFrequencyList: any &#x3D; [];
+  autoPayStatusList: any &#x3D; [];
+  paymentstatusList: any &#x3D; [];
+  zhNameAllVlaues: any &#x3D; [];
+  rmNameAllVlaues: any &#x3D; [];
+  imdCodeAllVlaues: any &#x3D; [];
+  channelHeadValues: any &#x3D; [];
+  teamLeadAllValues: any &#x3D; [];
+  businessVerticalAllVlaues: any &#x3D; [];
+  businessVerticalList: any &#x3D; [];
+  zhNameList: any &#x3D; [];
+  rmNameList: any &#x3D; [];
+  channelHeadList: any &#x3D; [];
+  teamLeadList: any &#x3D; [];
+  imdCodeList: any &#x3D; [];
+  toasterTimeout: any;
+  toastrNotifications: any &#x3D; [];
+  errMsg: any &#x3D; [];
+  listOfWarning: any &#x3D; [];
+  listOfInfo: any &#x3D; [];
+  listOfSuccess: any &#x3D; [];
+  horizontalPosition: MatSnackBarHorizontalPosition &#x3D; &#x27;end&#x27;;
+  verticalPosition: MatSnackBarVerticalPosition &#x3D; &#x27;bottom&#x27;;
+  filters &#x3D; {
+    search: &#x27;&#x27;,
+    paymentStatus: &#x27;&#x27;,
+    premiumFrequency: &#x27;&#x27;,
+    renewalDueDate: { start: null as Date | null, end: null as Date | null }, // Initialize as object with start/end properties
+    autoPayStatus: &#x27;&#x27;,
+    imdCode: &#x27;&#x27;,
+    rmName: &#x27;&#x27;,
+    zhName: &#x27;&#x27;,
+    channelHead: &#x27;&#x27;,
+    teamLead: &#x27;&#x27;,
+    renewalDueStartDate: &#x27;&#x27;,
+    renewalDueEndDate: &#x27;&#x27;,
+    businessVertical: []
+  };
+
+  constructor(
+    private _snackBar: MatSnackBar,
+    public rLCommonService: CommonserviceService,
+    public loader: LoaderService,
+    public datepipe: DatePipe,
+    public router: Router,
+    private viewportScroller: ViewportScroller,
+    public rLSharedService: SharedserviceService,
+    public commonService: CommonService,
+    public loaderService: LoaderService
+  ) {}
+
+  setToastrNotifications(notification: any) {
+    clearTimeout(this.toasterTimeout);
+    this.clearToastrNotifications();
+    // if (!this.isMobileView()) {
+    this.toastrNotifications.push(notification);
+    switch (notification.type) {
+      case &#x27;warning&#x27;: {
+        this.listOfWarning.push(notification);
+        // this.listOfWarning &#x3D; _.uniqBy(this.listOfWarning, &#x27;message&#x27;);
+        break;
+      }
+      case &#x27;info&#x27;: {
+        this.listOfInfo.push(notification);
+        // this.listOfInfo &#x3D; _.uniqBy(this.listOfInfo, &#x27;message&#x27;);
+        break;
+      }
+      case &#x27;success&#x27;: {
+        this.listOfSuccess.push(notification);
+        // this.listOfSuccess &#x3D; _.uniqBy(this.listOfSuccess, &#x27;message&#x27;);
+        break;
+      }
+      default: {
+        this.errMsg.push(notification);
+        // this.errMsg &#x3D; _.uniqBy(this.errMsg, &#x27;message&#x27;);
+      }
+    }
+    if (notification.type !&#x3D;&#x3D; &#x27;info&#x27;) {
+      this.toasterTimeout &#x3D; setTimeout(() &#x3D;&gt; {
+        this.clearToastrNotifications();
+      }, 5000);
+    }
+    // if (notification.type !&#x3D;&#x3D; &#x27;error&#x27;) {
+    //   this.clearToastrNotifications();
+    // } else {
+    //   let message &#x3D; notification.message;
+    //   this.openSnackBar(message, &#x27;Close&#x27;);
+    // }
+  }
+  clearToastrNotifications() {
+    this.listOfWarning &#x3D; [];
+    this.listOfInfo &#x3D; [];
+    this.errMsg &#x3D; [];
+    this.listOfSuccess &#x3D; [];
+  }
+  openSnackBar(message: string, action: string) {
+    this._snackBar.open(message, action, {
+      duration: 4000,
+      horizontalPosition: this.horizontalPosition,
+      verticalPosition: this.verticalPosition,
+      panelClass: [&#x27;my-snackbar&#x27;]
+    });
+  }
+  checkIfValueIsEmpty(value: any) {
+    return (
+      value &#x3D;&#x3D;&#x3D; undefined ||
+      value &#x3D;&#x3D;&#x3D; null ||
+      value &#x3D;&#x3D;&#x3D; &#x27;&#x27; ||
+      (value instanceof Array &amp;&amp; value.length &#x3D;&#x3D;&#x3D; 0) ||
+      JSON.stringify(value) &#x3D;&#x3D;&#x3D; &#x27;{}&#x27;
+    );
+  }
+
+  removeInrValues(value: any) {
+    let returnValue: any &#x3D; value;
+    if (!this.rLSharedService.checkIfValueIsEmpty(value)) {
+      let numericValue &#x3D; value;
+      if (value &amp;&amp; value.includes(&#x27;INR&#x27;)) {
+        numericValue &#x3D; value.replace(/INR\s*/g, &#x27;&#x27;).trim();
+      }
+      const numberValue &#x3D; parseFloat(numericValue);
+      returnValue &#x3D; numberValue.toLocaleString();
+    }
+    return returnValue;
+  }
+  emptyToastNotifications() {
+    this.listOfWarning &#x3D; [];
+    this.listOfInfo &#x3D; [];
+    this.listOfSuccess &#x3D; [];
+    this.errMsg &#x3D; [];
+  }
+
+  notifyAndReturnFalse(
+    message: string,
+    notigicationtype: any &#x3D; &#x27;warning&#x27;
+  ): any {
+    this.emptyToastNotifications();
+    let notification &#x3D; {
+      type: notigicationtype,
+      message: message
+    };
+    this.setToastrNotifications(notification);
+    return false;
+  }
+  createFileType(e: any): string {
+    let fileType: any &#x3D; &#x27;&#x27;;
+    if (e &#x3D;&#x3D; &#x27;pdf&#x27; || e &#x3D;&#x3D; &#x27;csv&#x27;) {
+      fileType &#x3D; &#x60;application/${e}&#x60;;
+    } else if (e &#x3D;&#x3D; &#x27;jpeg&#x27; || e &#x3D;&#x3D; &#x27;jpg&#x27; || e &#x3D;&#x3D; &#x27;png&#x27;) {
+      fileType &#x3D; &#x60;image/${e}&#x60;;
+    } else if (e &#x3D;&#x3D; &#x27;txt&#x27;) {
+      fileType &#x3D; &#x27;text/plain&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;ppt&#x27; || e &#x3D;&#x3D; &#x27;pot&#x27; || e &#x3D;&#x3D; &#x27;pps&#x27; || e &#x3D;&#x3D; &#x27;ppa&#x27;) {
+      fileType &#x3D; &#x27;application/vnd.ms-powerpoint&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;pptx&#x27;) {
+      fileType &#x3D;
+        &#x27;application/vnd.openxmlformats-officedocument.presentationml.presentation&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;doc&#x27; || e &#x3D;&#x3D; &#x27;dot&#x27;) {
+      fileType &#x3D; &#x27;application/msword&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;docx&#x27;) {
+      fileType &#x3D;
+        &#x27;application/vnd.openxmlformats-officedocument.wordprocessingml.document&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;xls&#x27; || e &#x3D;&#x3D; &#x27;xlt&#x27; || e &#x3D;&#x3D; &#x27;xla&#x27;) {
+      fileType &#x3D; &#x27;application/vnd.ms-excel&#x27;;
+    } else if (e &#x3D;&#x3D; &#x27;xlsx&#x27;) {
+      fileType &#x3D;
+        &#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet&#x27;;
+    }
+
+    console.log(&#x27;fileType&#x27;, fileType);
+    return fileType;
+  }
+
+  getHierarcyDetails() {
+    this.loaderService.display(true);
+    let requestData &#x3D; {
+      hierarchyName: [
+        &#x27;paymentFrequencies&#x27;,
+        &#x27;businessChannel&#x27;,
+        &#x27;imdCodes&#x27;,
+        // &quot;rmCodes&quot;,
+        //  &quot;znhCodes&quot;,
+        &#x27;mandateStatus&#x27;,
+        &#x27;paymentStatus&#x27;
+      ]
+    };
+    this.commonService.fetchHierarcyDetails(requestData).subscribe(
+      (data: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        if (!this.checkIfValueIsEmpty(data)) {
+          this.hierarcyDetails &#x3D; data;
+          if (!this.checkIfValueIsEmpty(data.paymentFrequencies)) {
+            this.PremiumFrequencyList &#x3D; data.paymentFrequencies;
+          }
+          if (!this.checkIfValueIsEmpty(data.mandateStatus)) {
+            this.autoPayStatusList &#x3D; data.mandateStatus;
+          }
+          if (!this.checkIfValueIsEmpty(data.mandateStatus)) {
+            this.paymentstatusList &#x3D; data.paymentStatus;
+          }
+          // if (!this.checkIfValueIsEmpty(data.imdCodes)) {
+          //   this.imdCodeAllVlaues &#x3D; data.imdCodes;
+          // }
+          if (!this.checkIfValueIsEmpty(data.businessChannel)) {
+            this.businessVerticalAllVlaues &#x3D; [
+              ...new Set(
+                data.businessChannel.map(
+                  (element: any) &#x3D;&gt; element.businessChannel
+                )
+              )
+            ];
+            this.businessVerticalList &#x3D; this.businessVerticalAllVlaues;
+          }
+          if (!this.checkIfValueIsEmpty(data.rmCodes)) {
+            this.rmNameAllVlaues &#x3D; [
+              ...new Set(data.rmCodes.map((element: any) &#x3D;&gt; element.rmName))
+            ];
+            this.rmNameList &#x3D; this.rmNameAllVlaues;
+          }
+          if (!this.checkIfValueIsEmpty(data.znhCodes)) {
+            // this.zhNameAllVlaues &#x3D; [
+            //   ...new Set(data.znhCodes.map((element: any) &#x3D;&gt; element.znhName))
+            // ];
+            // this.zhNameList &#x3D; this.zhNameAllVlaues;
+          }
+        }
+      },
+      (err: HttpErrorResponse) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.emptyToastNotifications();
+        let errorMessage &#x3D; &#x60; ${err.error.displayMessage}&#x60;;
+        this.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+      }
+    );
+  }
+  getLocationDetails() {
+    this.loaderService.display(true);
+    this.commonService.fetchLocationCode().subscribe(
+      (data: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        if (!this.checkIfValueIsEmpty(data)) {
+          const mappedData &#x3D; data.map((element: any) &#x3D;&gt; ({
+            label: &#x60;${element.office_name}-${element.office_code}&#x60;,
+            value: element.lokationKey
+          }));
+
+          this.zhNameList &#x3D; mappedData;
+          this.zhNameAllVlaues &#x3D; mappedData;
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.emptyToastNotifications();
+        let errorMessage &#x3D; &#x60; ${error.error.displayMessage}&#x60;;
+        this.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+      }
+    );
+  }
+  getLevelDetails(locationKey: any, level: any, source: any) {
+    this.clearHierarchyDetails(source);
+    this.loaderService.display(true);
+    this.commonService.fetchLevelData(locationKey, level).subscribe(
+      (data: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        if (!this.checkIfValueIsEmpty(data)) {
+          this.getEmployeeDetails(locationKey, data, source);
+        }
+      },
+      (error: any) &#x3D;&gt; {
+        this.loaderService.display(false);
+        this.emptyToastNotifications();
+        let errorMessage &#x3D; &#x60; ${error.error.displayMessage}&#x60;;
+        this.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+      }
+    );
+  }
+  getEmployeeDetails(locationKey: any, levelData: any, source: any) {
+    if (!this.checkIfValueIsEmpty(locationKey)) {
+      this.commonService.fetchEmployeeData(locationKey).subscribe(
+        (data: any) &#x3D;&gt; {
+          if (!this.checkIfValueIsEmpty(data)) {
+            let mappedData: any &#x3D; [];
+            levelData.forEach((singleData: any) &#x3D;&gt; {
+              let filteredData &#x3D; data.filter(
+                (element: any) &#x3D;&gt;
+                  singleData.level2_lokationKey &#x3D;&#x3D;&#x3D; element.lokkey
+              );
+
+              if (filteredData.length &gt; 0) {
+                const employeeMappedData &#x3D; filteredData.map((element: any) &#x3D;&gt; ({
+                  label: &#x60;${singleData.level2_office_name} - ${
+                    element.empUserName
+                  }&#x60;,
+                  value: singleData.level2_lokationKey
+                }));
+                mappedData.push(...employeeMappedData);
+              } else {
+                const singleMappedData &#x3D; {
+                  label: &#x60;${
+                    singleData.level2_office_name
+                  } - No Employee Tagged&#x60;,
+                  value: singleData.level2_lokationKey
+                };
+                mappedData.push(singleMappedData);
+              }
+            });
+            if (source &#x3D;&#x3D;&#x3D; &#x27;ZH&#x27;) {
+              this.channelHeadList &#x3D; mappedData;
+              this.channelHeadValues &#x3D; mappedData;
+            } else if (source &#x3D;&#x3D;&#x3D; &#x27;CH&#x27;) {
+              this.teamLeadList &#x3D; mappedData;
+              this.teamLeadAllValues &#x3D; mappedData;
+            } else if (source &#x3D;&#x3D;&#x3D; &#x27;TL&#x27;) {
+              this.rmNameList &#x3D; mappedData;
+              this.rmNameAllVlaues &#x3D; mappedData;
+            }
+          }
+        },
+        (error: any) &#x3D;&gt; {
+          this.loaderService.display(false);
+          this.emptyToastNotifications();
+          let errorMessage &#x3D; &#x60; ${error.error.displayMessage}&#x60;;
+          this.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+        }
+      );
+    }
+  }
+  clearHierarchyDetails(source: any) {
+    switch (source) {
+      case &#x27;ZH&#x27;:
+        this.clearChannelHeadData();
+        this.clearTeamLeadData();
+        this.clearRmNameData();
+        this.clearImdCodeData();
+        break;
+
+      case &#x27;CH&#x27;:
+        this.clearTeamLeadData();
+        this.clearRmNameData();
+        this.clearImdCodeData();
+        break;
+
+      case &#x27;TL&#x27;:
+        this.clearRmNameData();
+        this.clearImdCodeData();
+        break;
+
+      case &#x27;RM&#x27;:
+        this.clearImdCodeData();
+        break;
+
+      default:
+        break;
+    }
+  }
+  private clearChannelHeadData() {
+    this.filters.channelHead &#x3D; &#x27;&#x27;;
+    this.channelHeadList &#x3D; [];
+    this.channelHeadValues &#x3D; [];
+  }
+
+  private clearTeamLeadData() {
+    this.filters.teamLead &#x3D; &#x27;&#x27;;
+    this.teamLeadAllValues &#x3D; [];
+    this.teamLeadList &#x3D; [];
+  }
+
+  private clearRmNameData() {
+    this.filters.rmName &#x3D; &#x27;&#x27;;
+    this.rmNameAllVlaues &#x3D; [];
+    this.rmNameList &#x3D; [];
+  }
+
+  private clearImdCodeData() {
+    this.filters.imdCode &#x3D; &#x27;&#x27;;
+    this.imdCodeAllVlaues &#x3D; [];
+    this.imdCodeList &#x3D; [];
+  }
+}
+</code></pre>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'injectable';
+            var COMPODOC_CURRENT_PAGE_URL = 'SharedService.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

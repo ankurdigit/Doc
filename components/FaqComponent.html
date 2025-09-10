@@ -1,0 +1,763 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  FaqComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/faq/faq.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-faq</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./faq.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./faq.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#page_header" >page_header</a>
+                            </li>
+                            <li>
+                                <a href="#panelOpenState" >panelOpenState</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor()</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/retail-life/faq/faq.component.ts:10</a></div>
+                            </td>
+                        </tr>
+
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="13"
+                                    class="link-to-prism">src/app/retail-life/faq/faq.component.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="page_header"></a>
+                    <span class="name">
+                        <span ><b>page_header</b></span>
+                        <a href="#page_header"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&quot;FAQ&#x27;s&quot;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="9" class="link-to-prism">src/app/retail-life/faq/faq.component.ts:9</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="panelOpenState"></a>
+                    <span class="name">
+                        <span ><b>panelOpenState</b></span>
+                        <a href="#panelOpenState"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="10" class="link-to-prism">src/app/retail-life/faq/faq.component.ts:10</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+
+@Component({
+  selector: &#x27;app-faq&#x27;,
+  templateUrl: &#x27;./faq.component.html&#x27;,
+  styleUrls: [&#x27;./faq.component.css&#x27;]
+})
+export class FaqComponent implements OnInit {
+  page_header &#x3D; &quot;FAQ&#x27;s&quot;;
+  panelOpenState &#x3D; false;
+  constructor() { }
+
+  ngOnInit(): void {
+  }
+
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;div
+  style&#x3D;&quot;font-family: Mulish;
+font-size: 24px;
+font-weight: 800;
+line-height: 22px;
+text-align: start;
+margin-bottom: 1rem;
+margin-left: 22px;
+&quot;
+&gt;
+  FAQ&#x27;s about Digit Life Insurance
+&lt;/div&gt;
+
+&lt;mat-accordion&gt;
+  &lt;mat-expansion-panel&gt;
+    &lt;mat-expansion-panel-header&gt;
+      &lt;mat-panel-title&gt;
+        Does Digit ICON offer Tax Benefits?
+      &lt;/mat-panel-title&gt;
+    &lt;/mat-expansion-panel-header&gt;
+    &lt;div class&#x3D;&quot;accordian-content&quot;&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        Yes, Digit ICON provides the following tax benefits:
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        i.Premiums paid are eligible for tax benefit under section 80 C. &lt;br /&gt;
+        ii.Guaranteed Income and Maturity Benefit are tax-free under section
+        10(10D), for which it is mandatory to have:
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        &amp;#8226; Minimum Life Cover of 10 x Annualized /Single Premium &lt;br /&gt;
+        &amp;#8226; Premium payable in a FY should not exceed Rs. 5 lakhs
+      &lt;/div&gt;
+      &lt;div&gt;
+        It should be noted that Tax Benefits are subject to prevailing tax laws
+        and may undergo changes.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-expansion-panel&gt;
+
+  &lt;mat-expansion-panel
+    (opened)&#x3D;&quot;panelOpenState &#x3D; true&quot;
+    (closed)&#x3D;&quot;panelOpenState &#x3D; false&quot;
+  &gt;
+    &lt;mat-expansion-panel-header&gt;
+      &lt;mat-panel-title&gt;
+        What benefits will be paid to the nominee on the death of Life Assured
+        during the Policy Term?
+      &lt;/mat-panel-title&gt;
+    &lt;/mat-expansion-panel-header&gt;
+    &lt;p class&#x3D;&quot;accordian-content&quot;&gt;
+      In case of death of Life Assured anytime during the policy term, the
+      payment of Death Benefit will be paid based on the Death Benefit Multiple
+      chosen by the policyholder.
+    &lt;/p&gt;
+  &lt;/mat-expansion-panel&gt;
+
+  &lt;mat-expansion-panel
+    (opened)&#x3D;&quot;panelOpenState &#x3D; true&quot;
+    (closed)&#x3D;&quot;panelOpenState &#x3D; false&quot;
+  &gt;
+    &lt;mat-expansion-panel-header&gt;
+      &lt;mat-panel-title&gt;
+        What is a Death Benefit Multiple and how is the Death Benefit
+        calculated?
+      &lt;/mat-panel-title&gt;
+    &lt;/mat-expansion-panel-header&gt;
+    &lt;div class&#x3D;&quot;accordian-content&quot;&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        The payment of Death Benefit is made according to the Death Benefit
+        Multiple chosen by the policyholder at the time of policy inception.
+      &lt;/div&gt;
+
+      &lt;div style&#x3D;&quot;margin-bottom: 4px;&quot;&gt;
+        i.In case of Single Pay Policies (with life insurance coverage on one
+        life), death benefit amount will be equal to:
+      &lt;/div&gt;
+      &lt;div&gt;
+        1. 1.25 x to 1.50 x Single Premium &lt;br /&gt;
+        or &lt;br /&gt;
+        2.10 x Single Premium Policy will terminate after the payment of the
+        Death Benefit
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 4px;&quot;&gt;
+        iii.In case of Single Pay Policies (with joint life coverage on 2
+        lives), death benefit amount will be equal to:
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        1.25 x Single Premium on first death,&lt;br /&gt;
+        + &lt;br /&gt;
+        10 x Single Premium on second death
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        Policy will continue after the payment of death benefit for first death
+        to surviving life. &lt;br /&gt;
+        Policy will terminate on payment of death benefit for second death.
+      &lt;/div&gt;
+      &lt;div&gt;
+        iv.In case of Limited or Regular Pay Policies (with life insurance being
+        offered on one life), death benefit amount will be equal to:&lt;br /&gt;
+        10 x Annualized Premium
+      &lt;/div&gt;
+      &lt;div&gt;Policy will terminate on payment of death benefit.&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-expansion-panel&gt;
+
+  &lt;mat-expansion-panel
+    (opened)&#x3D;&quot;panelOpenState &#x3D; true&quot;
+    (closed)&#x3D;&quot;panelOpenState &#x3D; false&quot;
+  &gt;
+    &lt;mat-expansion-panel-header&gt;
+      &lt;mat-panel-title&gt;
+        In case of Income + Lumpsum policy, what happens if the death of Life
+        Assured occurs during the income period?
+      &lt;/mat-panel-title&gt;
+    &lt;/mat-expansion-panel-header&gt;
+    &lt;div class&#x3D;&quot;accordian-content&quot;&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        If you’ve opted for Income plus Lumpsum policy (where you’ll receive
+        income after the policy term), and death occurs during income period:
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        &amp;#8226;The outstanding payouts will continue to be paid to the nominee
+        as and when due, OR ELSE &lt;br /&gt;
+        &amp;#8226;Nominee can choose to receive the net present value of
+        outstanding payouts as a lumpsum amount. &lt;br /&gt;
+        &amp;#8226;No other benefit will be paid.
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-expansion-panel&gt;
+
+  &lt;mat-expansion-panel
+    (opened)&#x3D;&quot;panelOpenState &#x3D; true&quot;
+    (closed)&#x3D;&quot;panelOpenState &#x3D; false&quot;
+  &gt;
+    &lt;mat-expansion-panel-header&gt;
+      &lt;mat-panel-title&gt;
+        What death benefit will the nominee receive in case of accidental death
+        of Life Assured during the policy term? Will I need to pay additional
+        premiums to receive Accidental Death Benefit?
+      &lt;/mat-panel-title&gt;
+    &lt;/mat-expansion-panel-header&gt;
+    &lt;div class&#x3D;&quot;accordian-content&quot;&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        In case of an accidental death of the life assured during the policy
+        term, Digit ICON will offer an additional benefit of double sum assured.
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        We will not ask you to pay any extra premium for this additional
+        benefit. Digit ICON offers this additional benefit by default to
+        everyone covered under this policy.
+      &lt;/div&gt;
+      &lt;div style&#x3D;&quot;margin-bottom: 6px;&quot;&gt;
+        For joint life cases, this additional accidental death benefit will be
+        payable on occurrence of second death due to accident during the policy
+        term .
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/mat-expansion-panel&gt;
+&lt;/mat-accordion&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./faq.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.mat-mdc-form-field + .mat-mdc-form-field {
+  margin-left: 8px;
+}
+
+.mat-accordion .mat-expansion-panel {
+  margin-bottom: 12px !important;
+}
+
+::ng-deep .mat-expansion-indicator::after {
+  height: 20px;
+  width: 20px;
+  background-image: url(&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/chevron_right.svg&quot;);
+  background-size: cover;
+  border: none;
+  border-width: 0 !important;
+  transform: rotate(0) !important;
+}
+::ng-deep .mat-expansion-panel-header {
+  color: #444444 !important;
+  font-size: 13px !important;
+  text-align: left !important;
+  line-height: 16px !important;
+  font-family: &quot;Mulish&quot; !important;
+  font-weight: 600 !important;
+}
+
+::ng-deep .mat-expansion-panel {
+  border-radius: 4px !important;
+  box-shadow: none !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline
+  .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+
+:host ::ng-deep .mat-expansion-panel-header:focus,
+:host ::ng-deep .mat-expansion-panel-header:active {
+  border-left: #fb0 4px solid;
+}
+
+:host ::ng-deep .mat-expansion-panel-header {
+  font-size: 14px !important;
+}
+
+.mat-expansion-panel
+  .mat-expansion-panel-header.cdk-program-focused:not([aria-disabled&#x3D;&quot;true&quot;]) {
+  background-color: rgba(0, 0, 0, 0) !important;
+}
+
+.accordian-content {
+  line-height: 26px;
+  font-family: &quot;Muli&quot;;
+  font-size: 14px;
+  overflow-y: scroll;
+  max-height: 200px;
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 20px;
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><div  style="font-family: Mulish;font-size: 24px;font-weight: 800;line-height: 22px;text-align: start;margin-bottom: 1rem;margin-left: 22px;">  FAQ\'s about Digit Life Insurance</div><mat-accordion>  <mat-expansion-panel>    <mat-expansion-panel-header>      <mat-panel-title>        Does Digit ICON offer Tax Benefits?      </mat-panel-title>    </mat-expansion-panel-header>    <div class="accordian-content">      <div style="margin-bottom: 6px;">        Yes, Digit ICON provides the following tax benefits:      </div>      <div style="margin-bottom: 6px;">        i.Premiums paid are eligible for tax benefit under section 80 C. <br />        ii.Guaranteed Income and Maturity Benefit are tax-free under section        10(10D), for which it is mandatory to have:      </div>      <div style="margin-bottom: 6px;">        &#8226; Minimum Life Cover of 10 x Annualized /Single Premium <br />        &#8226; Premium payable in a FY should not exceed Rs. 5 lakhs      </div>      <div>        It should be noted that Tax Benefits are subject to prevailing tax laws        and may undergo changes.      </div>    </div>  </mat-expansion-panel>  <mat-expansion-panel    (opened)="panelOpenState = true"    (closed)="panelOpenState = false"  >    <mat-expansion-panel-header>      <mat-panel-title>        What benefits will be paid to the nominee on the death of Life Assured        during the Policy Term?      </mat-panel-title>    </mat-expansion-panel-header>    <p class="accordian-content">      In case of death of Life Assured anytime during the policy term, the      payment of Death Benefit will be paid based on the Death Benefit Multiple      chosen by the policyholder.    </p>  </mat-expansion-panel>  <mat-expansion-panel    (opened)="panelOpenState = true"    (closed)="panelOpenState = false"  >    <mat-expansion-panel-header>      <mat-panel-title>        What is a Death Benefit Multiple and how is the Death Benefit        calculated?      </mat-panel-title>    </mat-expansion-panel-header>    <div class="accordian-content">      <div style="margin-bottom: 6px;">        The payment of Death Benefit is made according to the Death Benefit        Multiple chosen by the policyholder at the time of policy inception.      </div>      <div style="margin-bottom: 4px;">        i.In case of Single Pay Policies (with life insurance coverage on one        life), death benefit amount will be equal to:      </div>      <div>        1. 1.25 x to 1.50 x Single Premium <br />        or <br />        2.10 x Single Premium Policy will terminate after the payment of the        Death Benefit      </div>      <div style="margin-bottom: 4px;">        iii.In case of Single Pay Policies (with joint life coverage on 2        lives), death benefit amount will be equal to:      </div>      <div style="margin-bottom: 6px;">        1.25 x Single Premium on first death,<br />        + <br />        10 x Single Premium on second death      </div>      <div style="margin-bottom: 6px;">        Policy will continue after the payment of death benefit for first death        to surviving life. <br />        Policy will terminate on payment of death benefit for second death.      </div>      <div>        iv.In case of Limited or Regular Pay Policies (with life insurance being        offered on one life), death benefit amount will be equal to:<br />        10 x Annualized Premium      </div>      <div>Policy will terminate on payment of death benefit.</div>    </div>  </mat-expansion-panel>  <mat-expansion-panel    (opened)="panelOpenState = true"    (closed)="panelOpenState = false"  >    <mat-expansion-panel-header>      <mat-panel-title>        In case of Income + Lumpsum policy, what happens if the death of Life        Assured occurs during the income period?      </mat-panel-title>    </mat-expansion-panel-header>    <div class="accordian-content">      <div style="margin-bottom: 6px;">        If you’ve opted for Income plus Lumpsum policy (where you’ll receive        income after the policy term), and death occurs during income period:      </div>      <div style="margin-bottom: 6px;">        &#8226;The outstanding payouts will continue to be paid to the nominee        as and when due, OR ELSE <br />        &#8226;Nominee can choose to receive the net present value of        outstanding payouts as a lumpsum amount. <br />        &#8226;No other benefit will be paid.      </div>    </div>  </mat-expansion-panel>  <mat-expansion-panel    (opened)="panelOpenState = true"    (closed)="panelOpenState = false"  >    <mat-expansion-panel-header>      <mat-panel-title>        What death benefit will the nominee receive in case of accidental death        of Life Assured during the policy term? Will I need to pay additional        premiums to receive Accidental Death Benefit?      </mat-panel-title>    </mat-expansion-panel-header>    <div class="accordian-content">      <div style="margin-bottom: 6px;">        In case of an accidental death of the life assured during the policy        term, Digit ICON will offer an additional benefit of double sum assured.      </div>      <div style="margin-bottom: 6px;">        We will not ask you to pay any extra premium for this additional        benefit. Digit ICON offers this additional benefit by default to        everyone covered under this policy.      </div>      <div style="margin-bottom: 6px;">        For joint life cases, this additional accidental death benefit will be        payable on occurrence of second death due to accident during the policy        term .      </div>    </div>  </mat-expansion-panel></mat-accordion></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'FaqComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'FaqComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

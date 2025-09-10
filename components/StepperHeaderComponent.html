@@ -1,0 +1,4340 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  StepperHeaderComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/stepper-header/stepper-header.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-stepper-header</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./stepper-header.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./stepper-header.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#activatedUrl" >activatedUrl</a>
+                            </li>
+                            <li>
+                                <a href="#appointmentModalValue" >appointmentModalValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#commonService" >commonService</a>
+                            </li>
+                            <li>
+                                <a href="#currentFlowValue" >currentFlowValue</a>
+                            </li>
+                            <li>
+                                <a href="#currentUrl" >currentUrl</a>
+                            </li>
+                            <li>
+                                <a href="#isMobileview" >isMobileview</a>
+                            </li>
+                            <li>
+                                <a href="#isShowDivIf" >isShowDivIf</a>
+                            </li>
+                            <li>
+                                <a href="#openNavBar" >openNavBar</a>
+                            </li>
+                            <li>
+                                <a href="#showMobileDropDown" >showMobileDropDown</a>
+                            </li>
+                            <li>
+                                <a href="#showNeedHelpdropdown" >showNeedHelpdropdown</a>
+                            </li>
+                            <li>
+                                <a href="#showXsBar" >showXsBar</a>
+                            </li>
+                            <li>
+                                <a href="#sidebar_nav_option" >sidebar_nav_option</a>
+                            </li>
+                            <li>
+                                <a href="#verticalFlag" >verticalFlag</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#changeMenulayout" >changeMenulayout</a>
+                            </li>
+                            <li>
+                                <a href="#getFixeCSS" >getFixeCSS</a>
+                            </li>
+                            <li>
+                                <a href="#needHelpbtn" >needHelpbtn</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#popPage" >popPage</a>
+                            </li>
+                            <li>
+                                <a href="#toggleDisplayDivIf" >toggleDisplayDivIf</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: Router, commonService: <a href="../injectables/CommonserviceService.html" target="_self">CommonserviceService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="25" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:25</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>commonService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="changeMenulayout"></a>
+                    <span class="name">
+                        <span ><b>changeMenulayout</b></span>
+                        <a href="#changeMenulayout"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>changeMenulayout()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="35"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:35</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="getFixeCSS"></a>
+                    <span class="name">
+                        <span ><b>getFixeCSS</b></span>
+                        <a href="#getFixeCSS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>getFixeCSS()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="46"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:46</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="needHelpbtn"></a>
+                    <span class="name">
+                        <span ><b>needHelpbtn</b></span>
+                        <a href="#needHelpbtn"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>needHelpbtn()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="39"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:39</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="31"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="popPage"></a>
+                    <span class="name">
+                        <span ><b>popPage</b></span>
+                        <a href="#popPage"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>popPage()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="toggleDisplayDivIf"></a>
+                    <span class="name">
+                        <span ><b>toggleDisplayDivIf</b></span>
+                        <a href="#toggleDisplayDivIf"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>toggleDisplayDivIf()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="23"
+                                    class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:23</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="activatedUrl"></a>
+                    <span class="name">
+                        <span ><b>activatedUrl</b></span>
+                        <a href="#activatedUrl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="13" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:13</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="appointmentModalValue"></a>
+                    <span class="name">
+                        <span ><b>appointmentModalValue</b></span>
+                        <a href="#appointmentModalValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="commonService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>commonService</b></span>
+                        <a href="#commonService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentFlowValue"></a>
+                    <span class="name">
+                        <span ><b>currentFlowValue</b></span>
+                        <a href="#currentFlowValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>string | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="currentUrl"></a>
+                    <span class="name">
+                        <span ><b>currentUrl</b></span>
+                        <a href="#currentUrl"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="11" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:11</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isMobileview"></a>
+                    <span class="name">
+                        <span ><b>isMobileview</b></span>
+                        <a href="#isMobileview"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="12" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:12</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="isShowDivIf"></a>
+                    <span class="name">
+                        <span ><b>isShowDivIf</b></span>
+                        <a href="#isShowDivIf"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>true</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openNavBar"></a>
+                    <span class="name">
+                        <span ><b>openNavBar</b></span>
+                        <a href="#openNavBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="14" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:14</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showMobileDropDown"></a>
+                    <span class="name">
+                        <span ><b>showMobileDropDown</b></span>
+                        <a href="#showMobileDropDown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showNeedHelpdropdown"></a>
+                    <span class="name">
+                        <span ><b>showNeedHelpdropdown</b></span>
+                        <a href="#showNeedHelpdropdown"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showXsBar"></a>
+                    <span class="name">
+                        <span ><b>showXsBar</b></span>
+                        <a href="#showXsBar"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sidebar_nav_option"></a>
+                    <span class="name">
+                        <span ><b>sidebar_nav_option</b></span>
+                        <a href="#sidebar_nav_option"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>[
+    {
+      id: &#x27;kycDetails&#x27;,
+      name: &#x27;Kyc Details&#x27;,
+      currentSection: true,
+      flowCompleted: true,
+      child: [
+        // { id: &#x27;aadhar_number&#x27;, name: &#x27;Aadhar Number&#x27;, currentSection: true, flowCompleted: true },
+        // { id: &#x27;pan_number&#x27;, name: &#x27;Pan Number&#x27;, currentSection: true, flowCompleted: true }
+      ]
+    },
+    {
+      id: &#x27;personalDetails&#x27;,
+      name: &#x27;Personal Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: [
+        // { id: &#x27;basic_details&#x27;, name: &#x27;Basic Details&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;current_address&#x27;, name: &#x27;Current Address&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;parmanent_address&#x27;, name: &#x27;Parmanent Address&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;mailing_address&#x27;, name: &#x27;Mailing Address&#x27;, currentSection: false, flowCompleted: false }
+      ]
+    },
+    {
+      id: &#x27;nomineeDetails&#x27;,
+      name: &#x27;Nominee Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;employmentDetails&#x27;,
+      name: &#x27;Employment Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;familyDetail&#x27;,
+      name: &#x27;Family Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;personalHabits&#x27;,
+      name: &#x27;Personal Habits&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;medicalDetails&#x27;,
+      name: &#x27;Medical Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;paymentDetails&#x27;,
+      name: &#x27;Payment Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    }
+  ]</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="verticalFlag"></a>
+                    <span class="name">
+                        <span ><b>verticalFlag</b></span>
+                        <a href="#verticalFlag"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>boolean | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/retail-life/stepper-header/stepper-header.component.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, Input, OnInit } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { CommonserviceService } from &#x27;../shared/common/commonservice.service&#x27;;
+
+@Component({
+  selector: &#x27;app-stepper-header&#x27;,
+  templateUrl: &#x27;./stepper-header.component.html&#x27;,
+  styleUrls: [&#x27;./stepper-header.component.css&#x27;]
+})
+export class StepperHeaderComponent implements OnInit {
+  currentUrl: string &#x3D; &#x27;&#x27;;
+  isMobileview: boolean &#x3D; false;
+  activatedUrl: any;
+  openNavBar: boolean &#x3D; false;
+  showNeedHelpdropdown: boolean &#x3D; false;
+  appointmentModalValue: boolean &#x3D; false;
+  isShowDivIf: boolean &#x3D; true;
+  verticalFlag: boolean | any;
+  currentFlowValue: string | any;
+  showMobileDropDown: boolean &#x3D; false;
+  showXsBar: boolean &#x3D; false;
+
+  toggleDisplayDivIf() {
+    this.isShowDivIf &#x3D; !this.isShowDivIf;
+  }
+  constructor(
+    private router: Router,
+    public commonService: CommonserviceService
+  ) {}
+
+  ngOnInit(): void {
+    this.currentUrl &#x3D; this.router.url;
+  }
+
+  changeMenulayout() {
+    console.log(&#x27;clicking&#x27;);
+    this.isMobileview &#x3D; !this.isMobileview;
+  }
+  needHelpbtn() {
+    this.appointmentModalValue &#x3D; false;
+    this.showNeedHelpdropdown &#x3D; !this.showNeedHelpdropdown;
+  }
+  popPage() {
+    history.go(-1);
+  }
+  getFixeCSS(): any {
+    if (window.location.hash.includes(&#x27;#/home&#x27;)) {
+      return &#x27;forFixHomeHeader&#x27;;
+    }
+  }
+
+  sidebar_nav_option: any &#x3D; [
+    {
+      id: &#x27;kycDetails&#x27;,
+      name: &#x27;Kyc Details&#x27;,
+      currentSection: true,
+      flowCompleted: true,
+      child: [
+        // { id: &#x27;aadhar_number&#x27;, name: &#x27;Aadhar Number&#x27;, currentSection: true, flowCompleted: true },
+        // { id: &#x27;pan_number&#x27;, name: &#x27;Pan Number&#x27;, currentSection: true, flowCompleted: true }
+      ]
+    },
+    {
+      id: &#x27;personalDetails&#x27;,
+      name: &#x27;Personal Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: [
+        // { id: &#x27;basic_details&#x27;, name: &#x27;Basic Details&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;current_address&#x27;, name: &#x27;Current Address&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;parmanent_address&#x27;, name: &#x27;Parmanent Address&#x27;, currentSection: false, flowCompleted: false },
+        // { id: &#x27;mailing_address&#x27;, name: &#x27;Mailing Address&#x27;, currentSection: false, flowCompleted: false }
+      ]
+    },
+    {
+      id: &#x27;nomineeDetails&#x27;,
+      name: &#x27;Nominee Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;employmentDetails&#x27;,
+      name: &#x27;Employment Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;familyDetail&#x27;,
+      name: &#x27;Family Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;personalHabits&#x27;,
+      name: &#x27;Personal Habits&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;medicalDetails&#x27;,
+      name: &#x27;Medical Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    },
+    {
+      id: &#x27;paymentDetails&#x27;,
+      name: &#x27;Payment Details&#x27;,
+      currentSection: false,
+      flowCompleted: false,
+      child: []
+    }
+  ];
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;!-- &lt;nav class&#x3D;&quot;navbar navbar-expand-lg navbar-dark navbar-default&quot;&gt;
+    &lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+        &lt;div class&#x3D;&quot;navbar-brand&quot; href&#x3D;&quot;#&quot;&gt;
+            &lt;img class&#x3D;&quot;digit-logo&quot; src&#x3D;&quot;https://d2h44aw7l5xdvz.cloudfront.net/digitPlusAssets/digitplus.svg&quot;
+                width&#x3D;&quot;115&quot; /&gt;
+        &lt;/div&gt;
+
+        &lt;button class&#x3D;&quot;navbar-toggler&quot; type&#x3D;&quot;button&quot; data-bs-toggle&#x3D;&quot;collapse&quot; data-bs-target&#x3D;&quot;#navbarSupportedContent&quot;
+            aria-controls&#x3D;&quot;navbarSupportedContent&quot; aria-expanded&#x3D;&quot;false&quot; aria-label&#x3D;&quot;Toggle navigation&quot;
+            (click)&#x3D;&quot;changeMenulayout()&quot;&gt;
+            &lt;span class&#x3D;&quot;navbar-toggler-icon&quot;&gt;&lt;/span&gt;
+        &lt;/button&gt;
+        &lt;nav class&#x3D;&quot;collapse navbar-collapse x&quot; [ngClass]&#x3D;&quot;isMobileview ? &#x27;show&#x27; : &#x27;hide&#x27;&quot; id&#x3D;&quot;navbarSupportedContent&quot;
+            data-toggle&#x3D;&quot;collapse&quot; data-target&#x3D;&quot;navbar-collapse&quot;&gt;
+            &lt;nav id&#x3D;&quot;stepper&quot; style&#x3D;&quot;margin-right: 20px;&quot;&gt;
+                &lt;section class&#x3D;&quot;step-wizard&quot;&gt;
+                    &lt;ul class&#x3D;&quot;step-wizard-list&quot;&gt;
+                        &lt;li class&#x3D;&quot;step-wizard-item&quot;&gt;
+                            &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+                            &lt;span class&#x3D;&quot;progress-label&quot;&gt;Basic Details&lt;/span&gt;
+                        &lt;/li&gt;
+                        &lt;li class&#x3D;&quot;step-wizard-item current-item hello&quot;&gt;
+                            &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+                            &lt;span class&#x3D;&quot;progress-label&quot;&gt;Plan Page&lt;/span&gt;
+                        &lt;/li&gt;
+                        &lt;li class&#x3D;&quot;step-wizard-item&quot;&gt;
+                            &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+                            &lt;span class&#x3D;&quot;progress-label&quot;&gt;Proposal Form&lt;/span&gt;
+                        &lt;/li&gt;
+                    &lt;/ul&gt;
+                &lt;/section&gt;
+            &lt;/nav&gt;
+            &lt;aside class&#x3D;&quot;d-flex&quot;&gt;
+                &lt;ul class&#x3D;&quot;navbar-nav me-auto mb-2 mb-lg-0&quot;&gt;
+                    &lt;li class&#x3D;&quot;nav-item&quot;&gt;
+                        &lt;div class&#x3D;&quot;dropdown&quot;&gt;
+                            &lt;div class&#x3D;&quot;dropbtn&quot;&gt;
+                                &lt;span&gt;
+                                    &lt;button class&#x3D;&quot;rm-btn&quot; (click)&#x3D;&quot;needHelpbtn()&quot;&gt;
+                                        &lt;span class&#x3D;&quot;material-icons&quot;&gt;
+                                            help
+                                        &lt;/span&gt;
+                                        Need Help ?
+                                    &lt;/button&gt;
+                                &lt;/span&gt;
+                            &lt;/div&gt;
+                            &lt;span&gt;
+                                &lt;div class&#x3D;&quot;dropdown-content rm-dropdown&quot; *ngIf&#x3D;&quot;showNeedHelpdropdown&quot;
+                                    style&#x3D;&quot;display: flex !important;&quot;&gt;
+                                    &lt;div class&#x3D;&quot;rm-dropdownContent-container content-height&quot;&gt;
+                                        &lt;label class&#x3D;&quot;rm-label1&quot; *ngIf&#x3D;&quot;rmn_list.length &gt; 0&quot;&gt;For any Queries Reach out
+                                            to&lt;/label&gt;
+
+                                        &lt;div style&#x3D;&quot;display: grid;grid-template-columns: auto auto;&quot;&gt;
+                                            &lt;div *ngFor&#x3D;&quot;let detail of rmn_list&quot;&gt;
+                                                &lt;div class&#x3D;&quot;rmDetail-card&quot;
+                                                    style&#x3D;&quot;border: 1px solid #000000;background-color: #ffffff;&quot;&gt;
+                                                    &lt;div style&#x3D;&quot;display: flex;justify-content: space-between;&quot;&gt;
+                                                        &lt;div class&#x3D;&quot;rm-role-name&quot;
+                                                            style&#x3D;&quot;margin-bottom: 10px;color: #000000;&quot;&gt;{{
+                                                            detail.roleName }}&lt;/div&gt;
+                                                        &lt;div&gt;&lt;img src&#x3D;&quot;assets/icons/rmnIcon.svg&quot; /&gt;&lt;/div&gt;
+                                                    &lt;/div&gt;
+
+                                                    &lt;div class&#x3D;&quot;rmdetail-name&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;{{
+                                                        detail.empName }}&lt;/div&gt;
+                                                    &lt;div class&#x3D;&quot;rmdetail-num-email&quot;
+                                                        style&#x3D;&quot;margin-bottom: 10px;display: flex;&quot;&gt;
+                                                        &lt;span class&#x3D;&quot;material-icons rm-icons&quot;&gt; call &lt;/span&gt;{{
+                                                        detail.mobile }}
+                                                    &lt;/div&gt;
+                                                    &lt;div class&#x3D;&quot;rmdetail-num-email&quot;
+                                                        style&#x3D;&quot;margin-bottom: 10px;display: flex;&quot;&gt;
+                                                        &lt;span class&#x3D;&quot;material-icons rm-icons&quot;&gt;
+                                                            email
+                                                        &lt;/span&gt;
+                                                        {{ detail.email }}
+                                                        &lt;span class&#x3D;&quot;material-icons rm-icons margin-left cursor-pointer&quot;
+                                                            (click)&#x3D;&quot;copy_all(detail.email)&quot;&gt;
+                                                            content_copy
+                                                        &lt;/span&gt;
+                                                    &lt;/div&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+                                        &lt;/div&gt;
+
+                                        &lt;hr /&gt;
+                                        &lt;label class&#x3D;&quot;rm-label2&quot;&gt;For any Further Assistance&lt;/label&gt;
+
+                                        &lt;div style&#x3D;&quot;display: grid;grid-template-columns: auto auto;margin-top: 30px;&quot;&gt;
+                                            &lt;div&gt;
+                                                &lt;div class&#x3D;&quot;rmDetail-card&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;
+                                                    &lt;div class&#x3D;&quot;rm-role-name&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;role&lt;/div&gt;
+                                                    &lt;div class&#x3D;&quot;rmdetail-name&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;emp name
+                                                    &lt;/div&gt;
+                                                    &lt;div class&#x3D;&quot;rmdetail-num-email&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;
+                                                        &lt;span class&#x3D;&quot;material-icons rm-icons&quot;&gt; call &lt;/span&gt;mobile
+                                                    &lt;/div&gt;
+                                                    &lt;div class&#x3D;&quot;rmdetail-num-email&quot; style&#x3D;&quot;margin-bottom: 10px;&quot;&gt;
+                                                        &lt;span class&#x3D;&quot;material-icons rm-icons&quot;&gt;
+                                                            email
+                                                        &lt;/span&gt;
+                                                        email
+
+                                                    &lt;/div&gt;
+                                                &lt;/div&gt;
+                                            &lt;/div&gt;
+
+
+                                        &lt;/div&gt;
+                                    &lt;/div&gt;
+                                &lt;/div&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;nav-item&quot; style&#x3D;&quot;padding: 1.24rem 0.6rem;display: inline-flex;&quot;&gt;
+
+                        &lt;div class&#x3D;&quot;vl&quot;&gt;&lt;/div&gt;
+                        &lt;button mat-icon-button [matMenuTriggerFor]&#x3D;&quot;menu&quot;&gt;
+                            Eng &lt;i class&#x3D;&quot;fa fa-angle-down&quot; style&#x3D;&quot;font-size:24px&quot;&gt;&lt;/i&gt;
+                        &lt;/button&gt;
+                        &lt;mat-menu #menu&#x3D;&quot;matMenu&quot;&gt;
+                            &lt;button mat-menu-item&gt;
+                                Hindi
+                            &lt;/button&gt;
+                            &lt;button mat-menu-item disabled&gt;
+                                Kannada
+                            &lt;/button&gt;
+                            &lt;button mat-menu-item&gt;
+                                Odia
+                            &lt;/button&gt;
+                        &lt;/mat-menu&gt;
+                    &lt;/li&gt;
+                    &lt;li class&#x3D;&quot;nav-item&quot;&gt;
+                        &lt;div class&#x3D;&quot;dropbtn display-flex&quot;&gt;
+                            &lt;span class&#x3D;&quot;dot mob-dot&quot;&gt;
+                                &lt;i class&#x3D;&quot;material-icons usericon for-person-icon&quot;&gt;
+                                    person
+                                &lt;/i&gt;
+                                &lt;span style&#x3D;&quot;    width: max-content;
+                                display: grid;&quot;&gt;
+                                    &lt;b class&#x3D;&quot;dot-userNames&quot;&gt;Sunelika&lt;/b&gt;
+                                    79787587
+                                &lt;/span&gt;
+                                &lt;br&gt;
+
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/aside&gt;
+        &lt;/nav&gt;
+    &lt;/div&gt;
+&lt;/nav&gt; --&gt;
+
+&lt;html&gt;
+  &lt;link
+    rel&#x3D;&quot;stylesheet&quot;
+    href&#x3D;&quot;https://fonts.googleapis.com/css?family&#x3D;Muli:300,400,600,700,800,900&quot;
+  /&gt;
+  &lt;link
+    rel&#x3D;&quot;stylesheet&quot;
+    href&#x3D;&quot;https://fonts.googleapis.com/icon?family&#x3D;Material+Icons&quot;
+  /&gt;
+  &lt;link
+    href&#x3D;&quot;https://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css&quot;
+    rel&#x3D;&quot;stylesheet&quot;
+  /&gt;
+  &lt;!-- &lt;link rel&#x3D;&quot;stylesheet&quot; href&#x3D;&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css&quot; integrity&#x3D;&quot;sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN&quot; crossorigin&#x3D;&quot;anonymous&quot;&gt;
+  &lt;script src&#x3D;&quot;https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js&quot; integrity&#x3D;&quot;sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+&quot; crossorigin&#x3D;&quot;anonymous&quot;&gt;&lt;/script&gt; --&gt;
+  &lt;script src&#x3D;&quot;//code.jquery.com/jquery-1.11.1.min.js&quot;&gt;&lt;/script&gt;
+&lt;/html&gt;
+
+&lt;nav
+  class&#x3D;&quot;navbar&quot;
+  [ngClass]&#x3D;&quot;{ open_navBar: openNavBar, forFixHomeHeader: getFixeCSS() }&quot;
+&gt;
+  &lt;a class&#x3D;&quot;toggle mobile-toggle-icon&quot;&gt;
+    &lt;i class&#x3D;&quot;material-icons&quot; (click)&#x3D;&quot;openNavBar &#x3D; !openNavBar&quot;&gt;menu&lt;/i&gt;
+  &lt;/a&gt;
+  &lt;ng-container&gt;
+    &lt;a class&#x3D;&quot;width-8&quot;&gt;
+      &lt;img
+        alt&#x3D;&quot;DigitPlus&quot;
+        class&#x3D;&quot;brand digit-logo-padding&quot;
+        src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Digit life logo.svg&quot;
+        width&#x3D;&quot;115&quot;
+      /&gt;
+    &lt;/a&gt;
+  &lt;/ng-container&gt;
+
+  &lt;div class&#x3D;&quot;left allincenter menu-css&quot;&gt;
+    &lt;a class&#x3D;&quot;link active&quot;&gt;
+      &lt;div class&#x3D;&quot;search-block-for-div display-flex&quot;&gt;
+        &lt;input
+          autocomplete&#x3D;&quot;false&quot;
+          type&#x3D;&quot;text&quot;
+          placeholder&#x3D;&quot;searchType&quot;
+          class&#x3D;&quot;headertextbox globalSearchWidth&quot;
+        /&gt;
+        &lt;span
+          class&#x3D;&quot;fab-buttons__link dateWrapperSpan search-span&quot;
+          class&#x3D;&quot;span-class-div&quot;
+        &gt;
+          &lt;i class&#x3D;&quot;material-icons cursor-pointer forSearchIcon&quot;&gt;search&lt;/i&gt;
+        &lt;/span&gt;
+        &lt;div class&#x3D;&quot;for-div-search-options&quot;&gt;
+          &lt;ul&gt;
+            &lt;li&gt;Policy / Quote Number&lt;/li&gt;
+            &lt;li&gt;Registration Number&lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/a&gt;
+
+    &lt;a class&#x3D;&quot;link &quot;&gt;
+      &lt;img
+        src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/whatsapp.svg&quot;
+      /&gt;
+    &lt;/a&gt;
+  &lt;/div&gt;
+
+  &lt;div id&#x3D;&quot;stepper&quot; style&#x3D;&quot;margin-right: 20px;&quot;&gt;
+    &lt;section class&#x3D;&quot;step-wizard&quot;&gt;
+      &lt;ul class&#x3D;&quot;step-wizard-list&quot;&gt;
+        &lt;li class&#x3D;&quot;step-wizard-item&quot;&gt;
+          &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;progress-label&quot;&gt;Basic Details&lt;/span&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;step-wizard-item current-item hello&quot;&gt;
+          &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;progress-label&quot;&gt;Plan Page&lt;/span&gt;
+        &lt;/li&gt;
+        &lt;li class&#x3D;&quot;step-wizard-item&quot;&gt;
+          &lt;span class&#x3D;&quot;progress-count&quot;&gt;&lt;/span&gt;
+          &lt;span class&#x3D;&quot;progress-label proposal_form&quot; id&#x3D;&quot;proposalFormID&quot;
+            &gt;Proposal Form&lt;/span
+          &gt;
+        &lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/div&gt;
+
+  &lt;div
+    class&#x3D;&quot;allincenter xs-width-29&quot;
+    style&#x3D;&quot;margin-left: -6px;margin-right: 10px;&quot;
+  &gt;
+    &lt;!-- &lt;div class&#x3D;&quot;search-block-for-div display-flex&quot; [ngClass]&#x3D;&quot;{ visible_hidden: !openNavBar }&quot;&gt;
+            &lt;input autocomplete&#x3D;&quot;false&quot; type&#x3D;&quot;text&quot; placeholder&#x3D;&quot;searchType&quot; class&#x3D;&quot;headertextbox globalSearchWidth&quot; /&gt;
+            &lt;span class&#x3D;&quot;fab-buttons__link dateWrapperSpan search-span&quot; class&#x3D;&quot;span-class-div&quot;&gt;
+                &lt;i class&#x3D;&quot;material-icons cursor-pointer forSearchIcon&quot;&gt;search&lt;/i&gt;
+            &lt;/span&gt;
+            &lt;div class&#x3D;&quot;for-div-search-options&quot;&gt;
+                &lt;ul&gt;
+                    &lt;li&gt;Policy / Quote Number&lt;/li&gt;
+                    &lt;li&gt;Registration Number&lt;/li&gt;
+                &lt;/ul&gt;
+            &lt;/div&gt;
+        &lt;/div&gt; --&gt;
+
+    &lt;div
+      class&#x3D;&quot;dropdown&quot;
+      style&#x3D;&quot;margin-left: 2px;&quot;
+      [ngClass]&#x3D;&quot;{ visible_hidden: !openNavBar }&quot;
+    &gt;
+      &lt;div class&#x3D;&quot;dropbtn&quot;&gt;
+        &lt;span&gt;
+          &lt;button class&#x3D;&quot;rm-btn&quot; (click)&#x3D;&quot;needHelpbtn()&quot;&gt;
+            &lt;span class&#x3D;&quot;material-icons&quot;&gt;
+              help
+            &lt;/span&gt;
+            Need Help ?
+          &lt;/button&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span&gt;
+        &lt;div
+          class&#x3D;&quot;dropdown-content rm-dropdown&quot;
+          *ngIf&#x3D;&quot;showNeedHelpdropdown&quot;
+          style&#x3D;&quot;display: flex !important;&quot;
+        &gt;
+          &lt;div class&#x3D;&quot;rm-dropdownContent-container content-height&quot;&gt;
+            &lt;label class&#x3D;&quot;rm-label1&quot;&gt;For any Queries Reach out to&lt;/label&gt;
+
+            &lt;div style&#x3D;&quot;display: grid;grid-template-columns: auto auto;&quot;&gt;
+              &lt;p&gt;Some content will show&lt;/p&gt;
+            &lt;/div&gt;
+
+            &lt;hr /&gt;
+            &lt;label class&#x3D;&quot;rm-label2&quot;&gt;For any Further Assistance&lt;/label&gt;
+
+            &lt;div
+              style&#x3D;&quot;display: grid;grid-template-columns: auto auto;margin-top: 30px;&quot;
+            &gt;
+              &lt;div&gt;
+                &lt;p&gt;Team lead will show&lt;/p&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;eng-dropdown&quot;&gt;
+      &lt;button mat-button [matMenuTriggerFor]&#x3D;&quot;menu&quot;&gt;
+        Eng &lt;i class&#x3D;&quot;fa fa-angle-down&quot; style&#x3D;&quot;font-size:24px&quot;&gt;&lt;/i&gt;
+      &lt;/button&gt;
+      &lt;mat-menu #menu&#x3D;&quot;matMenu&quot;&gt;
+        &lt;button mat-menu-item&gt;Item 1&lt;/button&gt;
+        &lt;button mat-menu-item&gt;Item 2&lt;/button&gt;
+      &lt;/mat-menu&gt;
+    &lt;/div&gt;
+
+    &lt;div class&#x3D;&quot;dropdown for-drop-position&quot;&gt;
+      &lt;div class&#x3D;&quot;dropbtn display-flex&quot;&gt;
+        &lt;span class&#x3D;&quot;dot mob-dot&quot;&gt;
+          &lt;i class&#x3D;&quot;material-icons usericon for-person-icon&quot;&gt;
+            person
+          &lt;/i&gt;
+          &lt;span&gt;
+            &lt;b class&#x3D;&quot;dot-userNames&quot;&gt;userName&lt;/b&gt;
+            000071
+          &lt;/span&gt;
+        &lt;/span&gt;
+      &lt;/div&gt;
+      &lt;span&gt;
+        &lt;div class&#x3D;&quot;dropdown-content partner-code-zindex&quot;&gt;
+          &lt;a class&#x3D;&quot;partner-code-bg&quot;&gt;
+            &lt;b&gt;userName&lt;/b&gt; &lt;br /&gt;
+            userId&lt;/a
+          &gt;
+          &lt;a class&#x3D;&quot;partner-code-bg&quot;&gt;
+            &lt;ng-container&gt;
+              &lt;b&gt; userName&lt;/b&gt; &lt;br /&gt;
+              emp_userid
+            &lt;/ng-container&gt;
+          &lt;/a&gt;
+          &lt;a class&#x3D;&quot;partner-code-bg&quot;&gt;
+            &lt;b&gt;agentName&lt;/b&gt; &lt;br /&gt;
+            agentCode&lt;/a
+          &gt;
+
+          &lt;div style&#x3D;&quot; border: 1px solid #DDDDDD;&quot;&gt;&lt;/div&gt;
+          &lt;a class&#x3D;&quot;partner-code-bg&quot;&gt;Logout&lt;/a&gt;
+        &lt;/div&gt;
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;
+&lt;div
+  style&#x3D;&quot;background: white;padding: 12px 0px;&quot;
+  *ngIf&#x3D;&quot;currentUrl.includes(&#x27;plan-page&#x27;)&quot;
+&gt;
+  &lt;ul class&#x3D;&quot;user_profile&quot;&gt;
+    &lt;li&gt;{{ commonService.getCookieValue(&quot;userName&quot;).split(&quot; &quot;)[0] }}&lt;/li&gt;
+    &lt;div class&#x3D;&quot;vertical-line&quot;&gt;&lt;/div&gt;
+    &lt;li&gt;99999 99999&lt;/li&gt;
+    &lt;div class&#x3D;&quot;vertical-line&quot;&gt;&lt;/div&gt;
+    &lt;li&gt;38 Years&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+&lt;!-- &lt;div style&#x3D;&quot;background: white;padding:5px 0px&quot; *ngIf&#x3D;&quot;currentUrl.includes(&#x27;member-details&#x27;)&quot;&gt;
+  &lt;div class&#x3D;&quot;proposalform-step&quot;&gt;
+    &lt;div class&#x3D;&quot;step active&quot;&gt;
+      &lt;div class&#x3D;&quot;tick&quot;&gt;&amp;#10003;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;KYC details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Payment details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inprogress&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Personal details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Nominee details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Employment &amp; education details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Family details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Personal habits&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Medical details&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Insurance data&lt;/span&gt;
+    &lt;div class&#x3D;&quot;step inactive&quot;&gt;&lt;/div&gt;
+    &lt;span class&#x3D;&quot;substepper-heading&quot;&gt;Bank details&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt; --&gt;
+
+&lt;style&gt;
+  /* Full-width input fields */
+  input[type&#x3D;&quot;text&quot;],
+  input[type&#x3D;&quot;password&quot;] {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    display: inline-block;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+  }
+
+  /* Set a style for all buttons */
+  button {
+    /* background-color: #4CAF50; */
+    color: white;
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+  }
+
+  .confirmChangePasswordButton {
+    padding: 14px 20px;
+    margin: 8px 0;
+    border: none;
+    cursor: pointer;
+    width: 50%;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .confirmChangePasswordButton {
+      width: 65%;
+    }
+  }
+
+  .confirmChangePasswordButton:disabled,
+  .confirmChangePasswordButton[disabled] {
+    background-color: #cccccc;
+    color: #666666;
+  }
+
+  button:hover {
+    opacity: 0.8;
+  }
+
+  /* Center the image and position the close button */
+  .imgcontainer {
+    text-align: right;
+    cursor: pointer;
+    position: absolute;
+    right: 25px;
+  }
+
+  img.avatar {
+    width: 40%;
+    border-radius: 50%;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  span.psw {
+    float: right;
+    padding-top: 16px;
+  }
+
+  /* The Modal (background) */
+  .modal {
+    display: none;
+    /* Hidden by default */
+    position: fixed;
+    /* Stay in place */
+    z-index: 99;
+    /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%;
+    /* Full width */
+    height: auto;
+    /* Full height */
+    overflow: auto;
+    /* Enable scroll if needed */
+    background-color: rgb(0, 0, 0);
+    /* Fallback color */
+    background-color: rgba(0, 0, 0, 0.4);
+    /* Black w/ opacity */
+    padding-top: 60px;
+  }
+
+  /* Modal Content/Box */
+  .modal-content {
+    background-color: #fefefe;
+    margin: 5% auto 15% auto;
+    /* 5% from the top, 15% from the bottom and centered */
+    border: 1px solid #888;
+    width: 50%;
+    /* Could be more or less, depending on screen size */
+  }
+
+  .changePasswordModal {
+    width: 35%;
+  }
+
+  @media only screen and (max-width: 768px) {
+    .changePasswordModal {
+      width: 90%;
+      top: 30%;
+    }
+  }
+
+  /* The Close Button (x) */
+  .close {
+    top: 0;
+    color: #000;
+    font-size: 20px;
+    font-weight: bold;
+  }
+
+  .close:hover,
+  .close:focus {
+    color: red;
+    cursor: pointer;
+  }
+
+  .closeBox {
+    text-align: right;
+    /* margin: 0px 20px -20px 644px; */
+    margin: 0px 7px -24px 0px;
+    font-size: 24px;
+  }
+
+  .animate {
+    -webkit-animation: animatezoom 0.6s;
+    animation: animatezoom 0.6s;
+  }
+
+  @-webkit-keyframes animatezoom {
+    from {
+      -webkit-transform: scale(0);
+    }
+
+    to {
+      -webkit-transform: scale(1);
+    }
+  }
+
+  @keyframes animatezoom {
+    from {
+      transform: scale(0);
+    }
+
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @media screen and (max-width: 300px) {
+    span.psw {
+      display: block;
+      float: none;
+    }
+
+    .cancelbtn {
+      width: 100%;
+    }
+  }
+&lt;/style&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./stepper-header.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">/* .margin-btm-none {
+  margin-bottom: 0;
+} */
+.step-wizard-list {
+  color: #333;
+  list-style-type: none;
+  display: flex;
+  position: relative;
+}
+
+.step-wizard-item {
+  padding: 0 20px;
+  flex-basis: 0;
+  -webkit-box-flex: 1;
+  -ms-flex-positive: 1;
+  flex-grow: 1;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  min-width: 160px;
+  position: relative;
+}
+
+.step-wizard-item + .step-wizard-item:after {
+  content: &#x27;&#x27;;
+  position: absolute;
+  left: 0;
+  top: 19px;
+  border: 1px dashed #ffd740;
+  width: 100%;
+  height: 1px;
+  transform: translateX(-50%);
+  z-index: -10;
+}
+
+.progress-count {
+  height: 40px;
+  width: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-weight: 600;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+  color: transparent;
+}
+.progress-count:after {
+  content: &#x27;&#x27;;
+  height: 8px;
+  width: 8px;
+  background: #ffd740;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: -10;
+}
+.progress-count:before {
+  content: &#x27;&#x27;;
+  height: 10px;
+  width: 20px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+}
+.progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  margin-top: -10px;
+  font-family: &#x27;Mulish&#x27;;
+}
+.current-item .progress-count:before,
+.current-item ~ .step-wizard-item .progress-count:before {
+  display: none;
+}
+.current-item ~ .step-wizard-item .progress-count:after {
+  height: 8px;
+  width: 8px;
+  background: #dddddd;
+}
+.current-item ~ .step-wizard-item .progress-label {
+  opacity: 0.5;
+}
+.current-item ~ .step-wizard-item:after {
+  border: 1px dashed #dddddd !important;
+}
+.current-item .progress-count:after {
+  background: #fff;
+  border: 2px solid #ffd740;
+}
+.current-item .progress-count {
+  color: #ffd740;
+}
+@media only screen and (max-width: 1024px) {
+  .allincenter {
+    /*margin-left: 30%;*/
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.display-flex {
+  -webkit-box-align: center;
+}
+
+.sideDropdown {
+  border: none;
+  box-shadow: none;
+  margin: auto;
+  cursor: pointer;
+}
+
+ul,
+li {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+}
+
+.profile-wrapper {
+  width: 150px;
+  position: absolute;
+  z-index: 1;
+}
+
+.globalField {
+  margin: 0;
+  padding: 0;
+  margin-top: 17px;
+}
+
+.globalInputField {
+  max-height: 35px;
+}
+
+.profile-wrapper::after {
+  content: &#x27;&#x27;;
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  border-color: #333 transparent transparent;
+  border-width: 6px;
+  border-style: solid;
+}
+
+.profile-wrapper::before {
+  content: &#x27;&#x27;;
+  position: absolute;
+  top: 11px;
+  right: 10px;
+  border-color: #eee transparent transparent;
+  border-width: 6px;
+  border-style: solid;
+}
+
+.profile-wrapper:hover::after {
+  border-color: #111 transparent transparent;
+}
+
+.profile {
+  padding: 0px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-shadow: 0 1px 0 #eee inset, 0 1px 7px #eee;
+  background: -webkit-linear-gradient(#eee, #eee);
+}
+
+.profile:hover {
+  cursor: pointer;
+  background: -webkit-linear-gradient(#ddd, #eee);
+}
+
+.profile .name {
+  font-size: 12px;
+  color: rgb(12, 12, 12);
+  line-height: 26px;
+  margin-left: 10px;
+}
+
+.profile .name:hover {
+  color: #0088cc;
+}
+
+/* hide menu */
+
+.menu {
+  display: none;
+  clear: both;
+  margin: 20px 0 0 0;
+}
+
+.menu li {
+  font-size: 12px;
+  margin: 0;
+  padding: 10px 4px;
+}
+
+.menu li a {
+  color: #555;
+}
+
+.menu li:hover &gt; a {
+  color: rgb(19, 18, 18);
+}
+
+.menu li:hover {
+  border-left: 1px solid #eee;
+  border-right: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+  border-top: 1px solid #ddd;
+  border-radius: 3px;
+}
+
+/* hover profile show menu */
+
+.profile:hover .menu {
+  display: block;
+}
+
+.username-dropdown {
+  padding-left: 5%;
+  margin-top: -2%;
+}
+
+a.link {
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  color: silver;
+  display: block;
+  display: flex;
+  display: -ms-flexbox;
+  display: -webkit-box;
+  font-size: 1.3rem;
+  font-weight: 700;
+  ms-flex-align: center;
+  padding: 6px 10px;
+  text-decoration: none;
+  webkit-box-align: center;
+  white-space: nowrap;
+}
+a.link:hover {
+  color: #fb0 !important;
+}
+
+.navbar div {
+  display: flex;
+  flex-wrap: nowrap;
+
+  display: -ms-flexbox;
+  display: -webkit-box;
+}
+
+img.brand {
+  align-items: stretch;
+  color: #222;
+  display: flex;
+  display: -ms-flexbox;
+  display: -webkit-box;
+  flex-shrink: 0;
+  font-size: 1em;
+  font-weight: 700;
+  margin-right: 34px;
+  min-height: 32px;
+  min-width: 115px;
+  ms-flex-align: stretch;
+  ms-flex-negative: 0;
+  webkit-box-align: stretch;
+}
+
+/*@media only screen and (max-device-width: 480px) {
+                       define mobile specific styles come here
+                      img.brand {
+
+                  }
+                  }*/
+
+.dropbtn {
+  background-color: none;
+  color: #999;
+  padding: 1.24rem 0.6rem;
+  /*font-size: 0.85rem;*/
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.2rem;
+  margin-top: -2px;
+  /* margin-left: 45%; */
+}
+
+@media only screen and (max-width: 768px) {
+  .dropbtn {
+    margin-left: 28%;
+    /* margin-top: -185px; */
+    height: 1px;
+  }
+
+  .mobileVirat {
+    position: absolute !important;
+    top: 148px !important;
+    left: 118px !important;
+  }
+
+  .create-your-own-vira1 {
+    color: #000000;
+    font-family: Muli;
+    font-size: 19px;
+    line-height: 23px;
+    width: auto;
+    font-weight: 800;
+    text-align: left;
+  }
+
+  .please-provide-your {
+    color: #444444;
+    font-family: Muli;
+    font-size: 16px;
+    line-height: 19px;
+    width: auto !important;
+    text-align: left;
+    font-weight: 800;
+  }
+
+  .rectangle {
+    background-color: #ffffff;
+    width: 686px;
+    height: auto !important;
+  }
+
+  .closePopup {
+    display: none;
+  }
+
+  .closePopup1 {
+    display: block !important;
+    float: right;
+  }
+
+  .rectangle1 {
+    height: auto !important;
+  }
+
+  .modelWidth1 {
+    width: 100vw !important;
+    margin-left: -72px;
+  }
+
+  .modelWidth2 {
+    width: 170vw !important;
+    margin-left: -118px;
+  }
+
+  .buttonarrange {
+    padding: 4px !important;
+    padding-top: 9px !important;
+    float: left !important;
+  }
+
+  .bannerView {
+    height: 100% !important;
+    z-index: 1000 !important;
+  }
+  .maskView {
+    /* background-color: #ffffff;
+    border: 1px solid #f5f5f5;
+    border-radius: 4px;
+    width: 417px;
+    height: 413px; */
+    background-color: #ffffff;
+    border-radius: 4px;
+    /* width: 481px; */
+    height: auto;
+  }
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  width: auto;
+}
+
+.dropdown-content {
+  display: none !important;
+  position: absolute;
+
+  background-color: #ccc;
+  min-width: 100%;
+  z-index: 1;
+  /* margin-top: 24%; */
+  margin-top: 61px;
+  width: 220px;
+  right: -90px;
+}
+
+@media only screen and (max-width: 768px) {
+  .dropdown-content {
+    /* margin-top: -145px; */
+    font-size: 12px;
+    width: 170px;
+    margin-top: 0px;
+    bottom: -40px;
+    right: -105px;
+  }
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {
+  background-color: darkgray;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block !important;
+  z-index: 10;
+}
+
+.dropdown:hover .dropbtn {
+  background-color: none;
+}
+
+.dropbtn &gt; i {
+  padding: 0;
+}
+
+.navbar {
+  z-index: 999 !important;
+  border: none !important;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  overflow: visible !important;
+  height: 62px;
+  padding: 0 !important;
+  display: flex;
+  flex-wrap: nowrap !important;
+  margin-bottom: 0px !important;
+  /* flex-wrap: wrap; */
+}
+
+.navbarClub {
+  background: #000;
+}
+
+.navbarMarginClub {
+  top: 22px !important;
+  margin-bottom: 24px;
+}
+
+.headerSearchClub {
+  background-color: #484848 !important;
+  color: #dddddd;
+  border: 1px solid #484848 !important;
+}
+
+.foraTagClub {
+  color: #dddddd !important;
+}
+
+.forSearchIconClub {
+  color: #dddddd;
+}
+
+.amountboxClub {
+  background-color: #484848 !important;
+  color: #dddddd;
+}
+
+.dotClub {
+  background-color: #484848 !important;
+}
+
+.for-person-iconClub {
+  color: #dddddd !important;
+}
+
+@media only screen and (max-width: 768px) {
+  .navbar {
+    width: 100%;
+    left: 20;
+    height: 55px;
+  }
+
+  .open_navBar {
+    height: 152px !important;
+  }
+
+  .visible_hidden {
+    visibility: hidden;
+  }
+
+  .forFixHomeHeader {
+    position: absolute !important;
+  }
+}
+
+@media only screen and (max-width: 1024px) {
+  .navbar {
+    text-align: center !important;
+  }
+}
+
+.active {
+  background: transparent;
+}
+
+.drop {
+  position: absolute;
+  content: &#x27;&#x27;;
+  margin-top: 20px;
+  margin-left: 60px;
+  margin-top: 55px;
+  width: 0px;
+  height: 0px;
+  border-radius: 0px;
+  box-shadow: 0px 0px 0px black;
+  color: transparent;
+  -webkit-appearance: none;
+}
+
+.pic {
+  background: grey;
+  width: 0px;
+  height: 0px;
+  color: transparent;
+  display: none;
+}
+
+.drop .line {
+  position: absolute;
+  background: grey;
+  height: 8px;
+  margin-top: 10px;
+  margin-left: 100px;
+  border-radius: 0px;
+}
+
+/*End Notification Info-Box outer frame*/
+
+/*On-Hover Animation*/
+
+.info:hover {
+  width: 60px;
+  height: 50px;
+  position: fixed;
+  float: left;
+  top: 250px;
+  left: 2px;
+  display: block;
+}
+
+.info:hover .drop {
+  position: absolute;
+  background: #fb0;
+  width: 320px;
+  height: 100px;
+  margin-top: 10px;
+  margin-left: -20px;
+  border-radius: 5px;
+  box-shadow: 1px 1px 10px black;
+  display: block;
+}
+
+.info:hover .pic {
+  display: block;
+  background: #dedede;
+  width: 300px;
+  height: 80px;
+  margin-top: 10px;
+  margin-left: 10px;
+  border-radius: 5px;
+  color: #000;
+  transition: 0.5s ease all;
+}
+
+.info:hover .drop .line {
+  position: absolute;
+  background: #dedede;
+  height: 8px;
+  margin-left: 100px;
+  border-radius: 4px;
+  transition: 0.5s ease all;
+}
+
+a.link.active:hover {
+  border-color: transparent !important;
+}
+
+@media only screen and (max-width: 1024px) {
+  a.link {
+    border-left: 2px solid transparent;
+    padding: 14px;
+  }
+
+  a.link.active {
+    border-bottom: none;
+    border-left: 2px solid #f80;
+  }
+
+  .navbar .left,
+  .navbar .right {
+    display: none;
+    flex: none !important;
+  }
+
+  .navbar .toggle {
+    color: #000;
+    padding: 12px;
+    padding-left: 0;
+    vertical-align: bottom;
+  }
+
+  .navbar .brand,
+  .navbar .toggle {
+    display: inline-block;
+  }
+
+  .navbar.active div {
+    display: block;
+  }
+
+  .navbar {
+    /* display: block; */
+    padding: 0;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .toggle {
+    right: 15px;
+    position: relative;
+  }
+
+  .navbar {
+    display: block;
+    padding: 0;
+    flex-shrink: 1;
+  }
+}
+
+/* The side navigation menu */
+
+.openSideNav {
+  position: fixed;
+  top: 45%;
+  z-index: 1;
+  background-color: #fb0;
+  border-radius: 100%;
+  height: 35px;
+  width: 35px;
+  cursor: pointer;
+  text-align: center;
+  font-weight: 900;
+  padding: 3px 4px 0px 4px;
+  border: 1px solid #fff;
+}
+
+.sidenav {
+  /* height: 65%; */
+  margin-top: 127px;
+  width: 0;
+  /* 0 width - change this with JavaScript */
+  position: fixed;
+  /* Stay in place */
+  z-index: 2;
+  /* Stay on top */
+  /*top: 0;*/
+  /* Stay at the top */
+  left: 0;
+  background-color: #eee;
+  line-height: 5rem;
+  overflow-x: hidden;
+  /* Disable horizontal scroll */
+  padding-top: 55px;
+  /* Place content 60px from the top */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 1px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(0, 0, 0, 0.05);
+}
+
+@media only screen and (max-width: 768px) {
+  .sidenav {
+    margin-top: 20px;
+    /* height: 57%; */
+  }
+  .maskView {
+    margin-right: 100px;
+    margin-top: -90px;
+  }
+}
+
+/* The navigation menu links */
+
+.sidenav a {
+  text-decoration: none;
+  font-size: 11px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+  vertical-align: middle;
+  margin: 0;
+  padding: 0;
+  line-height: 3.3;
+}
+
+/* When you mouse over the navigation links, change their color */
+
+.sidenav a:hover {
+  color: #fb0;
+}
+
+/* Position and style the close button (top right corner) */
+
+.sidenav .closebtn {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.sidenav i {
+  color: #656161;
+}
+
+.sidenav i:hover {
+  color: #fb0;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+
+#main {
+  transition: margin-left 0.5s;
+  padding: 20px;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+
+@media screen and (max-height: 1024px) {
+  .sidenav {
+    padding-top: 15px;
+  }
+
+  .sidenav a {
+    font-size: 15px;
+  }
+}
+
+@media only screen and (max-width: 768px) {
+  .sidenav {
+    padding-top: 20px;
+  }
+
+  .sidenav a {
+    font-size: 12px;
+  }
+}
+
+.newIcon {
+  font-size: 20px;
+  margin-left: 31px;
+}
+
+.newFontStyle {
+  line-height: 1.5 !important;
+  margin-bottom: 10px !important;
+  margin-top: 5px !important;
+}
+
+#snav {
+  position: fixed;
+  top: 40%;
+  z-index: 9999;
+  font-size: 18px;
+  font-family: &#x27;Open Sans&#x27;, sans-serif;
+}
+
+#snav ul {
+  list-style: none;
+}
+
+.sideCircle {
+  background-color: #fb0;
+  z-index: 1;
+  border: 1px solid #fff;
+  width: 52px;
+  height: 50px;
+  position: fixed;
+  float: left;
+  top: 250px;
+  left: 2px;
+  display: block;
+}
+
+#snav * {
+  margin: 0;
+  padding: 0;
+  outline: 0;
+  transition: all 0.5s ease;
+  -webkit-transition: all 0.5s ease;
+  -moz-transition: all 0.5s ease;
+  -o-transition: all 0.5s ease;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+
+#snav li a {
+  text-decoration: none;
+  color: #fff;
+  display: block;
+  position: relative;
+}
+
+#snav .fa {
+  vertical-align: middle;
+  font-size: 18px;
+  width: 35px;
+  height: 35px;
+  line-height: 35px;
+  text-align: center;
+  position: relative;
+  z-index: 4;
+}
+
+#snav li span {
+  font-size: 15px;
+  vertical-align: middle;
+  height: 35px;
+  line-height: 35px;
+  width: auto;
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  padding: 0 15px;
+  position: absolute;
+  top: 0;
+  visibility: hidden;
+  z-index: 3;
+}
+
+#snav li a:hover .fa {
+  transform: rotate(720deg);
+}
+
+#snav li a:hover span {
+  visibility: visible;
+}
+
+#snav li span {
+  background-color: #555;
+}
+
+/* icons color and background before hover  */
+
+#snav li .fa {
+  background-color: #eee;
+  color: #555;
+}
+
+/* icons hover color */
+
+#snav li a:hover .fa {
+  color: #fff;
+}
+
+/* repeated colors from 1 to 10 each hover color repeated after 10 menu items */
+
+#snav li:nth-child(10n + 1) span,
+#snav li:nth-child(10n + 1) a:hover .fa {
+  background-color: #8350dd;
+}
+
+#snav li:nth-child(10n + 2) span,
+#snav li:nth-child(10n + 2) a:hover .fa {
+  background-color: #f1a111;
+}
+
+#snav li:nth-child(10n + 3) span,
+#snav li:nth-child(10n + 3) a:hover .fa {
+  background-color: #3dc25d;
+}
+
+#snav li:nth-child(10n + 4) span,
+#snav li:nth-child(10n + 4) a:hover .fa {
+  background-color: #99be24;
+}
+
+#snav li:nth-child(10n + 5) span,
+#snav li:nth-child(10n + 5) a:hover .fa {
+  background-color: #38c;
+}
+
+#snav li:nth-child(10n + 6) span,
+#snav li:nth-child(10n + 6) a:hover .fa {
+  background-color: #ff0000;
+}
+
+#snav li:nth-child(10n + 7) span,
+#snav li:nth-child(10n + 7) a:hover .fa {
+  background-color: #000;
+}
+
+#snav li:nth-child(10n + 8) span,
+#snav li:nth-child(10n + 8) a:hover .fa {
+  background-color: #f1a111;
+}
+
+#snav li:nth-child(10n + 9) span,
+#snav li:nth-child(10n + 9) a:hover .fa {
+  background-color: #777;
+}
+
+#snav li:nth-child(10n + 10) span,
+#snav li:nth-child(10n + 10) a:hover .fa {
+  background-color: #30555c;
+}
+
+#snav.en {
+  left: 0;
+  text-align: left;
+}
+
+#snav.en li span {
+  left: -100px;
+}
+
+#snav.en li a:hover span {
+  left: 35px;
+}
+
+span#openQuote {
+  height: 170px !important;
+}
+
+.setOpenquote {
+  z-index: 1;
+  position: absolute;
+  width: 186px;
+  background-color: white;
+  color: black;
+}
+
+#snav li:nth-child(10n + 2) span {
+  background-color: #fff;
+  border: 1px solid #000;
+  border-radius: 3px;
+  margin-top: -34px;
+}
+
+.openQuoteButton {
+  margin-top: 10px !important;
+  width: 93px;
+}
+
+.openQuoteInput {
+  margin-top: 18px !important;
+}
+
+.additionalStyle {
+  left: 90px;
+  background-color: #eee;
+  display: none;
+  position: fixed;
+  width: 13%;
+  padding: 10px;
+  border-radius: 2px;
+  border: 1px solid #ddd;
+}
+
+@media only screen and (max-width: 768px) {
+  .additionalStyle {
+    width: 60%;
+  }
+}
+
+.additionalStyle1 {
+  margin-top: 0px;
+}
+
+.mainOpenQuote {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+}
+
+.mainOpenQuote:hover .additionalStyle {
+  display: block;
+}
+
+.align-center {
+  text-align: center;
+}
+
+.form-control::-ms-expand {
+  display: none;
+}
+
+:-ms-input-placeholder {
+  color: #ccc !important;
+  font-weight: 400 !important;
+}
+
+.doNotAllow {
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.forheaddropdown {
+  height: 35px;
+  font-size: 10px;
+  font-weight: bold;
+  background-color: #f9f9f9;
+  border-radius: 4px 0px 0px 5px;
+  padding-top: 8px;
+  box-shadow: none;
+  margin: 8px 0px !important;
+}
+
+.hideinmobile {
+}
+
+@media only screen and (max-width: 768px) {
+  .hideinmobile {
+    display: none;
+  }
+}
+
+.showinmobile {
+  display: none;
+}
+
+@media only screen and (max-width: 768px) {
+  .showinmobile {
+    display: block;
+  }
+}
+
+.headertextbox {
+  border-radius: 25px !important;
+  /* padding-top: 9px; */
+  margin-top: 7px;
+}
+
+.headeramounttextbox {
+  border-radius: 25px !important;
+  /* padding-top: 9px; */
+  margin-top: 7px;
+  background: #f5f5f5 !important;
+  width: 140px !important;
+  text-align: center;
+  font-weight: 800;
+  border: none;
+}
+
+.amountbox {
+  background-color: #f5f5f5;
+  border-radius: 22px;
+  height: 40px;
+  padding: 9px;
+  margin-top: 3%;
+  margin-left: 6px;
+  min-width: 100px;
+  font-size: 1.3rem;
+}
+
+@media only screen and (max-width: 767px) {
+  .amountbox {
+    /* display: initial !important; */
+    top: -29px;
+    right: -125px;
+    width: 122px;
+    position: relative;
+  }
+}
+
+.dot {
+  background-color: #f5f5f5;
+  border-radius: 20px;
+  display: flex;
+  margin-left: 10%;
+
+  padding: 0 1rem;
+}
+
+.dot-userNames {
+  color: #444444;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+@media only screen and (max-width: 767px) {
+  #stepper {
+    display: none;
+  }
+  .dot {
+    align-self: flex-end;
+    margin-top: -27px;
+    margin-right: 62px !important;
+    /* position: relative; */
+    /* position: absolute;
+      right: -60px;
+      top: -400%; */
+    transform: translate(50px, -75px);
+  }
+
+  .dot-HO-Class {
+    transform: translate(50px, -50px);
+  }
+
+  .rm-btn {
+    visibility: hidden;
+  }
+}
+
+.partner-code-zindex {
+  z-index: 99;
+}
+
+.partner-code-bg {
+  background-color: #f5f5f5;
+}
+
+.zindex-100 {
+  z-index: 100;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.color-red {
+  color: red;
+}
+
+.border-css {
+  border-top: 1px solid #fb0;
+  border-bottom: 1px solid #fb0;
+}
+
+.border-bottom {
+  border-bottom: 1px solid #fb0;
+}
+
+.width-8 {
+  width: 8%;
+}
+
+.digit-logo-padding {
+  padding: 0px 5px 0px 15px;
+}
+
+@media only screen and (max-width: 768px) {
+  .digit-logo-padding {
+    padding: 0px 5px 0px 15px;
+    margin-left: 15%;
+    position: relative;
+    right: 50px;
+    top: -6px;
+  }
+}
+
+.menu-css {
+  /* flex: none !important; */
+  /* width: 53%; */
+  padding-left: 1%;
+  flex: auto !important;
+  /* position: absolute;
+    margin-left: 13%; */
+}
+
+@media screen and (max-width: 768px) {
+  .xs-width-29 {
+    display: inline-table !important;
+    width: 29%;
+  }
+
+  .icon-size {
+    font-size: 20px;
+    margin-left: 10px;
+  }
+
+  .dot {
+    display: flex;
+    align-items: center;
+  }
+}
+
+.search-span {
+  display: inline;
+  color: gray;
+  margin-left: -45px;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.for-drop-position {
+  /* float: right; */
+  width: 5%;
+}
+
+@media only screen and (max-width: 768px) {
+  .for-drop-position {
+    margin-left: 80%;
+  }
+}
+
+.for-person-icon {
+  color: #000;
+  padding: 8px;
+}
+
+.text-align-center {
+  text-align: center;
+}
+
+.search-block-for-div {
+  position: relative;
+}
+
+@media only screen and (max-width: 768px) {
+  .search-block-for-div {
+    top: 24px;
+    position: relative;
+    display: -webkit-box !important;
+    display: -ms-flexbox !important;
+    display: flex !important;
+    width: 191px;
+    right: 62px;
+  }
+}
+
+.span-class-div {
+  position: relative;
+}
+
+.for-div-search-options {
+  position: absolute;
+  left: 7px;
+  top: 83%;
+  /* bottom: -4%; */
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 10px;
+  display: none !important;
+  z-index: 2;
+  width: 94%;
+  border-radius: 9px;
+  color: #0e0e0e;
+}
+
+.marginTopForAmount {
+  margin-top: -5px;
+  display: grid !important;
+  margin-left: 2px;
+}
+
+.floatAmountfontsize {
+  font-size: 1rem;
+  padding-left: 4px;
+  color: #999999;
+  font-weight: 600;
+}
+
+.foramount {
+  margin-top: -5px;
+  text-align: right;
+}
+
+.for-div-search-options ul &gt; li {
+  color: #000;
+}
+
+.for-div-search-options ul &gt; li:hover {
+  color: #fb0;
+}
+
+.for-div-search-options .close-icon {
+  position: absolute;
+  top: 9px;
+  right: 2px;
+}
+
+.float-right {
+  float: right;
+}
+
+.marginLeftCSS {
+  margin-left: 10%;
+}
+
+.forSearchIcon {
+  margin-left: -32px;
+}
+
+@media only screen and (max-width: 768px) {
+  .forSearchIcon {
+    margin-top: 17px;
+  }
+}
+
+.search-block-for-div:hover .for-div-search-options {
+  display: block !important;
+  z-index: 10;
+}
+
+.globalSearchWidth {
+  width: 165px !important;
+  /* width: 315px !important; */
+}
+
+@media only screen and (max-width: 767px) {
+  .globalSearchWidth {
+    width: 100px !important;
+    /* width: 260px !important; */
+  }
+}
+
+.defaultCursor {
+  cursor: default;
+}
+
+:host ::ng-deep .cdk-overlay-pane {
+}
+
+@media only screen and (max-width: 768px) {
+  .sidenavryt {
+    /* right: 46px; */
+    left: 0;
+  }
+
+  .mobileVirat {
+    position: absolute !important;
+    top: 148px !important;
+    left: 118px !important;
+  }
+}
+
+.rectangle-copy {
+  background-color: #fffaeb;
+  border-radius: 0 0 4px 4px;
+  /* width: 220px; */
+  height: 114px;
+}
+
+.create-your-own-vira {
+  color: #444444;
+  font-family: Muli;
+  font-size: 14px;
+  line-height: 18px;
+  width: 126px;
+  text-align: left;
+}
+
+.mobileVirat {
+  position: absolute !important;
+  top: 160px;
+  left: 147px;
+}
+
+.click-here {
+  color: #000000 !important;
+  font-family: Muli;
+  font-size: 11px;
+  line-height: 7px;
+  text-align: left;
+  background: #00000014 !important;
+  height: 30px !important;
+  width: 72px !important;
+  padding: 9px;
+}
+
+.mask {
+  border: 1px solid #444444;
+  border-radius: 4px;
+  width: 76px;
+  height: 24px;
+}
+
+rectangle-copy:hover {
+  background-color: #fffaeb;
+}
+
+.rectangle {
+  background-color: #ffffff;
+  /* border-radius: 4px; */
+  width: 686px;
+  height: 386px;
+}
+
+.rectangle1 {
+  height: 386px;
+}
+
+.create-your-own-vira1 {
+  color: #000000;
+  font-family: Muli;
+  font-size: 19px;
+  line-height: 23px;
+  /* width: 172px; */
+  font-weight: 800;
+  text-align: left;
+}
+
+.please-provide-your {
+  color: #444444;
+  font-family: Muli;
+  font-size: 16px;
+  line-height: 19px;
+  width: 332px;
+  text-align: left;
+  font-weight: 800;
+}
+
+.margin-top1 {
+  margin-top: 17px;
+}
+
+.generate-banner {
+  color: #000000;
+  font-family: Muli;
+  font-size: 16px;
+  line-height: 13px;
+  text-align: center;
+  font-weight: 800;
+  padding: 10px;
+}
+
+.border-virat-left {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  background-color: white;
+}
+
+.border-virat-right {
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  background: #f7f6f6;
+}
+
+.closePopup {
+  float: right;
+}
+
+.closePopup1 {
+  display: none;
+}
+
+/* outline css */
+.transition_input:focus ~ .input_label,
+.select_label,
+.reg_month_year_label,
+input[data-abc&#x3D;&#x27;&#x27;] {
+  top: -9px;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #000000;
+  background: #fff;
+  padding: 0px 5px;
+}
+
+.input_label,
+.select_label {
+  pointer-events: none;
+  top: 12px;
+  left: 10px;
+  padding: 0px 5px;
+  transition: 0.5s ease-in-out;
+}
+
+.input_section_wrapper input,
+.input_section_wrapper select {
+  height: 48px !important;
+  font-size: 1.4rem;
+  padding-left: 16px !important;
+}
+
+.input_section_wrapper .input_ele_wrapper {
+  margin-bottom: 24px;
+}
+
+.input_section_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.input_ele_wrapper {
+  position: relative;
+  /* padding: 0px 20px 0px 0px !important; */
+}
+
+.input_ele_wrapper label {
+  position: absolute;
+  color: #999999;
+  font-size: 16px;
+  font-weight: 400;
+}
+
+.input_label,
+.select_label {
+  pointer-events: none;
+  top: 12px;
+  left: 10px;
+  padding: 0px 5px;
+  transition: 0.5s ease-in-out;
+}
+
+.transition_inputAfterBlur {
+  top: -9px;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #000000;
+  background: #fff;
+  padding: 0px 5px;
+}
+
+/* outline css end */
+
+.your-customised-bann {
+  color: #000000;
+  font-family: Muli;
+  font-size: 17px;
+  line-height: 29px;
+  padding: 10px;
+  font-weight: 800;
+  text-align: justify;
+}
+
+.maskView {
+  /* background-color: #ffffff;
+    border: 1px solid #f5f5f5;
+    border-radius: 4px;
+    width: 417px;
+    height: 413px; */
+  background-color: #ffffff;
+  border-radius: 4px;
+  /* width: 481px; */
+  height: auto;
+}
+
+.microsoft-teams-image-56 {
+  /* width: 389px; */
+  /* background-color: hotpink; */
+  /* height: 389px; */
+  padding: 8px;
+}
+
+.mask-copy-download {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px 2px rgba(0, 0, 0, 0.04);
+  width: 125px;
+  height: 45px;
+  margin-top: 10px;
+  display: inline-block;
+  color: black;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.action:hover {
+  border: 1px solid #fb0;
+}
+
+.nameKnow {
+  color: #444444;
+  font-family: Muli;
+  text-align: center;
+  font-weight: 800;
+}
+
+.validation {
+  font-size: 11px;
+  color: red;
+  margin-top: -7px;
+}
+
+.buttonarrange {
+  padding: 4px;
+  padding-top: 9px;
+  float: right;
+}
+
+.alignCenter {
+  display: flex;
+  justify-content: center;
+}
+
+.bannerView {
+  height: 100% !important;
+  z-index: 1000 !important;
+}
+
+.zooming {
+  padding-left: 19%;
+  padding-right: 19%;
+}
+
+.teamsBanner {
+  border: 1px solid #ffff;
+  border-radius: 11px;
+}
+
+.downlaodButton {
+  float: left;
+  padding: 4px;
+  padding-top: 9px;
+}
+
+.forFixHomeHeader {
+  position: fixed;
+  z-index: 99 !important;
+}
+
+.alert {
+  position: relative;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+}
+
+.alert-dismissible {
+  padding-right: 4rem;
+}
+
+.alert-warning {
+  color: #8a6d3b;
+  background-color: #fcf8e3;
+  border-color: #faebcc;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+.close {
+  float: right;
+  line-height: normal;
+}
+
+/* Rm details css */
+.rmDetail-card {
+  /* width: 90%; */
+  background-color: #fafafa;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  /* margin-top: 20%; */
+  padding: 10px !important;
+  /* margin-left: 6%; */
+  display: flex !important;
+  flex-direction: column;
+}
+
+.rmdetail-num-email {
+  color: #444444;
+  font-family: Muli;
+  font-size: 13px;
+  line-height: 19px;
+}
+
+.rmdetail-name {
+  color: #000000;
+  font-family: Muli;
+  font-weight: bold;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.rm-dropdown {
+  background-color: white !important;
+  max-width: 100%;
+  min-width: 640px;
+  border: 1px solid #dddddd;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px 0 rgb(0 0 0 / 6%);
+  margin-top: 80px;
+}
+
+.rm-dropdownContent-container {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.rm-icons {
+  font-size: 18px;
+  color: gray;
+  margin-right: 6px;
+  padding-left: 0px;
+}
+
+.rm-label1 {
+  color: #000000;
+  font-family: Muli;
+  margin-bottom: 10px;
+  font-size: 20px;
+  letter-spacing: 0.13px;
+  line-height: 24px;
+  font-weight: 800;
+}
+
+.rm-label2 {
+  color: #444444;
+  text-transform: uppercase;
+  font-family: Muli;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 17px;
+}
+
+.rm-btn {
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 14px 6px;
+  color: black;
+  display: flex;
+  align-items: center;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+.rm-btn:hover {
+  background-color: #ffffff;
+  border: 1px solid #ffbb00;
+  border-radius: 20px;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.05);
+}
+
+.rm-role-name {
+  color: #999999;
+  font-family: Muli;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 19px;
+  text-transform: uppercase;
+}
+
+.display-none {
+  display: none;
+}
+
+.margin-left {
+  margin-left: 4px;
+}
+
+.display-flex {
+  /* display: -webkit-box; */
+  display: flex;
+  /* -webkit-box-pack: center; */
+  justify-content: center;
+  /* -webkit-box-align: center; */
+  align-items: center;
+}
+
+.widthHeader {
+  /* width: 43%; */
+  width: 47%;
+}
+
+/* Scrollbar css */
+.navbar::-webkit-scrollbar {
+  height: 2px;
+  border-radius: 5px;
+}
+
+.navbar::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+.navbar::-webkit-scrollbar-thumb {
+  background: #dddddd;
+}
+
+.navbar::-webkit-scrollbar-thumb:hover {
+  background: #dddddd;
+  cursor: pointer;
+}
+
+.forCheckBalance {
+  font-size: 12px;
+  transform: translate(0px, -5px);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.forRupeesImage {
+  transform: translate(5px, -3px);
+}
+
+.amuntBoxHO {
+  margin-top: 10px !important;
+}
+
+.forHoUser {
+  margin-left: 40% !important;
+}
+
+.forNonHoUser {
+  margin-left: 395px !important;
+  /* margin-right: 20px !important; */
+}
+
+/* Need Help section */
+.content-height {
+  display: flex !important;
+  height: 500px;
+  overflow-y: auto;
+}
+
+/* added */
+/* .appointment-icon:focus-visible {
+    border-color: 1px solid #FFBB00;
+  } */
+
+#appointmentModal .modal-content {
+  float: right !important;
+  width: 350px;
+  /* padding:20px 20px 80px 20px; */
+  padding-top: 20px;
+  padding-bottom: 80px;
+  height: 100vh;
+  overflow-y: auto;
+  margin: 0px !important;
+}
+#appointmentModal .close {
+  display: none !important;
+}
+.new-appointment {
+  /* background-color: #fafafa;
+    border: 1px solid #dddddd; */
+  background-color: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  padding: 10px 11px 11px;
+  /* width: 350px; */
+  margin: 0px 20px;
+}
+.new-appointment-title {
+  color: #000000;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 16px;
+  line-height: 19px;
+  text-align: left;
+}
+.schedule {
+  margin-left: 7px;
+  font-weight: 800;
+}
+hr {
+  border: 1px solid #f5f5f5;
+}
+.my-appointment {
+  color: #000000;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 16px;
+  letter-spacing: 0.1px;
+  line-height: 19px;
+  text-align: left;
+  font-weight: 800;
+}
+.time {
+  color: #444444;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 13px;
+  line-height: 17px;
+  text-align: left;
+  margin-left: 5px;
+}
+.role {
+  color: #444444;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: left;
+}
+.circle {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ee0000;
+  border: 1px solid #ee0000;
+  display: inline-block;
+}
+.circle1 {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffbb00;
+  border: 1px solid #ffbb00;
+  display: inline-block;
+}
+.circle2 {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #00aa55;
+  border: 1px solid #00aa55;
+  display: inline-block;
+}
+.user {
+  margin-left: 10px;
+  color: #999999 !important;
+  font-size: 20px !important;
+}
+.status {
+  color: #ee0000;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 13px;
+  line-height: 16px;
+}
+.username {
+  color: #000000;
+  font-family: &#x27;Muli&#x27;;
+  font-size: 13px;
+  line-height: 17px;
+  text-align: left;
+  font-weight: 800;
+}
+.appointments {
+  border-bottom: 1px solid #f5f5f5;
+  /* margin: 5px; */
+  /* background-color: #FAFAFA; */
+  border-radius: 8px;
+  padding: 10px 5px;
+}
+.appointments:hover {
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  border-radius: 4px;
+  padding: 5px;
+  /* background-color: #FFFFFF; */
+}
+.appointment-calendar {
+  display: none;
+}
+.appointments:hover .appointment-calendar {
+  display: block;
+}
+.demo-inline-calendar-card {
+  padding: 0px !important;
+  overflow-y: hidden !important;
+  /* height:25px; */
+  overflow-x: hidden !important;
+  box-shadow: none !important;
+  width: 300px;
+}
+/* .mat-calendar {
+     display: block;
+     height: 125px;
+   } */
+::ng-deep .mat-calendar-arrow {
+  display: none !important;
+}
+/* ::ng-deep .mat-icon-button {
+    background-color: #f5f5f5 !important;
+  } */
+::ng-deep .mat-calendar-previous-button {
+  margin-right: 10px !important;
+}
+::ng-deep.mat-calendar-controls {
+  display: flex;
+  margin: 0% calc(33% / 7 - 10px) !important;
+}
+/* ::ng-deep .mat-calendar-body-today {
+    background-color: #FFBB00 !important;
+    border-color: 1px solid #FFBB00 !important;
+  } */
+::ng-deep .mat-calendar-body-today:not(.mat-calendar-body-selected) {
+  border: none !important;
+  font-weight: 600 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of button that may no longer apply for the MDC version. */
+::ng-deep .mat-button-wrapper {
+  font-size: 16px !important;
+  color: #444444 !important;
+  font-weight: 600 !important;
+}
+::ng-deep .mat-calendar-body-label {
+  color: transparent !important;
+  padding: 0px !important;
+}
+::ng-deep .mat-calendar-table-header {
+  color: #dddddd !important;
+}
+::ng-deep .mat-calendar-body-cell-content {
+  color: #000000 !important;
+}
+::ng-deep .mat-calendar-table-header-divider::after {
+  background: none !important;
+}
+::ng-deep .mat-calendar-table-header tr {
+  border-bottom: none !important;
+}
+tr {
+  border-bottom: none !important;
+}
+::ng-deep .mat-calendar-table-header th {
+  border-bottom: none !important;
+  color: #999999 !important;
+}
+:host ::ng-deep .mat-calendar-body-selected {
+  background-color: #fb0 !important;
+  font-weight: 600 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+:host ::ng-deep .mat-calendar-header {
+  padding: 8px 8px 0 0 !important;
+}
+:host ::ng-deep .mat-calendar-content {
+  padding: 0px !important;
+  outline: 0;
+}
+/* :host ::ng-deep .mat-button {
+    padding: 0px !important;
+  } */
+
+.center {
+  text-align: center;
+}
+.center:hover .demo-inline-calendar-card {
+  padding: 0px !important;
+  overflow-y: hidden !important;
+  height: 280px !important;
+  overflow-x: hidden !important;
+  box-shadow: none !important;
+  background-color: green;
+}
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+.tooltip .title {
+  font-size: 13px;
+}
+.tooltip .appointmentTitle {
+  font-size: 12px;
+}
+.appointmentTitle-left {
+  margin-left: 5px;
+}
+.tooltip .tooltiptext {
+  font-family: &#x27;Muli&#x27;;
+  visibility: hidden;
+  width: 160px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px 10px;
+  position: absolute;
+  z-index: 1;
+  top: 110%;
+  left: 10%;
+  margin-left: -60px;
+}
+.tooltip .tooltiptext::after {
+  content: &#x27;&#x27;;
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent transparent black transparent;
+}
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+  /* position: relative;
+    z-index: 999 */
+}
+.badge {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ee0000;
+  border: 1px solid #ee0000;
+  display: inline-block;
+  left: 30px;
+  position: absolute;
+  text-align: center;
+}
+.badge-text {
+  color: #fff;
+}
+.special-date {
+  background-color: red;
+}
+.mat-calendar-body tr {
+  border-bottom: none !important;
+}
+/* .appointmentslist{
+    background-color: #FAFAFA;
+    border-radius: 8px;
+  } */
+/* Transparent Overlay */
+.loading:before {
+  content: &#x27;&#x27;;
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* :not(:required) hides these rules from IE9 and below */
+.loading:not(:required) {
+  /* hide &quot;loading...&quot; text */
+  font: 0/0 a;
+  color: transparent;
+  text-shadow: none;
+  background-color: transparent;
+  border: 0;
+}
+
+.loading:not(:required):after {
+  content: &#x27;&#x27;;
+  display: block;
+  font-size: 10px;
+  width: 1em;
+  height: 1em;
+  margin-top: -0.5em;
+  -webkit-animation: spinner 1500ms infinite linear;
+  -moz-animation: spinner 1500ms infinite linear;
+  -ms-animation: spinner 1500ms infinite linear;
+  -o-animation: spinner 1500ms infinite linear;
+  animation: spinner 1500ms infinite linear;
+  border-radius: 0.5em;
+  -webkit-box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0,
+    rgba(0, 0, 0, 0.75) 0 1.5em 0 0, rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.5) -1.5em 0 0 0,
+    rgba(0, 0, 0, 0.5) -1.1em -1.1em 0 0, rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+  box-shadow: rgba(0, 0, 0, 0.75) 1.5em 0 0 0, rgba(0, 0, 0, 0.75) 1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) 0 1.5em 0 0,
+    rgba(0, 0, 0, 0.75) -1.1em 1.1em 0 0, rgba(0, 0, 0, 0.75) -1.5em 0 0 0, rgba(0, 0, 0, 0.75) -1.1em -1.1em 0 0,
+    rgba(0, 0, 0, 0.75) 0 -1.5em 0 0, rgba(0, 0, 0, 0.75) 1.1em -1.1em 0 0;
+}
+
+/* Animation */
+
+@-webkit-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-moz-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@-o-keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+@keyframes spinner {
+  0% {
+    -webkit-transform: rotate(0deg);
+    -moz-transform: rotate(0deg);
+    -ms-transform: rotate(0deg);
+    -o-transform: rotate(0deg);
+    transform: rotate(0deg);
+  }
+  100% {
+    -webkit-transform: rotate(360deg);
+    -moz-transform: rotate(360deg);
+    -ms-transform: rotate(360deg);
+    -o-transform: rotate(360deg);
+    transform: rotate(360deg);
+  }
+}
+
+/* added */
+
+@media screen and (max-width: 480px) {
+  .dropdown-content.partner-code-zindex {
+    position: absolute;
+    transform: translate(111%, -9%);
+    bottom: -77%;
+  }
+  @-moz-document url-prefix() {
+    span.dot.tooltip.appointment-icon .badge {
+      top: 9px !important;
+    }
+    span.dot.tooltip.appointment-icon .material-icons {
+      top: 8px !important;
+    }
+  }
+  .globalSearchWidth {
+    width: 134px !important;
+  }
+  span.dot.tooltip.appointment-icon {
+    right: -188%;
+    top: 44%;
+    transform: translate(-4px, -175px);
+    z-index: 1;
+  }
+  span.dot.tooltip.appointment-icon .material-icons {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(80px, -13px);
+    background-color: #f5f5f5;
+    border-radius: 20px;
+  }
+  span.dot.tooltip.appointment-icon .badge {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform: translate(110px, -15px);
+    z-index: 1;
+  }
+  .navbar img.brand {
+    margin-right: 90px;
+    padding-right: 15px;
+  }
+  .navbar .mobile-toggle-icon {
+    right: 15px;
+  }
+  .navbar .width-8 {
+    margin-left: -35px;
+  }
+  .mob-dot {
+    left: -400%;
+    right: auto;
+    top: -400%;
+    /* transform: translate(126px, -96px); */
+  }
+  .forSearchIcon {
+    margin-top: 0;
+  }
+  .amountbox {
+    width: 130px;
+  }
+  .dropdown-content {
+    bottom: -174%;
+    right: 31%;
+    transform: translate(189px, -50px);
+  }
+  ::ng-deep #appointmentModal .mat-calendar-next-button {
+    position: relative;
+    right: -9px;
+  }
+  ::ng-deep #appointmentModal .mat-calendar-previous-button {
+    margin-right: 0 !important;
+  }
+}
+
+/* header responsive */
+
+@media only screen and (min-width: 481px) and (max-width: 768px) {
+  .dropdown-content.partner-code-zindex {
+    position: absolute;
+    transform: translate(91%, 21%);
+    bottom: -77%;
+  }
+  .search-block-for-div {
+    right: 104px;
+    top: 55px;
+  }
+  .amountbox {
+    position: relative;
+    right: -80px;
+  }
+  .forSearchIcon {
+    margin-top: 0;
+  }
+  .xs-width-29 {
+    position: relative;
+  }
+  .dot.tooltip.appointment-icon {
+    position: absolute;
+    top: 34%;
+    left: 109%;
+    transform: translate(-164%, -321%);
+  }
+  .rm-btn {
+    position: absolute;
+    top: 106%;
+    left: 81%;
+    transform: translate(-164%, -321%);
+    width: 115px;
+  }
+  .mob-dot {
+    position: absolute;
+    top: -56%;
+    right: -175%;
+    transform: translate(221%, -321%);
+  }
+  .mobile-toggle-icon {
+    position: absolute;
+    top: 0;
+    transform: translate(15%, -3%);
+    left: -5%;
+    width: 300px;
+  }
+  .rm-dropdown {
+    position: absolute;
+    bottom: -200%;
+    transform: translate(-4%, 79%);
+  }
+  #appointmentModal {
+    position: absolute;
+  }
+}
+
+/* header responsive */
+.headerlist:hover {
+  color: yellow !important;
+}
+@media screen and (max-width: 480px) {
+  .mob-dot {
+    top: -448%;
+  }
+  span.dot.tooltip.appointment-icon .badge {
+    top: -11px;
+  }
+  a.toggle.mobile-toggle-icon {
+    top: -4px;
+  }
+  span.material-icons {
+    top: -9px !important;
+  }
+  img.brand.digit-logo-padding {
+    top: -8px !important;
+  }
+}
+/* .down-arrow {
+    width: 0;
+    height: 0;
+    border-left: 50px solid transparent;
+    border-right: 50px solid transparent;
+    border-top: 50px solid green;
+    margin: 2rem;
+  } */
+.proposalform-step {
+  border-top: 1px solid #ffbb00;
+  margin: 0px 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0px;
+}
+
+.proposalform-step .step {
+  width: 10px;
+  height: 10px;
+  font-size: 24px;
+  font-weight: bold;
+  border-radius: 50%;
+  margin: 10px;
+  position: relative;
+}
+
+.inprogress {
+  background: white !important;
+  border: 2px solid #ffbb00;
+}
+.proposalform-step .active {
+  background-color: #0bb68b;
+  color: white;
+}
+
+.inactive {
+  background-color: #dddddd;
+}
+
+.proposalform-step .step .dot {
+  width: 4px;
+  height: 4px;
+  background-color: white;
+  border-radius: 50%;
+}
+.tick {
+  display: inline;
+  left: 2px;
+  top: -1px;
+  position: absolute;
+  font-size: 8px;
+}
+
+.substepper-heading {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #444444;
+  margin-left: -5px;
+  margin-right: 5px;
+}
+.user_profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 12px;
+  font-family: &#x27;Mulish&#x27;;
+  font-weight: 700;
+  color: #444444;
+}
+
+.vertical-line {
+  border-left: 1px solid #dddddd;
+  height: 16px;
+}
+#header_for_mobile {
+  display: none !important;
+}
+@media only screen and (max-width: 600px) {
+  .proposalform-step {
+    display: none;
+  }
+  .eng-dropdown {
+    display: none !important;
+  }
+  .pagination &gt; li &gt; a {
+    border-radius: 50% !important;
+    /* margin: -17px 5px; */
+    background: #ffbb00;
+    /* font-size: 15px; */
+  }
+  .pagination &gt; li &gt; span {
+    background: white;
+    border: none !important;
+    /* margin: -16px 5px; */
+  }
+  #header_for_mobile {
+    display: inline-flex !important;
+    margin-left: -45px;
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><!-- <nav class="navbar navbar-expand-lg navbar-dark navbar-default">    <div class="container-fluid">        <div class="navbar-brand" href="#">            <img class="digit-logo" src="https://d2h44aw7l5xdvz.cloudfront.net/digitPlusAssets/digitplus.svg"                width="115" />        </div>        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"            (click)="changeMenulayout()">            <span class="navbar-toggler-icon"></span>        </button>        <nav class="collapse navbar-collapse x" [ngClass]="isMobileview ? \'show\' : \'hide\'" id="navbarSupportedContent"            data-toggle="collapse" data-target="navbar-collapse">            <nav id="stepper" style="margin-right: 20px;">                <section class="step-wizard">                    <ul class="step-wizard-list">                        <li class="step-wizard-item">                            <span class="progress-count"></span>                            <span class="progress-label">Basic Details</span>                        </li>                        <li class="step-wizard-item current-item hello">                            <span class="progress-count"></span>                            <span class="progress-label">Plan Page</span>                        </li>                        <li class="step-wizard-item">                            <span class="progress-count"></span>                            <span class="progress-label">Proposal Form</span>                        </li>                    </ul>                </section>            </nav>            <aside class="d-flex">                <ul class="navbar-nav me-auto mb-2 mb-lg-0">                    <li class="nav-item">                        <div class="dropdown">                            <div class="dropbtn">                                <span>                                    <button class="rm-btn" (click)="needHelpbtn()">                                        <span class="material-icons">                                            help                                        </span>                                        Need Help ?                                    </button>                                </span>                            </div>                            <span>                                <div class="dropdown-content rm-dropdown" *ngIf="showNeedHelpdropdown"                                    style="display: flex !important;">                                    <div class="rm-dropdownContent-container content-height">                                        <label class="rm-label1" *ngIf="rmn_list.length > 0">For any Queries Reach out                                            to</label>                                        <div style="display: grid;grid-template-columns: auto auto;">                                            <div *ngFor="let detail of rmn_list">                                                <div class="rmDetail-card"                                                    style="border: 1px solid #000000;background-color: #ffffff;">                                                    <div style="display: flex;justify-content: space-between;">                                                        <div class="rm-role-name"                                                            style="margin-bottom: 10px;color: #000000;">{{                                                            detail.roleName }}</div>                                                        <div><img src="assets/icons/rmnIcon.svg" /></div>                                                    </div>                                                    <div class="rmdetail-name" style="margin-bottom: 10px;">{{                                                        detail.empName }}</div>                                                    <div class="rmdetail-num-email"                                                        style="margin-bottom: 10px;display: flex;">                                                        <span class="material-icons rm-icons"> call </span>{{                                                        detail.mobile }}                                                    </div>                                                    <div class="rmdetail-num-email"                                                        style="margin-bottom: 10px;display: flex;">                                                        <span class="material-icons rm-icons">                                                            email                                                        </span>                                                        {{ detail.email }}                                                        <span class="material-icons rm-icons margin-left cursor-pointer"                                                            (click)="copy_all(detail.email)">                                                            content_copy                                                        </span>                                                    </div>                                                </div>                                            </div>                                        </div>                                        <hr />                                        <label class="rm-label2">For any Further Assistance</label>                                        <div style="display: grid;grid-template-columns: auto auto;margin-top: 30px;">                                            <div>                                                <div class="rmDetail-card" style="margin-bottom: 10px;">                                                    <div class="rm-role-name" style="margin-bottom: 10px;">role</div>                                                    <div class="rmdetail-name" style="margin-bottom: 10px;">emp name                                                    </div>                                                    <div class="rmdetail-num-email" style="margin-bottom: 10px;">                                                        <span class="material-icons rm-icons"> call </span>mobile                                                    </div>                                                    <div class="rmdetail-num-email" style="margin-bottom: 10px;">                                                        <span class="material-icons rm-icons">                                                            email                                                        </span>                                                        email                                                    </div>                                                </div>                                            </div>                                        </div>                                    </div>                                </div>                            </span>                        </div>                    </li>                    <li class="nav-item" style="padding: 1.24rem 0.6rem;display: inline-flex;">                        <div class="vl"></div>                        <button mat-icon-button [matMenuTriggerFor]="menu">                            Eng <i class="fa fa-angle-down" style="font-size:24px"></i>                        </button>                        <mat-menu #menu="matMenu">                            <button mat-menu-item>                                Hindi                            </button>                            <button mat-menu-item disabled>                                Kannada                            </button>                            <button mat-menu-item>                                Odia                            </button>                        </mat-menu>                    </li>                    <li class="nav-item">                        <div class="dropbtn display-flex">                            <span class="dot mob-dot">                                <i class="material-icons usericon for-person-icon">                                    person                                </i>                                <span style="    width: max-content;                                display: grid;">                                    <b class="dot-userNames">Sunelika</b>                                    79787587                                </span>                                <br>                            </span>                        </div>                    </li>                </ul>            </aside>        </nav>    </div></nav> --><html>  <link    rel="stylesheet"    href="https://fonts.googleapis.com/css?family=Muli:300,400,600,700,800,900"  />  <link    rel="stylesheet"    href="https://fonts.googleapis.com/icon?family=Material+Icons"  />  <link    href="https://maxcdn.bootstrapcdn.com/font-awesome/4.1.0/css/font-awesome.min.css"    rel="stylesheet"  />  <!-- <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js" integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+" crossorigin="anonymous"></script> -->  <script src="//code.jquery.com/jquery-1.11.1.min.js"></script></html><nav  class="navbar"  [ngClass]="{ open_navBar: openNavBar, forFixHomeHeader: getFixeCSS() }">  <a class="toggle mobile-toggle-icon">    <i class="material-icons" (click)="openNavBar = !openNavBar">menu</i>  </a>  <ng-container>    <a class="width-8">      <img        alt="DigitPlus"        class="brand digit-logo-padding"        src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/Digit life logo.svg"        width="115"      />    </a>  </ng-container>  <div class="left allincenter menu-css">    <a class="link active">      <div class="search-block-for-div display-flex">        <input          autocomplete="false"          type="text"          placeholder="searchType"          class="headertextbox globalSearchWidth"        />        <span          class="fab-buttons__link dateWrapperSpan search-span"          class="span-class-div"        >          <i class="material-icons cursor-pointer forSearchIcon">search</i>        </span>        <div class="for-div-search-options">          <ul>            <li>Policy / Quote Number</li>            <li>Registration Number</li>          </ul>        </div>      </div>    </a>    <a class="link ">      <img        src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/whatsapp.svg"      />    </a>  </div>  <div id="stepper" style="margin-right: 20px;">    <section class="step-wizard">      <ul class="step-wizard-list">        <li class="step-wizard-item">          <span class="progress-count"></span>          <span class="progress-label">Basic Details</span>        </li>        <li class="step-wizard-item current-item hello">          <span class="progress-count"></span>          <span class="progress-label">Plan Page</span>        </li>        <li class="step-wizard-item">          <span class="progress-count"></span>          <span class="progress-label proposal_form" id="proposalFormID"            >Proposal Form</span          >        </li>      </ul>    </section>  </div>  <div    class="allincenter xs-width-29"    style="margin-left: -6px;margin-right: 10px;"  >    <!-- <div class="search-block-for-div display-flex" [ngClass]="{ visible_hidden: !openNavBar }">            <input autocomplete="false" type="text" placeholder="searchType" class="headertextbox globalSearchWidth" />            <span class="fab-buttons__link dateWrapperSpan search-span" class="span-class-div">                <i class="material-icons cursor-pointer forSearchIcon">search</i>            </span>            <div class="for-div-search-options">                <ul>                    <li>Policy / Quote Number</li>                    <li>Registration Number</li>                </ul>            </div>        </div> -->    <div      class="dropdown"      style="margin-left: 2px;"      [ngClass]="{ visible_hidden: !openNavBar }"    >      <div class="dropbtn">        <span>          <button class="rm-btn" (click)="needHelpbtn()">            <span class="material-icons">              help            </span>            Need Help ?          </button>        </span>      </div>      <span>        <div          class="dropdown-content rm-dropdown"          *ngIf="showNeedHelpdropdown"          style="display: flex !important;"        >          <div class="rm-dropdownContent-container content-height">            <label class="rm-label1">For any Queries Reach out to</label>            <div style="display: grid;grid-template-columns: auto auto;">              <p>Some content will show</p>            </div>            <hr />            <label class="rm-label2">For any Further Assistance</label>            <div              style="display: grid;grid-template-columns: auto auto;margin-top: 30px;"            >              <div>                <p>Team lead will show</p>              </div>            </div>          </div>        </div>      </span>    </div>    <div class="eng-dropdown">      <button mat-button [matMenuTriggerFor]="menu">        Eng <i class="fa fa-angle-down" style="font-size:24px"></i>      </button>      <mat-menu #menu="matMenu">        <button mat-menu-item>Item 1</button>        <button mat-menu-item>Item 2</button>      </mat-menu>    </div>    <div class="dropdown for-drop-position">      <div class="dropbtn display-flex">        <span class="dot mob-dot">          <i class="material-icons usericon for-person-icon">            person          </i>          <span>            <b class="dot-userNames">userName</b>            000071          </span>        </span>      </div>      <span>        <div class="dropdown-content partner-code-zindex">          <a class="partner-code-bg">            <b>userName</b> <br />            userId</a          >          <a class="partner-code-bg">            <ng-container>              <b> userName</b> <br />              emp_userid            </ng-container>          </a>          <a class="partner-code-bg">            <b>agentName</b> <br />            agentCode</a          >          <div style=" border: 1px solid #DDDDDD;"></div>          <a class="partner-code-bg">Logout</a>        </div>      </span>    </div>  </div></nav><div  style="background: white;padding: 12px 0px;"  *ngIf="currentUrl.includes(\'plan-page\')">  <ul class="user_profile">    <li>{{ commonService.getCookieValue("userName").split(" ")[0] }}</li>    <div class="vertical-line"></div>    <li>99999 99999</li>    <div class="vertical-line"></div>    <li>38 Years</li>  </ul></div><!-- <div style="background: white;padding:5px 0px" *ngIf="currentUrl.includes(\'member-details\')">  <div class="proposalform-step">    <div class="step active">      <div class="tick">&#10003;</div>    </div>    <span class="substepper-heading">KYC details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Payment details</span>    <div class="step inprogress"></div>    <span class="substepper-heading">Personal details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Nominee details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Employment & education details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Family details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Personal habits</span>    <div class="step inactive"></div>    <span class="substepper-heading">Medical details</span>    <div class="step inactive"></div>    <span class="substepper-heading">Insurance data</span>    <div class="step inactive"></div>    <span class="substepper-heading">Bank details</span>  </div></div> --><style>  /* Full-width input fields */  input[type="text"],  input[type="password"] {    width: 100%;    padding: 12px 20px;    margin: 8px 0;    display: inline-block;    border: 1px solid #ccc;    box-sizing: border-box;  }  /* Set a style for all buttons */  button {    /* background-color: #4CAF50; */    color: white;    padding: 14px 20px;    margin: 8px 0;    border: none;    cursor: pointer;    width: 100%;  }  .confirmChangePasswordButton {    padding: 14px 20px;    margin: 8px 0;    border: none;    cursor: pointer;    width: 50%;  }  @media only screen and (max-width: 768px) {    .confirmChangePasswordButton {      width: 65%;    }  }  .confirmChangePasswordButton:disabled,  .confirmChangePasswordButton[disabled] {    background-color: #cccccc;    color: #666666;  }  button:hover {    opacity: 0.8;  }  /* Center the image and position the close button */  .imgcontainer {    text-align: right;    cursor: pointer;    position: absolute;    right: 25px;  }  img.avatar {    width: 40%;    border-radius: 50%;  }  .container {    padding: 10px;  }  span.psw {    float: right;    padding-top: 16px;  }  /* The Modal (background) */  .modal {    display: none;    /* Hidden by default */    position: fixed;    /* Stay in place */    z-index: 99;    /* Sit on top */    left: 0;    top: 0;    width: 100%;    /* Full width */    height: auto;    /* Full height */    overflow: auto;    /* Enable scroll if needed */    background-color: rgb(0, 0, 0);    /* Fallback color */    background-color: rgba(0, 0, 0, 0.4);    /* Black w/ opacity */    padding-top: 60px;  }  /* Modal Content/Box */  .modal-content {    background-color: #fefefe;    margin: 5% auto 15% auto;    /* 5% from the top, 15% from the bottom and centered */    border: 1px solid #888;    width: 50%;    /* Could be more or less, depending on screen size */  }  .changePasswordModal {    width: 35%;  }  @media only screen and (max-width: 768px) {    .changePasswordModal {      width: 90%;      top: 30%;    }  }  /* The Close Button (x) */  .close {    top: 0;    color: #000;    font-size: 20px;    font-weight: bold;  }  .close:hover,  .close:focus {    color: red;    cursor: pointer;  }  .closeBox {    text-align: right;    /* margin: 0px 20px -20px 644px; */    margin: 0px 7px -24px 0px;    font-size: 24px;  }  .animate {    -webkit-animation: animatezoom 0.6s;    animation: animatezoom 0.6s;  }  @-webkit-keyframes animatezoom {    from {      -webkit-transform: scale(0);    }    to {      -webkit-transform: scale(1);    }  }  @keyframes animatezoom {    from {      transform: scale(0);    }    to {      transform: scale(1);    }  }  @media screen and (max-width: 300px) {    span.psw {      display: block;      float: none;    }    .cancelbtn {      width: 100%;    }  }</style></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'StepperHeaderComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'StepperHeaderComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,2999 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  QuickDetailsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/quick-details/quick-details.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">providers</td>
+                <td class="col-md-9">
+                            <code>MomentDateAdapter</code>
+                                <code><a href="../miscellaneous/variables.html#MY_FORMATS" target="_self" >MY_FORMATS</a></code>
+                </td>
+            </tr>
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-quick-details</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./quick-details.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./quick-details.component.html</code></td>
+            </tr>
+
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#current_date" >current_date</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#datepipe" >datepipe</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#dialog" >dialog</a>
+                            </li>
+                            <li>
+                                <a href="#indeterminate" >indeterminate</a>
+                            </li>
+                            <li>
+                                <a href="#labelPosition" >labelPosition</a>
+                            </li>
+                            <li>
+                                <a href="#lifetypelist" >lifetypelist</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#loaderService" >loaderService</a>
+                            </li>
+                            <li>
+                                <a href="#maxAge" >maxAge</a>
+                            </li>
+                            <li>
+                                <a href="#numberZero" >numberZero</a>
+                            </li>
+                            <li>
+                                <a href="#premiumFrequency" >premiumFrequency</a>
+                            </li>
+                            <li>
+                                <a href="#selectedValue" >selectedValue</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#shared" >shared</a>
+                            </li>
+                            <li>
+                                <a href="#showLoader" >showLoader</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addEvent" >addEvent</a>
+                            </li>
+                            <li>
+                                <a href="#assignIncomeRange" >assignIncomeRange</a>
+                            </li>
+                            <li>
+                                <a href="#fetchOccupationList" >fetchOccupationList</a>
+                            </li>
+                            <li>
+                                <a href="#lifetyperadioChange" >lifetyperadioChange</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#onSubmit" >onSubmit</a>
+                            </li>
+                            <li>
+                                <a href="#openRecommendedmodal" >openRecommendedmodal</a>
+                            </li>
+                            <li>
+                                <a href="#quickQuoteButton" >quickQuoteButton</a>
+                            </li>
+                            <li>
+                                <a href="#redirectToHealthInsurance" >redirectToHealthInsurance</a>
+                            </li>
+                            <li>
+                                <a href="#SelectedRadioButton" >SelectedRadioButton</a>
+                            </li>
+                            <li>
+                                <a href="#sendOTP" >sendOTP</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(router: Router, dialog: MatDialog, shared: <a href="../injectables/SharedserviceService.html" target="_self">SharedserviceService</a>, all_data: <a href="../injectables/RetaillifeConstants.html" target="_self">RetaillifeConstants</a>, commonservice: <a href="../injectables/CommonserviceService.html" target="_self">CommonserviceService</a>, loaderService: <a href="../injectables/LoaderService.html" target="_self">LoaderService</a>, datepipe: DatePipe, toaster: ToastrService)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:55</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>router</td>
+                                                  
+                                                        <td>
+                                                                    <code>Router</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>dialog</td>
+                                                  
+                                                        <td>
+                                                                    <code>MatDialog</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shared</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>all_data</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RetaillifeConstants.html" target="_self" >RetaillifeConstants</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>commonservice</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>loaderService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>datepipe</td>
+                                                  
+                                                        <td>
+                                                                    <code>DatePipe</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>toaster</td>
+                                                  
+                                                        <td>
+                                                                    <code>ToastrService</code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addEvent"></a>
+                    <span class="name">
+                        <span ><b>addEvent</b></span>
+                        <a href="#addEvent"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addEvent(types: <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank">string</a>, event: MatDatepickerInputEvent<Date>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="134"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:134</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>types</td>
+                                            <td>
+                                                            <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>MatDatepickerInputEvent&lt;Date&gt;</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="assignIncomeRange"></a>
+                    <span class="name">
+                        <span ><b>assignIncomeRange</b></span>
+                        <a href="#assignIncomeRange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>assignIncomeRange()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="138"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:138</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="fetchOccupationList"></a>
+                    <span class="name">
+                        <span ><b>fetchOccupationList</b></span>
+                        <a href="#fetchOccupationList"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>fetchOccupationList()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="84"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:84</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lifetyperadioChange"></a>
+                    <span class="name">
+                        <span ><b>lifetyperadioChange</b></span>
+                        <a href="#lifetyperadioChange"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>lifetyperadioChange(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="112"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:112</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="onSubmit"></a>
+                    <span class="name">
+                        <span ><b>onSubmit</b></span>
+                        <a href="#onSubmit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>onSubmit(f: NgForm)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="153"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:153</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>f</td>
+                                            <td>
+                                                        <code>NgForm</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="openRecommendedmodal"></a>
+                    <span class="name">
+                        <span ><b>openRecommendedmodal</b></span>
+                        <a href="#openRecommendedmodal"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>openRecommendedmodal()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="142"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:142</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="quickQuoteButton"></a>
+                    <span class="name">
+                        <span ><b>quickQuoteButton</b></span>
+                        <a href="#quickQuoteButton"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>quickQuoteButton()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="201"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:201</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="redirectToHealthInsurance"></a>
+                    <span class="name">
+                        <span ><b>redirectToHealthInsurance</b></span>
+                        <a href="#redirectToHealthInsurance"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>redirectToHealthInsurance()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="104"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:104</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="SelectedRadioButton"></a>
+                    <span class="name">
+                        <span ><b>SelectedRadioButton</b></span>
+                        <a href="#SelectedRadioButton"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>SelectedRadioButton(data: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>, dataType?: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="118"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:118</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>data</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                        <tr>
+                                                <td>dataType</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    Yes
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="sendOTP"></a>
+                    <span class="name">
+                        <span ><b>sendOTP</b></span>
+                        <a href="#sendOTP"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>sendOTP(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="108"
+                                    class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:108</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="current_date"></a>
+                    <span class="name">
+                        <span ><b>current_date</b></span>
+                        <a href="#current_date"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Date()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="48" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:48</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="datepipe"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>datepipe</b></span>
+                        <a href="#datepipe"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>DatePipe</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="63" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:63</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="dialog"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>dialog</b></span>
+                        <a href="#dialog"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>MatDialog</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="58" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:58</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="indeterminate"></a>
+                    <span class="name">
+                        <span ><b>indeterminate</b></span>
+                        <a href="#indeterminate"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>false</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="50" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:50</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="labelPosition"></a>
+                    <span class="name">
+                        <span ><b>labelPosition</b></span>
+                        <a href="#labelPosition"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>&quot;before&quot; | &quot;after&quot;</code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;after&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="51" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:51</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lifetypelist"></a>
+                    <span class="name">
+                        <span ><b>lifetypelist</b></span>
+                        <a href="#lifetypelist"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="54" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:54</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="loaderService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>loaderService</b></span>
+                        <a href="#loaderService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/LoaderService.html" target="_self" >LoaderService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="62" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:62</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="maxAge"></a>
+                    <span class="name">
+                        <span ><b>maxAge</b></span>
+                        <a href="#maxAge"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Date | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="49" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:49</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="numberZero"></a>
+                    <span class="name">
+                        <span ><b>numberZero</b></span>
+                        <a href="#numberZero"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="55" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:55</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="premiumFrequency"></a>
+                    <span class="name">
+                        <span ><b>premiumFrequency</b></span>
+                        <a href="#premiumFrequency"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;yearly&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="53" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:53</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="selectedValue"></a>
+                    <span class="name">
+                        <span ><b>selectedValue</b></span>
+                        <a href="#selectedValue"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;individual&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="52" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:52</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shared"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>shared</b></span>
+                        <a href="#shared"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="59" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:59</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="showLoader"></a>
+                    <span class="name">
+                        <span ><b>showLoader</b></span>
+                        <a href="#showLoader"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>boolean | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="47" class="link-to-prism">src/app/retail-life/quick-details/quick-details.component.ts:47</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { Router } from &#x27;@angular/router&#x27;;
+import { MatDialog } from &#x27;@angular/material/dialog&#x27;;
+import { SharedserviceService } from &#x27;../shared/sharedservice.service&#x27;;
+import { RetaillifeConstants } from &#x27;../retail-life.constant&#x27;;
+import { CommonserviceService } from &#x27;../shared/common/commonservice.service&#x27;;
+import { LoaderService } from &#x27;../../loader.service&#x27;;
+import { NgForm } from &#x27;@angular/forms&#x27;;
+import { DatePipe } from &#x27;@angular/common&#x27;;
+import { ToastrService } from &#x27;ngx-toastr&#x27;;
+import { PlanModalComponent } from &#x27;../modal/plan-modal/plan-modal.component&#x27;;
+import { MatDatepickerInputEvent } from &#x27;@angular/material/datepicker&#x27;;
+import { MomentDateAdapter } from &#x27;@angular/material-moment-adapter&#x27;;
+import {
+  DateAdapter,
+  MAT_DATE_FORMATS,
+  MAT_DATE_LOCALE
+} from &#x27;@angular/material/core&#x27;;
+import { InvestmentGoalComponent } from &#x27;../modal/investment-goal/investment-goal.component&#x27;;
+import { HttpErrorResponse } from &#x27;@angular/common/http&#x27;;
+export const MY_FORMATS &#x3D; {
+  parse: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+};
+@Component({
+  selector: &#x27;app-quick-details&#x27;,
+  templateUrl: &#x27;./quick-details.component.html&#x27;,
+  styleUrls: [&#x27;./quick-details.component.css&#x27;],
+  providers: [
+    {
+      provide: DateAdapter,
+      useClass: MomentDateAdapter,
+      deps: []
+    },
+
+    { provide: MAT_DATE_FORMATS, useValue: MY_FORMATS }
+  ]
+})
+export class QuickDetailsComponent implements OnInit {
+  showLoader: boolean | any;
+  current_date: Date &#x3D; new Date();
+  maxAge: Date | any;
+  indeterminate &#x3D; false;
+  labelPosition: &#x27;before&#x27; | &#x27;after&#x27; &#x3D; &#x27;after&#x27;;
+  selectedValue: any &#x3D; &#x27;individual&#x27;;
+  premiumFrequency: any &#x3D; &#x27;yearly&#x27;;
+  lifetypelist: any;
+  numberZero: any &#x3D; 0;
+  constructor(
+    private router: Router,
+    public dialog: MatDialog,
+    public shared: SharedserviceService,
+    private all_data: RetaillifeConstants,
+    private commonservice: CommonserviceService,
+    public loaderService: LoaderService,
+    public datepipe: DatePipe,
+    private toaster: ToastrService
+  ) {}
+
+  ngOnInit(): void {
+    this.loaderService.status.subscribe((val: boolean) &#x3D;&gt; {
+      this.showLoader &#x3D; val;
+    });
+    window.scroll(this.numberZero, this.numberZero);
+    this.shared.validateMasterDetails();
+    this.shared.occupation &#x3D; this.all_data.occupation_list;
+    this.lifetypelist &#x3D; this.all_data.life_type;
+    this.selectedValue &#x3D; this.shared.basic_details.typeOfProposer;
+    this.premiumFrequency &#x3D; this.shared.basic_details.premiumPaymentFrequency;
+    // this.maxAge &#x3D; this.shared.maxageCalculate();
+    this.fetchOccupationList();
+    if (this.shared.openQuotes) {
+      this.shared.openQuoteFlow();
+    }
+  }
+
+  fetchOccupationList() {
+    if (!this.shared.isOccupationParamConfigExecuted) {
+      this.commonservice.getOccupationParamConfig().subscribe(
+        (response: any) &#x3D;&gt; {
+          this.shared.isOccupationParamConfigExecuted &#x3D; true;
+          if (!!response &amp;&amp; !!response.options) {
+            this.shared.occupation &#x3D; response.options;
+          }
+        },
+        (error: HttpErrorResponse) &#x3D;&gt; {
+          this.shared.isOccupationParamConfigExecuted &#x3D; false;
+          this.shared.emptyToastNotifications();
+          let errorMessage &#x3D; &#x60;${error.error.displayMessage}&#x60;;
+          this.shared.notifyAndReturnFalse(errorMessage, &#x27;error&#x27;);
+          console.log(error);
+        }
+      );
+    }
+  }
+
+  redirectToHealthInsurance() {
+    this.router.navigate([&#x27;/retail-life/plan-page&#x27;]);
+  }
+
+  sendOTP(event: any) {
+    console.log(event);
+  }
+
+  lifetyperadioChange(event: any) {
+    event.value &#x3D;&#x3D;&#x3D; &#x27;jointlife&#x27;
+      ? (this.shared.basic_details.premiumPaymentFrequency &#x3D; &#x27;One Time&#x27;)
+      : (this.shared.basic_details.premiumPaymentFrequency &#x3D; &#x27;Yearly&#x27;);
+  }
+
+  SelectedRadioButton(data: any, dataType?: any) {
+    switch (dataType) {
+      case &#x27;policyType&#x27;:
+        this.shared.basic_details.policyType &#x3D; data.value;
+        break;
+      case &#x27;typeOfProposer&#x27;:
+        this.shared.basic_details.typeOfProposer &#x3D; data.value;
+        break;
+      case &#x27;gender&#x27;:
+        this.shared.basic_details.gender &#x3D; data.value;
+        break;
+      default:
+        this.shared.basic_details.premiumPaymentFrequency &#x3D; data.value;
+    }
+  }
+
+  addEvent(types: string, event: MatDatepickerInputEvent&lt;Date&gt;) {
+    console.log(event.value);
+  }
+
+  assignIncomeRange() {
+    this.shared.employeeDetails.yearlyIncome &#x3D; this.shared.basic_details.salaryRange;
+  }
+
+  openRecommendedmodal() {
+    const dialogRef &#x3D; this.dialog.open(InvestmentGoalComponent, {
+      disableClose: true,
+      panelClass: &#x27;dialog-responsive&#x27;
+    });
+
+    dialogRef.afterClosed().subscribe(result &#x3D;&gt; {
+      console.log(&#x27;Popup closed&#x27;);
+    });
+  }
+
+  onSubmit(f: NgForm): any {
+    this.loaderService.display(true);
+    if (f.invalid) {
+      return false;
+    } else {
+      let requestData: any &#x3D; {};
+      this.shared.basic_details.dob &#x3D; this.datepipe.transform(
+        new Date(this.shared.basic_details.dob),
+        &#x27;yyyy-MM-dd&#x27;
+      );
+      this.shared.basic_details.premium &#x3D; this.shared.removeComasAndCurrencySymbolFromNumberValues(
+        this.shared.basic_details.premium
+      );
+      this.shared.basic_details.salaryRange &#x3D; this.shared.removeComasAndCurrencySymbolFromNumberValues(
+        this.shared.basic_details.salaryRange
+      );
+      this.shared.planDetails.premiumFrequency &#x3D; this.shared.basic_details.premiumPaymentFrequency;
+      this.shared.basic_details[&#x27;age&#x27;] &#x3D; this.shared.userAge;
+      requestData[&#x27;basicDetails&#x27;] &#x3D; this.shared.basic_details;
+      this.commonservice.generateApplicationid(requestData).subscribe(
+        (data: any) &#x3D;&gt; {
+          if (data) {
+            sessionStorage.setItem(&#x27;applicationid&#x27;, data[&#x27;applicationId&#x27;]);
+            // let notification &#x3D; {
+            //   type: &#x27;success&#x27;,
+            //   message: &#x27;Your Changes have been successfully saved&#x27;
+            // };
+            // this.commonservice.setToastrNotifications(notification);
+            this.toaster.success(&#x27;Create Quote Saved Successfully&#x27;);
+            this.loaderService.display(false);
+            this.redirectToHealthInsurance();
+          }
+        },
+        (err: any) &#x3D;&gt; {
+          // this.toaster.warning(&#x27;Something went wrong&#x27;);
+          this.loaderService.display(false);
+          let notification &#x3D; {
+            type: &#x27;error&#x27;,
+            message: &#x27;Internal Server Error. Unable to handle this request.&#x27;
+          };
+          if(err?.error?.displayMessage){
+            notification.message &#x3D; err?.error?.displayMessage;
+          }
+          this.commonservice.setToastrNotifications(notification);
+        }
+      );
+    }
+  }
+  quickQuoteButton() {
+    if (
+      this.shared.checkIfValueIsEmpty(this.shared.basic_details.mobileNumber)
+    ) {
+      this.toaster.warning(&#x27;Please enter valid phone number&#x27;);
+    }
+  }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;head&gt;
+  &lt;script src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/jquery-3.6.0.min.js&quot;&gt;&lt;/script&gt;
+  &lt;link rel&#x3D;&quot;stylesheet&quot; href&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/bootstrap.min.css&quot; /&gt;
+&lt;/head&gt;
+&lt;!-- &lt;app-stepper-header&gt;&lt;/app-stepper-header&gt; --&gt;
+&lt;span *ngIf&#x3D;&quot;showLoader&quot; class&#x3D;&quot;loading&quot;&gt;&lt;/span&gt;
+&lt;app-header&gt;&lt;/app-header&gt;
+&lt;!-- &lt;app-basic-details&gt;&lt;/app-basic-details&gt; --&gt;
+&lt;div class&#x3D;&quot;container-fluid&quot;&gt;
+  &lt;div class&#x3D;&quot;row main_div&quot;&gt;
+    &lt;div class&#x3D;&quot;col-lg-9 col-md-12 col-sm-12 col-xs-12&quot;&gt;
+      &lt;form #f&#x3D;&quot;ngForm&quot; (ngSubmit)&#x3D;&quot;f.form.valid &amp;&amp; onSubmit(f)&quot;&gt;
+        &lt;h4 id&#x3D;&quot;page_back&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; class&#x3D;&quot;btn btn-circle&quot;&gt;&lt;i class&#x3D;&quot;fa fa-long-arrow-left&quot;&gt;&lt;/i&gt;&lt;/button&gt;Digit Life Savings
+          Plan
+        &lt;/h4&gt;
+        &lt;div class&#x3D;&quot;spinner-border&quot; role&#x3D;&quot;status&quot;&gt;
+          &lt;span class&#x3D;&quot;sr-only&quot;&gt;Loading...&lt;/span&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;col-12 px-0&quot; *ngIf&#x3D;&quot;true&quot;&gt;
+          &lt;div class&#x3D;&quot;col-4 px-0&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;IMD Code&lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;10&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;imdCode&quot;
+                required
+                maxlength&#x3D;&quot;7&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.ccTeamImdCode&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                #imdCode&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; imdCode.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;imdCode.errors[&#x27;required&#x27;]&quot;&gt;Please Enter IMD Code *&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;!f.submitted &amp;&amp; imdCode.invalid &amp;&amp; (imdCode.dirty || imdCode.touched)&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;imdCode.errors[&#x27;required&#x27;]&quot;&gt;Please Fill IMD Code *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;h5 id&#x3D;&quot;page_header&quot;&gt;Basic Details&lt;/h5&gt;
+
+        &lt;div class&#x3D;&quot;row life_type&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-5 col-md-4 col-sm-12 col-xs-12 policy-single-double&quot;&gt;
+            &lt;mat-radio-group
+              class&#x3D;&quot;policyType_group radio-group&quot;
+              name&#x3D;&quot;policyType&quot;
+              [(ngModel)]&#x3D;&quot;shared.basic_details.policyType&quot;
+              tabindex&#x3D;&quot;1&quot;
+            &gt;
+              &lt;div
+                class&#x3D;&quot;card policyType_card radio-card&quot;
+                *ngFor&#x3D;&quot;let data of lifetypelist; let i &#x3D; index&quot;
+                [ngClass]&#x3D;&quot;{ blue: shared.basic_details.policyType &#x3D;&#x3D; data.value }&quot;
+                (click)&#x3D;&quot;SelectedRadioButton(data, &#x27;policyType&#x27;)&quot;
+              &gt;
+                &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; [value]&#x3D;&quot;data.value&quot;&gt;
+                  &lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;{{ data.display_data }}&lt;/span&gt;&lt;/mat-radio-button
+                &gt;
+              &lt;/div&gt;
+            &lt;/mat-radio-group&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-5 col-md-8 col-sm-12 col-xs-12&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+        &lt;mat-checkbox
+          name&#x3D;&quot;isSamePolicyHolder&quot;
+          [(ngModel)]&#x3D;&quot;shared.basic_details.isSamePolicyHolder&quot;
+          tabindex&#x3D;&quot;2&quot;
+          style&#x3D;&quot;margin: 15px 0px;&quot;
+        &gt;
+          Policy Holder same as life assured
+        &lt;/mat-checkbox&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-6 col-md-8 col-sm-12 col-xs-12&quot;&gt;
+            &lt;label&gt;Type of proposer&lt;/label&gt;
+
+            &lt;mat-radio-group
+              class&#x3D;&quot;policyType_group radio-group&quot;
+              name&#x3D;&quot;typeOfProposer&quot;
+              [(ngModel)]&#x3D;&quot;shared.basic_details.typeOfProposer&quot;
+              tabindex&#x3D;&quot;3&quot;
+            &gt;
+              &lt;div
+                class&#x3D;&quot;card policyType_card radio-card&quot;
+                *ngFor&#x3D;&quot;let data of shared.typeofproposerObjDropdownValues; let i &#x3D; index&quot;
+                [ngClass]&#x3D;&quot;{ blue: shared.basic_details.typeOfProposer &#x3D;&#x3D; data.value }&quot;
+                (click)&#x3D;&quot;SelectedRadioButton(data, &#x27;typeOfProposer&#x27;)&quot;
+              &gt;
+                &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; [value]&#x3D;&quot;data.value&quot;&gt;
+                  &lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;{{ data.label }}&lt;/span&gt;&lt;/mat-radio-button
+                &gt;
+              &lt;/div&gt;
+            &lt;/mat-radio-group&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-6 col-md-4 col-sm-12 col-xs-12&quot;&gt;&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Mobile Number&lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;4&quot;
+                type&#x3D;&quot;text&quot;
+                matInput
+                required
+                maxlength&#x3D;&quot;10&quot;
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;mobileNumber&quot;
+                (blur)&#x3D;&quot;shared.ValidatePhoneNumber($event)&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.mobileNumber&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+                #MOBILENUMBER&#x3D;&quot;ngModel&quot;
+                [title]&#x3D;&quot;shared.basic_details.mobileNumber&quot;
+              /&gt;
+              &lt;img
+                matSuffix
+                src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                style&#x3D;&quot;height: 16px;cursor: pointer;&quot;
+                matTooltip&#x3D;&quot;Please Enter your 10 Digit Mobile Number&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; MOBILENUMBER.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;MOBILENUMBER.errors[&#x27;required&#x27;]&quot;&gt;Please Enter Mobile Number *&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div
+              *ngIf&#x3D;&quot;!f.submitted &amp;&amp; MOBILENUMBER.invalid &amp;&amp; (MOBILENUMBER.dirty || MOBILENUMBER.touched)&quot;
+              class&#x3D;&quot;invalid-feedback&quot;
+            &gt;
+              &lt;div *ngIf&#x3D;&quot;MOBILENUMBER.errors[&#x27;required&#x27;]&quot;&gt;Field is Required *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Aadhaar Number&lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;5&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                type&#x3D;&quot;text&quot;
+                name&#x3D;&quot;aadhaar&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.aadhaarNumber&quot;
+                (blur)&#x3D;&quot;shared.aadhaarNumberValidation($event)&quot;
+                maxlength&#x3D;&quot;14&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+                (ngModelChange)&#x3D;&quot;shared.formatAadhaarNumber($event)&quot;
+                #AADHAARNUMBER&#x3D;&quot;ngModel&quot;
+              /&gt;
+              &lt;button
+                matSuffix
+                aria-label&#x3D;&quot;search&quot;
+                type&#x3D;&quot;button&quot;
+                (click)&#x3D;&quot;sendOTP($event)&quot;
+                class&#x3D;&quot;btn button-inside&quot;
+                [disabled]&#x3D;&quot;!shared.showInputerror &amp;&amp; AADHAARNUMBER?.pristine&quot;
+              &gt;
+                Send OTP
+              &lt;/button&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;shared.showInputerror &amp;&amp; AADHAARNUMBER?.dirty&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div&gt;Please Enter Correct Aadhaar Number *&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;label id&#x3D;&quot;aadhar-label&quot;
+              &gt;&lt;img
+                src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                style&#x3D;&quot;margin-right: 5px;height: 16px;cursor: pointer;&quot;
+                matTooltip&#x3D;&quot;lorem ipsum is a dummy text&quot;
+              /&gt;
+              Aadhaar helps to auto fetch details
+            &lt;/label&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;label style&#x3D;&quot;position: absolute;margin-top:-35px;&quot;&gt;Gender&lt;/label&gt;
+            &lt;mat-radio-group
+              tabindex&#x3D;&quot;6&quot;
+              class&#x3D;&quot;policyType_group radio-group&quot;
+              name&#x3D;&quot;gender&quot;
+              required
+              #GENDER&#x3D;&quot;ngModel&quot;
+              [(ngModel)]&#x3D;&quot;shared.basic_details.gender&quot;
+            &gt;
+              &lt;div
+                class&#x3D;&quot;card policyType_card radio-card&quot;
+                *ngFor&#x3D;&quot;let data of shared.genderObjDropdownValues&quot;
+                [ngClass]&#x3D;&quot;{ blue: shared.basic_details.gender &#x3D;&#x3D; data.value }&quot;
+                (click)&#x3D;&quot;SelectedRadioButton(data, &#x27;gender&#x27;)&quot;
+              &gt;
+                &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; [value]&#x3D;&quot;data.value&quot;&gt;
+                  &lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;{{ data.label }}&lt;/span&gt;&lt;/mat-radio-button
+                &gt;
+              &lt;/div&gt;
+            &lt;/mat-radio-group&gt;
+            &lt;label
+              *ngIf&#x3D;&quot;shared.basic_details.gender &#x3D;&#x3D;&#x3D; &#x27;Female&#x27;&quot;
+              style&#x3D;&quot;font-size:13px; font-family: Mulish;color:#0BB68B;font-weight: 400 !important;margin-top: 5px;&quot;
+              &gt;&lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/offer_icon.svg&quot; style&#x3D;&quot;height: 16px;cursor: pointer;&quot; /&gt;
+              You are eligible for women discount
+            &lt;/label&gt;
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; GENDER.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;GENDER.errors[&#x27;required&#x27;]&quot;&gt;Please Select Gender *&lt;/div&gt;
+            &lt;/div&gt;
+            &lt;div *ngIf&#x3D;&quot;!f.submitted &amp;&amp; GENDER.invalid &amp;&amp; (GENDER.dirty || GENDER.touched)&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;GENDER.errors[&#x27;required&#x27;]&quot;&gt;Gender is Required *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Date Of Birth &lt;/mat-label&gt;
+              &lt;input
+                type&#x3D;&quot;text&quot;
+                tabindex&#x3D;&quot;7&quot;
+                matInput
+                placeholder&#x3D;&quot;01-09-2022&quot;
+                class&#x3D;&quot;date-input&quot;
+                [matDatepicker]&#x3D;&quot;picker&quot;
+                (dblclick)&#x3D;&quot;picker.open()&quot;
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;dob&quot;
+                [ngModelOptions]&#x3D;&quot;{ standalone: true }&quot;
+                #DOB&#x3D;&quot;ngModel&quot;
+                required
+                [(ngModel)]&#x3D;&quot;shared.basic_details.dob&quot;
+                (ngModelChange)&#x3D;&quot;shared.calculateAge(shared.basic_details.dob)&quot;
+                [max]&#x3D;&quot;current_date&quot;
+                [min]&#x3D;&quot;maxAge&quot;
+                (keyup)&#x3D;&quot;shared.dateDivisionFormat($event);&quot;
+              /&gt;
+              &lt;!-- &lt;mat-datepicker-toggle matIconSuffix [for]&#x3D;&quot;picker&quot;&gt;&lt;/mat-datepicker-toggle&gt; --&gt;
+              &lt;span matSuffix style&#x3D;&quot;color:#999999&quot;&gt;{{ shared.userAge }} yr&lt;/span&gt;
+              &lt;mat-datepicker #picker&gt;&lt;/mat-datepicker&gt;
+            &lt;/mat-form-field&gt;
+            &lt;!-- &lt;input
+              type&#x3D;&quot;date&quot;
+              class&#x3D;&quot;transition_input&quot;
+              name&#x3D;&quot;dob&quot;
+              required
+              [(ngModel)]&#x3D;&quot;shared.basic_details.dob&quot;
+              #DOB&#x3D;&quot;ngModel&quot;
+              (ngModelChange)&#x3D;&quot;calculateAge(shared.basic_details.dob)&quot;
+              [max]&#x3D;&quot;current_date&quot;
+              [min]&#x3D;&quot;maxAge&quot;
+            /&gt;
+            &lt;label class&#x3D;&quot;select_label&quot;&gt;DOB*&lt;/label&gt; --&gt;
+
+            &lt;div *ngIf&#x3D;&quot;!f.submitted &amp;&amp; DOB.invalid &amp;&amp; (DOB.dirty || DOB.touched)&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;DOB.errors[&#x27;required&#x27;]&quot;&gt;
+                &lt;img
+                  src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                  style&#x3D;&quot;margin-right: 10px;height: 16px; cursor: pointer;&quot;
+                  matTooltip&#x3D;&quot;Maximum Age is 65 years&quot;
+                /&gt;Please Select Date Of Birth *
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; DOB.invalid &amp;&amp; (DOB.dirty || DOB.touched)&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;DOB.errors[&#x27;required&#x27;]&quot;&gt;
+                &lt;img
+                  src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                  style&#x3D;&quot;margin-right: 10px;height: 16px; cursor: pointer;&quot;
+                  matTooltip&#x3D;&quot;Maximum Age is 65 years&quot;
+                /&gt;Please Select Date Of Birth *
+              &lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;DOB?.dirty || DOB?.touched&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;shared.userAge &gt; 65&quot;&gt;
+                &lt;img
+                  src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                  style&#x3D;&quot;margin-right: 10px;height: 16px; cursor: pointer;&quot;
+                  matTooltip&#x3D;&quot;Maximum Age is 65 years&quot;
+                /&gt;
+                Age is above the limit
+              &lt;/div&gt;
+              &lt;div *ngIf&#x3D;&quot;shared.userAge &lt;&#x3D; 18&quot;&gt;
+                &lt;img
+                  src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg&quot;
+                  style&#x3D;&quot;margin-right: 10px;height: 16px; cursor: pointer;&quot;
+                  matTooltip&#x3D;&quot;Minimum Age is 18 days&quot;
+                /&gt;
+                Minimum Age is 18 years
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Annual Income&lt;/mat-label&gt;
+              &lt;input
+                type&#x3D;&quot;text&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;salaryRange&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.salaryRange&quot;
+                required
+                #SALARYRANGE&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+                (blur)&#x3D;&quot;assignIncomeRange(); shared.formatSalaryrange($event)&quot;
+              /&gt;
+              &lt;!-- &lt;mat-select
+                tabindex&#x3D;&quot;8&quot;
+                name&#x3D;&quot;salaryRange&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.salaryRange&quot;
+                required
+                #SALARYRANGE&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let option of shared.salaryrangeObjDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;{{
+                  option.label
+                }}&lt;/mat-option&gt;
+              &lt;/mat-select&gt; --&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; SALARYRANGE.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;SALARYRANGE.errors[&#x27;required&#x27;]&quot;&gt;Please Select Annual Income Range *&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div
+              *ngIf&#x3D;&quot;!f.submitted &amp;&amp; SALARYRANGE.invalid &amp;&amp; (SALARYRANGE.dirty || SALARYRANGE.touched)&quot;
+              class&#x3D;&quot;invalid-feedback&quot;
+            &gt;
+              &lt;div *ngIf&#x3D;&quot;SALARYRANGE.errors[&#x27;required&#x27;]&quot;&gt;Please Select Annual Income Range *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Occupation Category &lt;/mat-label&gt;
+              &lt;mat-select
+                tabindex&#x3D;&quot;9&quot;
+                name&#x3D;&quot;occupation&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.occupation&quot;
+                required
+                #OCCUPATIONS&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option&gt;Reset&lt;/mat-option&gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let data of shared.occupation&quot; [value]&#x3D;&quot;data.value&quot;&gt;{{ data.label }}&lt;/mat-option&gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; OCCUPATIONS.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;OCCUPATIONS.errors[&#x27;required&#x27;]&quot;&gt;Please Select Occupation *&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div
+              *ngIf&#x3D;&quot;!f.submitted &amp;&amp; OCCUPATIONS.invalid &amp;&amp; (OCCUPATIONS.dirty || OCCUPATIONS.touched)&quot;
+              class&#x3D;&quot;invalid-feedback&quot;
+            &gt;
+              &lt;div *ngIf&#x3D;&quot;OCCUPATIONS.errors[&#x27;required&#x27;]&quot;&gt;Please Select Occupation *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Pincode &lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;10&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;pincode&quot;
+                maxlength&#x3D;&quot;6&quot;
+                required
+                (blur)&#x3D;&quot;shared.validatePincode($event, &#x27;basic_details&#x27;)&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.pincode&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+                (keydown.enter)&#x3D;&quot;shared.validatePincode($event, &#x27;basic_details&#x27;)&quot;
+                #PINCODE&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; PINCODE.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;PINCODE.errors[&#x27;required&#x27;]&quot;&gt;Please Enter Pincode *&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;!f.submitted &amp;&amp; PINCODE.invalid &amp;&amp; (PINCODE.dirty || PINCODE.touched)&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;PINCODE.errors[&#x27;required&#x27;]&quot;&gt;Please Fill Pincode *&lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;State&lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;10&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;state&quot;
+                required
+                [(ngModel)]&#x3D;&quot;shared.basic_details.state&quot;
+                #STATE&#x3D;&quot;ngModel&quot;
+                disabled
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;col-lg-4 col-md-4 col-sm-12 col-xs-12&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;City&lt;/mat-label&gt;
+              &lt;input
+                tabindex&#x3D;&quot;11&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;city&quot;
+                required
+                [(ngModel)]&#x3D;&quot;shared.basic_details.city&quot;
+                #CITY&#x3D;&quot;ngModel&quot;
+                disabled
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-12 col-md-12 col-sm-12 col-xs-12&quot; style&#x3D;&quot;padding-bottom: 0px;&quot;&gt;
+            &lt;hr style&#x3D;&quot;border-top: 1px dashed #DDDDDD;&quot; /&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-12 col-md-12 col-sm-12 col-xs-12&quot;&gt;
+            &lt;label style&#x3D;&quot;font-size:20px;font-weight: 400;margin-bottom: 35px;&quot;
+              &gt;More details (these are required on the next page)&lt;/label
+            &gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot;&gt;
+          &lt;div class&#x3D;&quot;col-lg-3 col-md-3 col-sm-12 col-xs-12&quot; id&#x3D;&quot;prem_label&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Premium&lt;/mat-label&gt;
+              &lt;span *ngIf&#x3D;&quot;shared.convertedpremiumAmount !&#x3D;&#x3D; &#x27;0&#x27;&quot; matPrefix style&#x3D;&quot;font-size: 16px;&quot;
+                &gt;&lt;i class&#x3D;&quot;fa fa-rupee&quot; style&#x3D;&quot;color: #444444;&quot;&gt;&lt;/i
+              &gt;&lt;/span&gt;
+              &lt;input
+                tabindex&#x3D;&quot;12&quot;
+                type&#x3D;&quot;text&quot;
+                matInput
+                autocomplete&#x3D;&quot;off&quot;
+                name&#x3D;&quot;premium&quot;
+                [(ngModel)]&#x3D;&quot;shared.basic_details.premium&quot;
+                (blur)&#x3D;&quot;shared.minPremiumAmount($event)&quot;
+                required
+                #PREMIUM&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+                (ngModelChange)&#x3D;&quot;shared.checkValuechangeornot($event)&quot;
+              /&gt;
+              &lt;span class&#x3D;&quot;tooltipopup&quot; *ngIf&#x3D;&quot;shared.showToolTipForAmount(shared.basic_details.premium)&quot;&gt;
+                {{ shared.convertNumToWords(shared.basic_details.premium) }}
+                &lt;i class&#x3D;&quot;arrow up&quot;&gt;&lt;/i&gt;
+              &lt;/span&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;f.submitted &amp;&amp; PREMIUM.errors&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;PREMIUM.errors[&#x27;required&#x27;]&quot;&gt;Please Fill Premium Amount &amp; Minimum Value is 5000 *&lt;/div&gt;
+            &lt;/div&gt;
+
+            &lt;div *ngIf&#x3D;&quot;shared.showInputerror &amp;&amp; PREMIUM?.dirty&quot; class&#x3D;&quot;invalid-feedback&quot;&gt;
+              Minimum Premium amount is 5000 *
+            &lt;/div&gt;
+          &lt;/div&gt;
+
+          &lt;div class&#x3D;&quot;col-lg-9 col-md-9 col-sm-12 col-xs-12&quot;&gt;
+            &lt;label style&#x3D;&quot;position: absolute;margin-top:-40px;&quot; id&#x3D;&quot;payment_label&quot;&gt;Premium payment frequency&lt;/label&gt;
+            &lt;mat-radio-group
+              tabindex&#x3D;&quot;13&quot;
+              class&#x3D;&quot; policyType_group radio-group&quot;
+              name&#x3D;&quot;premiumPaymentFrequency&quot;
+              [(ngModel)]&#x3D;&quot;shared.basic_details.premiumPaymentFrequency&quot;
+            &gt;
+              &lt;div
+                class&#x3D;&quot;card policyType_card radio-card&quot;
+                *ngFor&#x3D;&quot;let data of shared.premiumpaymentfrequencyDropdownValues&quot;
+                [ngClass]&#x3D;&quot;{ blue: shared.basic_details.premiumPaymentFrequency &#x3D;&#x3D; data.value }&quot;
+                (click)&#x3D;&quot;SelectedRadioButton(data)&quot;
+              &gt;
+                &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; [value]&#x3D;&quot;data.value&quot;&gt;
+                  &lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;{{ data.label }}&lt;/span&gt;&lt;/mat-radio-button
+                &gt;
+              &lt;/div&gt;
+            &lt;/mat-radio-group&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; id&#x3D;&quot;buttons&quot;&gt;
+          &lt;button type&#x3D;&quot;button&quot; id&#x3D;&quot;recommended_button&quot; (click)&#x3D;&quot;openRecommendedmodal()&quot;&gt;
+            Recommend Plans
+          &lt;/button&gt;
+          &lt;button type&#x3D;&quot;submit&quot; id&#x3D;&quot;quick_button&quot; (blur)&#x3D;&quot;quickQuoteButton()&quot;&gt;
+            Quick Quote
+          &lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;position: relative;&quot;&gt;
+          &lt;button class&#x3D;&quot;under_div&quot;&gt;&lt;/button&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row higher_gap&quot;&gt;
+          &lt;button id&#x3D;&quot;higher_conversation&quot;&gt;
+            &lt;img src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/arrow_growth.svg&quot; style&#x3D;&quot;height:25px;margin-top:-5px&quot; /&gt;
+            These plans have higher conversion
+          &lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/form&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-lg-3 col-md-12&quot; style&#x3D;&quot;padding-right: 0px;&quot;&gt;
+      &lt;div class&#x3D;&quot;card second_col&quot;&gt;
+        &lt;div class&#x3D;&quot;for-customer&quot;&gt;
+          &lt;h4 class&#x3D;&quot;detail_header&quot;&gt;For Customers (WIP)&lt;/h4&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot;&gt;High IRR&lt;/div&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot;&gt;Goal based planning&lt;/div&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot; id&#x3D;&quot;payout-option&quot;&gt;Multiple payout options&lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;for-customer&quot;&gt;
+          &lt;h4 class&#x3D;&quot;detail_header&quot;&gt;For You (WIP)&lt;/h4&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot;&gt;Multiple Quote Generation&lt;/div&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot;&gt;Quick comparison of quotes&lt;/div&gt;
+          &lt;div class&#x3D;&quot;alert_header&quot; id&#x3D;&quot;payout-option&quot;&gt;Live Suggestions to upgrade&lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;app-toaster-notification&gt;&lt;/app-toaster-notification&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./quick-details.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-flex {
+  height: 55px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-prefix {
+  top: 0.15em !important;
+}
+
+::ng-deep .mat-mdc-form-field {
+  font-size: 15px !important;
+}
+
+.higher_gap {
+  margin-top: 15px;
+}
+#higher_conversation {
+  border: transparent;
+  background: #e7f8f3 !important;
+  text-align: center;
+  color: #000000;
+  font-family: &#x27;Mulish&#x27;;
+  font-weight: 700;
+  width: 100%;
+  max-width: 367px;
+  margin-right: 20px;
+  border-radius: 10px;
+  font-size: 16px;
+  height: 100%;
+  max-height: 56px;
+}
+.under_div {
+  border: 2px solid #dddddd;
+  background: white !important;
+  max-width: 200px;
+  width: 100%;
+  margin-left: 77px;
+  position: absolute;
+  z-index: -1;
+  height: 40px;
+  top: -3px;
+}
+.blue {
+  border: 1px solid #ffbb00 !important;
+  background: white !important;
+}
+.invalid-feedback {
+  color: #ee0000;
+  display: block;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: left;
+}
+
+::ng-deep .mat-calendar-body-disabled {
+  background: #f2eeee !important;
+  cursor: not-allowed !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label-content {
+  padding-left: 0px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-container {
+  display: none !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-container {
+  display: block !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-outer-circle {
+  border-width: 1px !important;
+  border-color: #dddddd !important;
+  display: block;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-checked .mat-radio-outer-circle {
+  /* border-width: 1px !important;
+  border-color: #dddddd !important; */
+  border-color: #ffd740 !important;
+  display: block;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-inner-circle {
+  display: block;
+}
+
+.life_type .forRadioLabel {
+  font-size: 16px !important;
+  font-weight: 400;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .life_type .mat-radio-label-content {
+  padding-left: 8px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow-wrapper {
+  width: max-content !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-label-wrapper {
+  top: -18px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-label {
+  top: 33.5px !important;
+}
+/* :host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-outline-thick {
+  color: #ee0000 !important;
+} */
+#whatapp_button {
+  border: 1px dashed #000000;
+  font-size: 14px;
+  color: #444444;
+  background: white !important;
+  border-radius: 4px;
+  font-weight: 700;
+  float: right;
+  padding: revert;
+}
+.btn-circle {
+  width: 30px;
+  height: 30px;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 12px;
+  line-height: 1.42;
+  border-radius: 15px;
+  box-shadow: 0 2px 2px #dddddd;
+  margin-right: 15px;
+  margin-top: -5px;
+}
+input[type]:not([type&#x3D;&#x27;submit&#x27;]):not([type&#x3D;&#x27;reset&#x27;]):not([type&#x3D;&#x27;button&#x27;]):not([type&#x3D;&#x27;hidden&#x27;]):not([type&#x3D;&#x27;radio&#x27;]):not([type&#x3D;&#x27;checkbox&#x27;]):focus,
+textarea:focus,
+select:focus {
+  border: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  padding: none !important;
+  height: unset !important;
+  text-overflow: ellipsis;
+  -webkit-transition: all 65ms ease-in-out;
+  transition: all 65ms ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of button that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-button-wrapper {
+  font-size: 19px !important;
+  color: #999999 !important;
+  font-weight: 400 !important;
+  position: relative;
+  bottom: 8px;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of button that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-button-wrapper :focus {
+  border: red;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 17px !important;
+  font-family: &#x27;Mulish&#x27; !important;
+  height: 22px !important;
+}
+::ng-deep .mat-mdc-input-element {
+  font-size: 15px !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-infix {
+  padding: 13px 0 23px 0 !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-form-field-invalid .mat-form-field-label {
+  color: red !important;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-focused .mat-form-field-label {
+  color: #999999 !important;
+  font-size: 18px !important;
+  background: white !important;
+  width: max-content !important;
+  font-weight: 500;
+}
+.button {
+  float: left;
+  margin: auto;
+  position: relative;
+  width: 20%;
+  background-color: #f5f5f5 !important;
+  border-radius: 8px;
+}
+.button,
+button,
+input[type&#x3D;&#x27;button&#x27;],
+input[type&#x3D;&#x27;reset&#x27;],
+input[type&#x3D;&#x27;submit&#x27;] {
+  background: #f5f5f5 !important;
+}
+label {
+  font-size: 16px !important;
+  font-family: &#x27;Mulish&#x27;;
+  font-weight: 500;
+  font-size: 11px;
+  margin-bottom: 20px;
+  color: #444444;
+}
+.button label,
+.button input {
+  display: block;
+  position: absolute;
+  top: 0px;
+  left: -2px;
+  right: 2px;
+  bottom: -4px;
+  width: 100%;
+}
+.button input[type&#x3D;&#x27;radio&#x27;] {
+  opacity: 0.011;
+  z-index: 100;
+}
+.button input[type&#x3D;&#x27;radio&#x27;]:checked + label {
+  border-radius: 8px;
+  border: 1px solid #ffbb00;
+  background-color: white;
+}
+.button-inside {
+  height: 30px;
+  width: fit-content;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  border: transparent;
+  background: #dddddd !important;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #999999;
+  font-family: &#x27;Mulish&#x27;;
+}
+.button label {
+  cursor: pointer;
+  z-index: 90;
+  line-height: 3.5;
+  font-size: &#x27;Mulish&#x27;;
+}
+#tab_radio {
+  display: flex !important;
+}
+#aadhar-label {
+  font-size: 14px !important;
+  font-family: &#x27;Mulish&#x27;;
+  color: #444444;
+  font-weight: 400 !important;
+  margin-top: 5px;
+  margin-bottom: 0px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  font-size: 18px !important;
+  font-weight: 500 !important;
+  font-family: &#x27;Mulish&#x27; !important;
+}
+::ng-deep .mat-mdc-form-field {
+  height: 55px;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-wrapper {
+  padding-bottom: 0px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-form-field-suffix {
+  top: -3px !important;
+}
+#page_back {
+  padding-left: 1rem;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 30px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #444444;
+  margin-bottom: 20px;
+}
+#page_header {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #444444;
+  padding-left: 1rem;
+}
+.for-customer .detail_header {
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+  text-align: left;
+  color: #444444;
+  margin: 25px 0px 25px 0px;
+}
+
+.for-customer .alert_header {
+  box-sizing: border-box;
+  height: 52px;
+  padding: 10px 4px;
+  border-radius: 10px;
+  background-color: #fff4d4;
+  margin-bottom: 50px;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0px;
+  text-align: center;
+  word-wrap: break-word;
+  line-height: 30px;
+}
+.for-customer #payout-option {
+  margin-bottom: 0px;
+}
+
+#lebel_header {
+  color: #444444;
+  font-family: &#x27;Mulish&#x27;;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0px;
+  text-align: left;
+}
+.main_div {
+  padding: 10px 0px 10px 10px;
+}
+.searchInputText {
+  font-weight: 400 !important;
+  font-size: 16px;
+  line-height: 14px;
+  color: #000000;
+}
+.input-full-width {
+  width: 100%;
+}
+.tab_card {
+  border-radius: 12px;
+  background: #f5f5f5;
+  box-shadow: none;
+}
+.selected_border {
+  border: 1px solid #fb0 !important;
+  background: white;
+}
+.fa-circle {
+  color: #dddddd;
+  float: right;
+  font-size: 18px;
+}
+.fa-check-circle {
+  color: #ffc929;
+  font-size: 18px;
+  float: right;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+::ng-deep .mat-form-field-appearance-outline.mat-focused .mat-form-field-outline-thick {
+  color: #fa0 !important;
+  opacity: 0.7;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-frame {
+  border: 1px solid #444444 !important;
+}
+input[type&#x3D;&#x27;number&#x27;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+input[type&#x3D;&#x27;text&#x27;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+.second_col {
+  border: 1px solid #ffbb00;
+  border-radius: 12px;
+  padding: 10px !important;
+}
+#recommended_button {
+  width: 100%;
+  max-width: 367px;
+  word-wrap: break-word;
+  color: #000000 !important;
+  background-color: #ffbb00 !important;
+  margin-right: 20px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  font-family: &#x27;Mulish&#x27;;
+  text-align: center;
+  max-height: 62px;
+  height: 100%;
+}
+#quick_button {
+  width: 100%;
+  max-width: 265px;
+  background-color: #ffffff !important;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 19px;
+  font-family: &#x27;Mulish&#x27;;
+  text-align: center;
+  border: 1px #848484 solid;
+  max-height: 62px;
+  height: 100%;
+  color: #000000;
+  word-wrap: break-word;
+}
+/* radio button style */
+
+.forRadioLabel {
+  font-size: 16px !important;
+  font-weight: 400;
+  font-family: &#x27;Mulish&#x27;;
+}
+.input_section_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0px;
+}
+.policy-single-double .radio-group {
+  display: flex;
+  padding: 0px;
+  float: none !important;
+  outline: none !important;
+  gap: 20px;
+}
+.radio-group {
+  display: flex;
+  padding: 0px;
+  float: none !important;
+  outline: none !important;
+}
+.policyType_radio {
+  padding-left: 0px;
+  padding-top: 0px;
+  display: flex;
+  float: none !important;
+}
+.selected_border {
+  border: 1px solid #999999 !important;
+}
+.policyType_card {
+  padding: 14px 10px;
+  border-radius: 4px;
+}
+.card-topic {
+  padding-bottom: 12px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+.radio-card {
+  box-shadow: none;
+  border: transparent;
+  background: #f5f5f5;
+  border-radius: 10px;
+  margin-right: 5px;
+  /* width: max-content !important; */
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label {
+  margin: 0px !important;
+}
+:host ::ng-deep .mat-mdc-radio-button {
+  display: flex !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-frame {
+  border: 1px solid #dddddd;
+  border-width: 1px !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-label {
+  color: #000000;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of checkbox that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-checkbox-layout::after {
+  content: &#x27;&#x27; !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-outer-circle {
+  border-width: 1px !important;
+  border-color: #dddddd !important;
+  display: none;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-inner-circle {
+  display: none;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+.mat-radio-label-content {
+  word-wrap: break-word;
+}
+
+/* tooltip style */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: max-content;
+  background-color: #fffaeb;
+  border: 1px solid #ffaa00;
+  color: black;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  top: -15px;
+  left: 150%;
+  line-height: 10px;
+}
+
+.tooltip .tooltiptext::after {
+  content: &#x27;&#x27;;
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  margin-top: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: transparent #ffaa00 transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}
+
+.tooltip-content {
+  margin-block-end: 5px;
+  margin-block-start: 5px;
+  max-width: 450px;
+  word-break: break-word;
+  font-weight: 600;
+  line-height: 15px;
+  font-size: 12px;
+}
+::ng-deep .mat-datepicker-toggle &gt; button {
+  bottom: 26px !important;
+  margin-left: 171px;
+}
+
+#buttons {
+  margin-top: 20px;
+}
+/* tooltip css end  */
+
+@media all and (device-width: 768px) {
+  .second_col {
+    display: none !important;
+  }
+}
+@media only screen and (max-width: 600px) {
+  .row {
+    margin-left: unset !important;
+  }
+  #buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #recommended_button {
+    width: 100%;
+    max-width: max-content;
+  }
+  #quick_button {
+    width: 100%;
+    max-width: max-content;
+  }
+  #higher_conversation {
+    width: 100%;
+    font-size: 12px;
+    text-align: center;
+  }
+  /* .radio-group {
+    width: 100%;
+    max-width: max-content;
+    font-size: 10px !important;
+  } */
+  .forRadioLabel {
+    width: max-content;
+    font-size: 9px !important;
+    display: flex;
+    font-family: &#x27;Mulish&#x27;;
+  }
+
+  #payment_label {
+    margin-top: -20px;
+    position: absolute;
+  }
+  #prem_label {
+    margin-bottom: 20px;
+  }
+
+  #whatapp_button {
+    width: 60%;
+    block-size: 30px;
+  }
+  #page_back {
+    width: 100%;
+    display: inline-block;
+    position: relative;
+    top: 10px;
+    margin-left: -10px;
+    line-height: 40px;
+  }
+  label {
+    font-size: 13px;
+  }
+}
+
+/* .select_label {
+  top: 3px;
+  left: 18px;
+  font-weight: 700 !important;
+  background: #fff;
+  padding: 0px 5px;
+  position: absolute;
+  color: #999999;
+}
+
+.transition_input:focus {
+  border: 2px solid orange !important;
+} */
+
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow {
+  border-style: solid !important;
+  border-width: 0 2px 2px 0 !important;
+  border-right: 2px solid !important;
+  content: &#x27;&#x27; !important;
+  display: inline-block !important;
+  padding: 3px !important;
+  transform: rotate(45deg) !important;
+  vertical-align: middle !important;
+}
+/* ToolTip classses */
+.tooltip {
+  display: contents;
+}
+.tooltipopup {
+  width: 160px;
+  visibility: hidden;
+  background-color: #fffaeb;
+  border-radius: 4px;
+  border: 1px solid #fb0;
+  position: absolute;
+  z-index: 1;
+  padding: 6px;
+  margin-top: -0.5rem;
+  opacity: 0;
+  transition: opacity 0.5s;
+  left: 0%;
+  top: 4.4rem;
+  font-size: 14px;
+}
+.tooltipopup::after {
+  content: &#x27; &#x27;;
+}
+:focus-within .tooltipopup {
+  visibility: visible;
+  opacity: 1;
+}
+
+.arrow {
+  position: absolute;
+  display: block;
+  width: 1px;
+  height: 1px;
+}
+.up {
+  transform: rotate(225deg);
+  -webkit-transform: rotate(225deg);
+}
+/* .arrow {
+  border: solid #fb0;
+  border-width: 0 1px 1px 0;
+  display: inline-block;
+  padding: 5px;
+  position: relative;
+  left: 3px;
+  top: -43px;
+  background: #fffaeb;
+  z-index: -1;
+} */
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><head>  <script src="https://cdn.godigit.com/digitPlusAssets/jquery-3.6.0.min.js"></script>  <link rel="stylesheet" href="https://cdn.godigit.com/digitPlusAssets/bootstrap.min.css" /></head><!-- <app-stepper-header></app-stepper-header> --><span *ngIf="showLoader" class="loading"></span><app-header></app-header><!-- <app-basic-details></app-basic-details> --><div class="container-fluid">  <div class="row main_div">    <div class="col-lg-9 col-md-12 col-sm-12 col-xs-12">      <form #f="ngForm" (ngSubmit)="f.form.valid && onSubmit(f)">        <h4 id="page_back">          <button type="button" class="btn btn-circle"><i class="fa fa-long-arrow-left"></i></button>Digit Life Savings          Plan        </h4>        <div class="spinner-border" role="status">          <span class="sr-only">Loading...</span>        </div>        <div class="col-12 px-0" *ngIf="true">          <div class="col-4 px-0">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>IMD Code</mat-label>              <input                tabindex="10"                matInput                autocomplete="off"                name="imdCode"                required                maxlength="7"                [(ngModel)]="shared.basic_details.ccTeamImdCode"                (keypress)="shared.notallowSpecialCharector($event)"                #imdCode="ngModel"              />            </mat-form-field>            <div *ngIf="f.submitted && imdCode.errors" class="invalid-feedback">              <div *ngIf="imdCode.errors[\'required\']">Please Enter IMD Code *</div>            </div>            <div *ngIf="!f.submitted && imdCode.invalid && (imdCode.dirty || imdCode.touched)" class="invalid-feedback">              <div *ngIf="imdCode.errors[\'required\']">Please Fill IMD Code *</div>            </div>          </div>        </div>        <h5 id="page_header">Basic Details</h5>        <div class="row life_type">          <div class="col-lg-5 col-md-4 col-sm-12 col-xs-12 policy-single-double">            <mat-radio-group              class="policyType_group radio-group"              name="policyType"              [(ngModel)]="shared.basic_details.policyType"              tabindex="1"            >              <div                class="card policyType_card radio-card"                *ngFor="let data of lifetypelist; let i = index"                [ngClass]="{ blue: shared.basic_details.policyType == data.value }"                (click)="SelectedRadioButton(data, \'policyType\')"              >                <mat-radio-button class="radioButton" [value]="data.value">                  <span class="forRadioLabel">{{ data.display_data }}</span></mat-radio-button                >              </div>            </mat-radio-group>          </div>          <div class="col-lg-5 col-md-8 col-sm-12 col-xs-12"></div>        </div>        <mat-checkbox          name="isSamePolicyHolder"          [(ngModel)]="shared.basic_details.isSamePolicyHolder"          tabindex="2"          style="margin: 15px 0px;"        >          Policy Holder same as life assured        </mat-checkbox>        <div class="row" style="margin-bottom: 25px;">          <div class="col-lg-6 col-md-8 col-sm-12 col-xs-12">            <label>Type of proposer</label>            <mat-radio-group              class="policyType_group radio-group"              name="typeOfProposer"              [(ngModel)]="shared.basic_details.typeOfProposer"              tabindex="3"            >              <div                class="card policyType_card radio-card"                *ngFor="let data of shared.typeofproposerObjDropdownValues; let i = index"                [ngClass]="{ blue: shared.basic_details.typeOfProposer == data.value }"                (click)="SelectedRadioButton(data, \'typeOfProposer\')"              >                <mat-radio-button class="radioButton" [value]="data.value">                  <span class="forRadioLabel">{{ data.label }}</span></mat-radio-button                >              </div>            </mat-radio-group>          </div>          <div class="col-lg-6 col-md-4 col-sm-12 col-xs-12"></div>        </div>        <div class="row">          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Mobile Number</mat-label>              <input                tabindex="4"                type="text"                matInput                required                maxlength="10"                autocomplete="off"                name="mobileNumber"                (blur)="shared.ValidatePhoneNumber($event)"                [(ngModel)]="shared.basic_details.mobileNumber"                (keypress)="shared.allowNumbersInTextFields($event)"                #MOBILENUMBER="ngModel"                [title]="shared.basic_details.mobileNumber"              />              <img                matSuffix                src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                style="height: 16px;cursor: pointer;"                matTooltip="Please Enter your 10 Digit Mobile Number"              />            </mat-form-field>            <div *ngIf="f.submitted && MOBILENUMBER.errors" class="invalid-feedback">              <div *ngIf="MOBILENUMBER.errors[\'required\']">Please Enter Mobile Number *</div>            </div>            <div              *ngIf="!f.submitted && MOBILENUMBER.invalid && (MOBILENUMBER.dirty || MOBILENUMBER.touched)"              class="invalid-feedback"            >              <div *ngIf="MOBILENUMBER.errors[\'required\']">Field is Required *</div>            </div>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Aadhaar Number</mat-label>              <input                tabindex="5"                matInput                autocomplete="off"                type="text"                name="aadhaar"                [(ngModel)]="shared.basic_details.aadhaarNumber"                (blur)="shared.aadhaarNumberValidation($event)"                maxlength="14"                (keypress)="shared.allowNumbersInTextFields($event)"                (ngModelChange)="shared.formatAadhaarNumber($event)"                #AADHAARNUMBER="ngModel"              />              <button                matSuffix                aria-label="search"                type="button"                (click)="sendOTP($event)"                class="btn button-inside"                [disabled]="!shared.showInputerror && AADHAARNUMBER?.pristine"              >                Send OTP              </button>            </mat-form-field>            <div *ngIf="shared.showInputerror && AADHAARNUMBER?.dirty" class="invalid-feedback">              <div>Please Enter Correct Aadhaar Number *</div>            </div>            <label id="aadhar-label"              ><img                src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                style="margin-right: 5px;height: 16px;cursor: pointer;"                matTooltip="lorem ipsum is a dummy text"              />              Aadhaar helps to auto fetch details            </label>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <label style="position: absolute;margin-top:-35px;">Gender</label>            <mat-radio-group              tabindex="6"              class="policyType_group radio-group"              name="gender"              required              #GENDER="ngModel"              [(ngModel)]="shared.basic_details.gender"            >              <div                class="card policyType_card radio-card"                *ngFor="let data of shared.genderObjDropdownValues"                [ngClass]="{ blue: shared.basic_details.gender == data.value }"                (click)="SelectedRadioButton(data, \'gender\')"              >                <mat-radio-button class="radioButton" [value]="data.value">                  <span style="white-space: pre-line;" class="forRadioLabel">{{ data.label }}</span></mat-radio-button                >              </div>            </mat-radio-group>            <label              *ngIf="shared.basic_details.gender === \'Female\'"              style="font-size:13px; font-family: Mulish;color:#0BB68B;font-weight: 400 !important;margin-top: 5px;"              ><img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/offer_icon.svg" style="height: 16px;cursor: pointer;" />              You are eligible for women discount            </label>            <div *ngIf="f.submitted && GENDER.errors" class="invalid-feedback">              <div *ngIf="GENDER.errors[\'required\']">Please Select Gender *</div>            </div>            <div *ngIf="!f.submitted && GENDER.invalid && (GENDER.dirty || GENDER.touched)" class="invalid-feedback">              <div *ngIf="GENDER.errors[\'required\']">Gender is Required *</div>            </div>          </div>        </div>        <div class="row">          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Date Of Birth </mat-label>              <input                type="text"                tabindex="7"                matInput                placeholder="01-09-2022"                class="date-input"                [matDatepicker]="picker"                (dblclick)="picker.open()"                autocomplete="off"                name="dob"                [ngModelOptions]="{ standalone: true }"                #DOB="ngModel"                required                [(ngModel)]="shared.basic_details.dob"                (ngModelChange)="shared.calculateAge(shared.basic_details.dob)"                [max]="current_date"                [min]="maxAge"                (keyup)="shared.dateDivisionFormat($event);"              />              <!-- <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle> -->              <span matSuffix style="color:#999999">{{ shared.userAge }} yr</span>              <mat-datepicker #picker></mat-datepicker>            </mat-form-field>            <!-- <input              type="date"              class="transition_input"              name="dob"              required              [(ngModel)]="shared.basic_details.dob"              #DOB="ngModel"              (ngModelChange)="calculateAge(shared.basic_details.dob)"              [max]="current_date"              [min]="maxAge"            />            <label class="select_label">DOB*</label> -->            <div *ngIf="!f.submitted && DOB.invalid && (DOB.dirty || DOB.touched)" class="invalid-feedback">              <div *ngIf="DOB.errors[\'required\']">                <img                  src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                  style="margin-right: 10px;height: 16px; cursor: pointer;"                  matTooltip="Maximum Age is 65 years"                />Please Select Date Of Birth *              </div>            </div>            <div *ngIf="f.submitted && DOB.invalid && (DOB.dirty || DOB.touched)" class="invalid-feedback">              <div *ngIf="DOB.errors[\'required\']">                <img                  src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                  style="margin-right: 10px;height: 16px; cursor: pointer;"                  matTooltip="Maximum Age is 65 years"                />Please Select Date Of Birth *              </div>            </div>            <div *ngIf="DOB?.dirty || DOB?.touched" class="invalid-feedback">              <div *ngIf="shared.userAge > 65">                <img                  src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                  style="margin-right: 10px;height: 16px; cursor: pointer;"                  matTooltip="Maximum Age is 65 years"                />                Age is above the limit              </div>              <div *ngIf="shared.userAge <= 18">                <img                  src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/info.svg"                  style="margin-right: 10px;height: 16px; cursor: pointer;"                  matTooltip="Minimum Age is 18 days"                />                Minimum Age is 18 years              </div>            </div>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Annual Income</mat-label>              <input                type="text"                matInput                autocomplete="off"                name="salaryRange"                [(ngModel)]="shared.basic_details.salaryRange"                required                #SALARYRANGE="ngModel"                (keypress)="shared.allowNumbersInTextFields($event)"                (blur)="assignIncomeRange(); shared.formatSalaryrange($event)"              />              <!-- <mat-select                tabindex="8"                name="salaryRange"                [(ngModel)]="shared.basic_details.salaryRange"                required                #SALARYRANGE="ngModel"              >                <mat-option *ngFor="let option of shared.salaryrangeObjDropdownValues" [value]="option.value">{{                  option.label                }}</mat-option>              </mat-select> -->            </mat-form-field>            <div *ngIf="f.submitted && SALARYRANGE.errors" class="invalid-feedback">              <div *ngIf="SALARYRANGE.errors[\'required\']">Please Select Annual Income Range *</div>            </div>            <div              *ngIf="!f.submitted && SALARYRANGE.invalid && (SALARYRANGE.dirty || SALARYRANGE.touched)"              class="invalid-feedback"            >              <div *ngIf="SALARYRANGE.errors[\'required\']">Please Select Annual Income Range *</div>            </div>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Occupation Category </mat-label>              <mat-select                tabindex="9"                name="occupation"                [(ngModel)]="shared.basic_details.occupation"                required                #OCCUPATIONS="ngModel"              >                <mat-option>Reset</mat-option>                <mat-option *ngFor="let data of shared.occupation" [value]="data.value">{{ data.label }}</mat-option>              </mat-select>            </mat-form-field>            <div *ngIf="f.submitted && OCCUPATIONS.errors" class="invalid-feedback">              <div *ngIf="OCCUPATIONS.errors[\'required\']">Please Select Occupation *</div>            </div>            <div              *ngIf="!f.submitted && OCCUPATIONS.invalid && (OCCUPATIONS.dirty || OCCUPATIONS.touched)"              class="invalid-feedback"            >              <div *ngIf="OCCUPATIONS.errors[\'required\']">Please Select Occupation *</div>            </div>          </div>        </div>        <div class="row" style="margin-top: 10px;">          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Pincode </mat-label>              <input                tabindex="10"                matInput                autocomplete="off"                name="pincode"                maxlength="6"                required                (blur)="shared.validatePincode($event, \'basic_details\')"                [(ngModel)]="shared.basic_details.pincode"                (keypress)="shared.allowNumbersInTextFields($event)"                (keydown.enter)="shared.validatePincode($event, \'basic_details\')"                #PINCODE="ngModel"              />            </mat-form-field>            <div *ngIf="f.submitted && PINCODE.errors" class="invalid-feedback">              <div *ngIf="PINCODE.errors[\'required\']">Please Enter Pincode *</div>            </div>            <div *ngIf="!f.submitted && PINCODE.invalid && (PINCODE.dirty || PINCODE.touched)" class="invalid-feedback">              <div *ngIf="PINCODE.errors[\'required\']">Please Fill Pincode *</div>            </div>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>State</mat-label>              <input                tabindex="10"                matInput                autocomplete="off"                name="state"                required                [(ngModel)]="shared.basic_details.state"                #STATE="ngModel"                disabled              />            </mat-form-field>          </div>          <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>City</mat-label>              <input                tabindex="11"                matInput                autocomplete="off"                name="city"                required                [(ngModel)]="shared.basic_details.city"                #CITY="ngModel"                disabled              />            </mat-form-field>          </div>        </div>        <div class="row">          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12" style="padding-bottom: 0px;">            <hr style="border-top: 1px dashed #DDDDDD;" />          </div>        </div>        <div class="row">          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">            <label style="font-size:20px;font-weight: 400;margin-bottom: 35px;"              >More details (these are required on the next page)</label            >          </div>        </div>        <div class="row">          <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12" id="prem_label">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Premium</mat-label>              <span *ngIf="shared.convertedpremiumAmount !== \'0\'" matPrefix style="font-size: 16px;"                ><i class="fa fa-rupee" style="color: #444444;"></i              ></span>              <input                tabindex="12"                type="text"                matInput                autocomplete="off"                name="premium"                [(ngModel)]="shared.basic_details.premium"                (blur)="shared.minPremiumAmount($event)"                required                #PREMIUM="ngModel"                (keypress)="shared.allowNumbersInTextFields($event)"                (ngModelChange)="shared.checkValuechangeornot($event)"              />              <span class="tooltipopup" *ngIf="shared.showToolTipForAmount(shared.basic_details.premium)">                {{ shared.convertNumToWords(shared.basic_details.premium) }}                <i class="arrow up"></i>              </span>            </mat-form-field>            <div *ngIf="f.submitted && PREMIUM.errors" class="invalid-feedback">              <div *ngIf="PREMIUM.errors[\'required\']">Please Fill Premium Amount & Minimum Value is 5000 *</div>            </div>            <div *ngIf="shared.showInputerror && PREMIUM?.dirty" class="invalid-feedback">              Minimum Premium amount is 5000 *            </div>          </div>          <div class="col-lg-9 col-md-9 col-sm-12 col-xs-12">            <label style="position: absolute;margin-top:-40px;" id="payment_label">Premium payment frequency</label>            <mat-radio-group              tabindex="13"              class=" policyType_group radio-group"              name="premiumPaymentFrequency"              [(ngModel)]="shared.basic_details.premiumPaymentFrequency"            >              <div                class="card policyType_card radio-card"                *ngFor="let data of shared.premiumpaymentfrequencyDropdownValues"                [ngClass]="{ blue: shared.basic_details.premiumPaymentFrequency == data.value }"                (click)="SelectedRadioButton(data)"              >                <mat-radio-button class="radioButton" [value]="data.value">                  <span style="white-space: pre-line;" class="forRadioLabel">{{ data.label }}</span></mat-radio-button                >              </div>            </mat-radio-group>          </div>        </div>        <div class="row" id="buttons">          <button type="button" id="recommended_button" (click)="openRecommendedmodal()">            Recommend Plans          </button>          <button type="submit" id="quick_button" (blur)="quickQuoteButton()">            Quick Quote          </button>        </div>        <div class="row" style="position: relative;">          <button class="under_div"></button>        </div>        <div class="row higher_gap">          <button id="higher_conversation">            <img src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/arrow_growth.svg" style="height:25px;margin-top:-5px" />            These plans have higher conversion          </button>        </div>      </form>    </div>    <div class="col-lg-3 col-md-12" style="padding-right: 0px;">      <div class="card second_col">        <div class="for-customer">          <h4 class="detail_header">For Customers (WIP)</h4>          <div class="alert_header">High IRR</div>          <div class="alert_header">Goal based planning</div>          <div class="alert_header" id="payout-option">Multiple payout options</div>        </div>        <div class="for-customer">          <h4 class="detail_header">For You (WIP)</h4>          <div class="alert_header">Multiple Quote Generation</div>          <div class="alert_header">Quick comparison of quotes</div>          <div class="alert_header" id="payout-option">Live Suggestions to upgrade</div>        </div>      </div>    </div>  </div>  <app-toaster-notification></app-toaster-notification></div></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'QuickDetailsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'QuickDetailsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

@@ -1,0 +1,2060 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content miscellaneous-variables">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Miscellaneous</li>
+  <li class="breadcrumb-item">Variables</li>
+</ol>
+
+<section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <ul class="index-list">
+                        <li>
+                            <a href="#bootstrap" title="src/main.single-spa.ts" ><b>bootstrap</b>&nbsp;&nbsp;&nbsp;(src/.../main.single-spa.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.dev.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.dev.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.preprod.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.preprod.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.prod.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.prod.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.training.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.training.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.uat.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.uat.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.uatbz.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.uatbz.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#environment" title="src/environments/environment.uatpr.ts" ><b>environment</b>&nbsp;&nbsp;&nbsp;(src/.../environment.uatpr.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#EXCEL_EXTENSION" title="src/app/renewal/new-renewal-details/new-renewal-details.component.ts" ><b>EXCEL_EXTENSION</b>&nbsp;&nbsp;&nbsp;(src/.../new-renewal-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#EXCEL_TYPE" title="src/app/renewal/new-renewal-details/new-renewal-details.component.ts" ><b>EXCEL_TYPE</b>&nbsp;&nbsp;&nbsp;(src/.../new-renewal-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#google" title="src/app/retail-life/member-details/member-details.component.ts" ><b>google</b>&nbsp;&nbsp;&nbsp;(src/.../member-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#lifecycles" title="src/main.single-spa.ts" ><b>lifecycles</b>&nbsp;&nbsp;&nbsp;(src/.../main.single-spa.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#mount" title="src/main.single-spa.ts" ><b>mount</b>&nbsp;&nbsp;&nbsp;(src/.../main.single-spa.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_DATE_FORMAT" title="src/app/term-life/term-life.module.ts" ><b>MY_DATE_FORMAT</b>&nbsp;&nbsp;&nbsp;(src/.../term-life.module.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_DATE_FORMAT" title="src/app/retail-life/retail-life.module.ts" ><b>MY_DATE_FORMAT</b>&nbsp;&nbsp;&nbsp;(src/.../retail-life.module.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_DATE_FORMAT" title="src/app/term-life-plus/term-life-plus.module.ts" ><b>MY_DATE_FORMAT</b>&nbsp;&nbsp;&nbsp;(src/.../term-life-plus.module.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/term-life/term-life.module.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../term-life.module.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/term-life-plus/term-life-plus.module.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../term-life-plus.module.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/renewal/renewal-details/renewal-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../renewal-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/combi-medical-question/combi-medical-question.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../combi-medical-question.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/basic-details/basic-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../basic-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/family-details/family-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../family-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/family-members/family-members.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../family-members.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/kyc-details/kyc-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../kyc-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/medical-questions/medical-questions.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../medical-questions.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/new-nominee-details/new-nominee-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../new-nominee-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/nominee-details/nominee-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../nominee-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/paymentdone-details/paymentdone-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../paymentdone-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/personal-details/personal-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../personal-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/personal-habits/personal-habits.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../personal-habits.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/plan-page/plan-page.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../plan-page.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/quick-details/quick-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../quick-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/renewal-details/renewal-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../renewal-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/term-life-plus/basic-details/basic-details.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../basic-details.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#MY_FORMATS" title="src/app/retail-life/modal/plan-modal/plan-modal.component.ts" ><b>MY_FORMATS</b>&nbsp;&nbsp;&nbsp;(src/.../plan-modal.component.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#singleSpaPropsSubject" title="src/single-spa/single-spa-props.ts" ><b>singleSpaPropsSubject</b>&nbsp;&nbsp;&nbsp;(src/.../single-spa-props.ts)</a>
+                        </li>
+                        <li>
+                            <a href="#unmount" title="src/main.single-spa.ts" ><b>unmount</b>&nbsp;&nbsp;&nbsp;(src/.../main.single-spa.ts)</a>
+                        </li>
+                    </ul>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+    <h3>src/main.single-spa.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bootstrap"></a>
+                    <span class="name">
+                        <span ><b>bootstrap</b></span>
+                        <a href="#bootstrap"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>lifecycles.bootstrap</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="lifecycles"></a>
+                    <span class="name">
+                        <span ><b>lifecycles</b></span>
+                        <a href="#lifecycles"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>singleSpaAngular({
+  bootstrapFunction: singleSpaProps &#x3D;&gt; {
+    singleSpaPropsSubject.next(singleSpaProps);
+    return platformBrowserDynamic(getSingleSpaExtraProviders()).bootstrapModule(
+      AppModule
+    );
+  },
+  template: &#x60;&lt;link href&#x3D;&#x27;https://fonts.googleapis.com/css?family&#x3D;Mulish&#x27; rel&#x3D;&#x27;stylesheet&#x27;&gt; &lt;app-root /&gt;&#x60;,
+  Router,
+  NavigationStart,
+  NgZone
+})</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="mount"></a>
+                    <span class="name">
+                        <span ><b>mount</b></span>
+                        <a href="#mount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>lifecycles.mount</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="unmount"></a>
+                    <span class="name">
+                        <span ><b>unmount</b></span>
+                        <a href="#unmount"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>lifecycles.unmount</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.dev.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;DEV&#x27;,
+  production: false,
+  apiBaseUrl: &#x27;https://dev-digitplusservice.godigit.com/digitplusservices&#x27;,
+  retailLifeBaseUrl: &#x27;https://devl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://dev-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://devl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://dev-accounts.godigit.com/auth/&#x27;,
+  customerRecordingPivcUrl:
+    &#x27;https://dev-corporate.godigit.com/ePIVC/#/confirmation&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  // 55min &#x3D; 3300 sec
+  sessionTime: 3300,
+  // client_id: &quot;DP22B8E522&quot;,
+  // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+  client_id: &#x27;HQ31BD0A13&#x27;,
+  redirect_uri:
+    &#x27;http://dev-life.godigit.com/content/godigit/directportal/en/life-insurance.html&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  digitPlusURL:
+    &#x27;https://dev-digitplusservice-common.godigit.com/digitplusservices/&#x27;,
+  termLifeURL: &#x27;https://devl-digitpluslife.godigit.com/digitpluslife&#x27;,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.preprod.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;PREPROD&#x27;,
+  production: false,
+  apiBaseUrl: &#x27;https://preprod-digitplusservice.godigit.com/digitplusservices&#x27;,
+  retailLifeBaseUrl:
+    &#x27;https://preprodl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://preprod-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://preprodl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://preprod-accounts.godigit.com/auth/&#x27;,
+  customerRecordingPivcUrl: &#x27;https://preprod.godigit.com/eproposal/confirmation&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  // 55min &#x3D; 3300 sec
+  sessionTime: 3300,
+  // client_id: &quot;DP22B8E522&quot;,
+  // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+  client_id: &#x27;HQ31BD0A13&#x27;,
+  redirect_uri:
+    &#x27;https://preprod.godigit.com/content/godigit/directportal/en/directportal-life.html&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  digitPlusURL:
+    &#x27;https://preprod-plus-digitplusservice-sanity.godigit.com/digitplusservices/&#x27;,
+  termLifeURL: &#x27;https://preprodl-digitpluslife.godigit.com/digitpluslife&#x27;,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.prod.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;PROD&#x27;,
+  production: true,
+  apiBaseUrl: &#x27;https://prod-digitplusservice.godigit.com/digitplusservices&#x27;,
+  retailLifeBaseUrl: &#x27;https://prodl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://prod-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://prodl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://accounts.godigit.com/auth/&#x27;,
+  customerRecordingPivcUrl: &#x27;https://godigit.com/eproposal/confirmation&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  // 55min &#x3D; 3300 sec
+  sessionTime: 3300,
+  // client_id: &quot;DP22B8E522&quot;,
+  // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+  client_id: &#x27;YACF4B9BFD&#x27;,
+  redirect_uri: &#x27;https://www.godigit.com/directportal-life&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  digitPlusURL: &#x27;https://prod-digitplusservice.godigit.com/digitplusservices/&#x27;,
+  termLifeURL: &#x27;https://prodl-digitpluslife.godigit.com/digitpluslife&#x27;,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.renewbuy.com/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.renewbuy.com/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.renewbuy.com/term-plan/application-submitted?applicationID&#x3D;&#x27;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.training.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;TRAINING&#x27;,
+  production: false,
+  apiBaseUrl: &#x27;https://preprod-digitplusservice.godigit.com/digitplusservices&#x27;,
+  // apiBaseUrl: &#x27;https://uat-digitplusservice.godigit.com/digitplusservices&#x27;,
+  apiBasePremiumUrl:
+    &#x27;https://premium-digitplusservice.godigit.com/digitplusservices&#x27;,
+  replenishToFloatPremiumUrl:
+    &#x27;https://premium-digitplusservice.godigit.com/digitplusservices/payInSlip/excess/replenishToFloat&#x27;,
+  recoverFromAgentFloatPremiumUrl:
+    &#x27;https://premium-digitplusservice.godigit.com/digitplusservices/payInSlip/shortfall/recoverFromFloat&#x27;,
+  receiptAmendmentPremiumUrl:
+    &#x27;https://premium-digitplusservice.godigit.com/digitplusservices/payInSlip/receiptAmendment&#x27;,
+  refundtoCustomerPremiumUrl:
+    &#x27;https://premium-paymentrecon.godigit.com/PaymentRecon/payInSlip/refundToCustomerAccount&#x27;,
+  apiUrl: &#x27;https://uat-plus.godigit.com/&#x27;,
+  apiPremiumUrl: &#x27;https://uat-premium.godigit.com&#x27;,
+  leadGeneratorLink:
+    &#x27;https://uat.godigit.com/partner/renew-motor-insurance?utm_source&#x3D;partner&amp;utm_medium&#x3D;sms&amp;utm_campaign&#x3D;ForIMDDP&amp;utm_content&#x3D;teleblock&amp;&amp;imdKey&#x3D;&#x27;,
+  leadGeneratorLinkAgent: &#x27;https://uat-plus.godigit.com/DigitPlus/#/&#x27;,
+  replenishToFloat:
+    &#x27;https://uat-digitplusservice.godigit.com/digitplusservices/payInSlip/excess/replenishToFloat&#x27;,
+  recoverFromAgentFloat:
+    &#x27;https://uat-digitplusservice.godigit.com/digitplusservices/payInSlip/shortfall/recoverFromFloat&#x27;,
+  receiptAmendment:
+    &#x27;https://uat-digitplusservice.godigit.com/digitplusservices/payInSlip/receiptAmendment&#x27;,
+  refundtoCustomer:
+    &#x27;https://uat-paymentrecon.godigit.com/PaymentRecon/payInSlip/refundToCustomerAccount&#x27;,
+  healthdataservice: &#x27;https://uat-healthdataservice.godigit.com/health/&#x27;,
+  digithealthservice:
+    &#x27;https://uat-digithealthservices.godigit.com/digithealthservices&#x27;,
+  memberDataURL: &#x27;https://uat-datavalidation.godigit.com/datavalidation/&#x27;,
+  gmcRedirectionLink:
+    &#x27;https://uat-digithealth.godigit.com/#/ActurialDetailsComponent/AGENT/&#x27;,
+  apiUrlDigitcare: &#x27;https://uat-DigitCareNew.godigit.com/DigitCareNew&#x27;,
+  apiEndorsement:
+    &#x27;https://uat-endorsement.godigit.com/EndorsementServices/v1/claims&#x27;,
+  digitcare:
+    &#x27;https://uat-dc-SelfSurveyServices.godigit.com/SelfSurveyServices/&#x27;,
+  updateImdCode:
+    &#x27;https://uat-digitplusservice.godigit.com/digitplusservices/openCredit/updateImdCode&#x27;,
+  retailHealthSTPActivityId: 4051,
+  genrateReport:
+    &#x27;https://uat-heavyworker.godigit.com/DigitPlusHeavyWorker/generate-report&#x27;,
+  //fetchReport: &#x27;https://uat-motorcommonservice.godigit.com/MotorCommonService/fetch-reports&#x27;,
+  healthDocumentUploadActivityId: 4052,
+  documentIntoImageConversion:
+    &#x27;https://preprod-dc-selfsurveyservices.godigit.com/&#x27;,
+  //getReportNames: &#x27;https://uat-Motorcommonservice.godigit.com/MotorCommonService/getAllConfiguredReports&#x27;,
+  piRefUrl:
+    &#x27;https://uat-digitplusservice.godigit.com/digitplusservices/getMfcPreinspectionStatus?&#x27;,
+  whatsappURL:
+    &#x27;https://whatsapp-svc.godigit.com/whatsAppIntegration/whatsapp/pushNotificationDetails&#x27;,
+  holdDateUrl:
+    &#x27;https://uat-paymentrecon.godigit.com/PaymentRecon/openReceipt/updateHoldDate&#x27;,
+  popsRedireactionLink:
+    &#x27;https://uat.godigit.com/partner/rm?ts_v&#x3D;202104227124705&amp;rm_code&#x3D;&#x27;,
+  groupCovidUpdateURL:
+    &#x27;https://uat-MotorCommonService.godigit.com/MotorCommonService&#x27;,
+  paymentRecoCommonURL: &#x27;https://uat-paymentrecon.godigit.com/PaymentRecon/&#x27;,
+  baseURLMotorCommon:
+    &#x27;https://uat-motorcommonservice.godigit.com/MotorCommonService/&#x27;,
+  serverAPIEndPointMotorPIServices:
+    &#x27;https://uat-motorpreinspection.godigit.com/MotorPreInspection&#x27;,
+  // serverApiEndPoint: &quot;https://uat-digitcarenew.godigit.com/DigitCareNew&quot;,
+  serverApiEndPoint:
+    &#x27;https://uat-digitplusservice1.godigit.com/digitplusservices&#x27;,
+  serverApiEndPointHealthClaims:
+    &#x27;https://uat-healthclaims.godigit.com/HealthclaimsServices&#x27;,
+  // serverApiEndpointforCommunda: &quot;https://uat-digitcarenew.godigit.com/DigitCareNew/health/comunda?url&#x3D;https://uat-communda.godigit.com/commundaService/engine-rest/decision-definition/key/&quot;,
+  serverApiEndpointforCommunda:
+    &#x27;https://uat-digitplusservice1.godigit.com/digitplusservices/health/camunda?url&#x3D;https://uat-communda.godigit.com/commundaService/engine-rest/decision-definition/key/&#x27;,
+  DIGIT_PAYMENT_GATEWAY_API:
+    &#x27;https://uat-digitpaymentgateway.godigit.com/DigitPaymentGateway&#x27;,
+  BY_PASS_QUESTION_ID: 437,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://preprod-accounts.godigit.com/auth/&#x27;,
+  serverAPIEndPointEstimation: &#x27;https://uat-selfsurveyservices.godigit.com/&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  zingHRUrl:
+    &#x27;https://clientuat.zinghr.com/2015/Route/CustomSSO/ValidateUser?clientId&#x3D;42524&amp;jwtToken&#x3D;&#x27;,
+  apiDigitCare: &#x27;https://uat-digitcarenew.godigit.com/DigitCareNew/health/&#x27;,
+  paymentGatewayEndpoint:
+    &#x27;https://uat-digitpaymentgateway.godigit.com/DigitPaymentGateway&#x27;,
+  absUrl: &#x27;https://uat-qnb.godigit.com/external/services/&#x27;,
+  investigatorUrl: &#x27;https://uat-investigatorui.godigit.com/&#x27;,
+  genericAPIUrl: &#x27;https://uat-genericapi.godigit.com/GenericAPI&#x27;,
+  cscServerAddress: &#x27;https://connectuat.csccloud.in/account/&#x27;,
+  cscClientId: &#x27;e9b3c54a-6009-49c4-ac9d-0f894f5c15c2&#x27;,
+  dcMaps: &#x27;https://uat-digitcare.godigit.com/#/&#x27;,
+  commonDataServiceUrl:
+    &#x27;https://prod-CommonDataService.godigit.com/CommonDataService/&#x27;,
+  retailLifeBaseUrl: &#x27;https://trl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://trl-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://trl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  client_id: &#x27;HQ31BD0A13&#x27;,
+  redirect_uri:
+    &#x27;http://uat-life.godigit.com/content/godigit/directportal/en/life-insurance.html&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  customerRecordingPivcUrl: &#x27;https://preprod.godigit.com/eproposal/confirmation&#x27;,
+  digitPlusURL:
+    &#x27;https://preprod-plus-digitplusservice-sanity.godigit.com/digitplusservices/&#x27;,
+  sessionTime: 3300,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationlID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationlID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+  // client_id: &quot;9E297D3F&quot;,
+  // redirect_uri: &quot;https://preprod-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;UAT&#x27;,
+  production: false,
+  apiBaseUrl: &#x27;https://uat-digitplusservice.godigit.com/digitplusservices&#x27;,
+  retailLifeBaseUrl: &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://uatl-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://uat-accounts.godigit.com/auth/&#x27;,
+  customerRecordingPivcUrl: &#x27;https://uat.godigit.com/eproposal/confirmation&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  // 55min &#x3D; 3300 sec
+  sessionTime: 3300,
+  // client_id: &quot;DP22B8E522&quot;,
+  // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+  client_id: &#x27;HQ31BD0A13&#x27;,
+  redirect_uri:
+    &#x27;http://uat-life.godigit.com/content/godigit/directportal/en/life-insurance.html&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  digitPlusURL:
+    &#x27;https://uat-digitplusservice-common.godigit.com/digitplusservices/&#x27;,
+  termLifeURL: &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife&#x27;,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.uat.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  environmentName: &#x27;UAT&#x27;,
+  production: false,
+  apiBaseUrl: &#x27;https://uat-digitplusservice.godigit.com/digitplusservices&#x27;,
+  retailLifeBaseUrl: &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+  directPortalBaseUrl:
+    &#x27;https://uat-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+  devretailLifeBaseUrl:
+    &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+  keycloakTokenExpiryTime: 270000, //4.5*60*1000
+  keycloakUrl: &#x27;https://uat-accounts.godigit.com/auth/&#x27;,
+  customerRecordingPivcUrl: &#x27;https://uat.godigit.com/eproposal/confirmation&#x27;,
+  keycloakUpdateTokenTime: 240000,
+  // 55min &#x3D; 3300 sec
+  sessionTime: 3300,
+  // client_id: &quot;DP22B8E522&quot;,
+  // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+  // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+  client_id: &#x27;HQ31BD0A13&#x27;,
+  // redirect_uri: &quot;http://uat-life.godigit.com/content/godigit/directportal/en/life-insurance.html&quot;,
+  redirect_uri:
+    &#x27;https://preprod.godigit.com/content/godigit/directportal/en/directportal-life.html&#x27;,
+  secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+  digitPlusURL:
+    &#x27;https://uat-digitplusservice-common.godigit.com/digitplusservices/&#x27;,
+  termLifeURL: &#x27;https://uatl-digitpluslife.godigit.com/digitpluslife&#x27;,
+  renewBuyConfirmBiRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+  renewBuyStpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+  renewBuyNstpRedirectionUrl:
+    &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.uatbz.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    environmentName: &#x27;UATBZ&#x27;,
+    production: false,
+    apiBaseUrl: &#x27;https://uatbz-digitplusservice.godigit.com/digitplusservices&#x27;,
+    retailLifeBaseUrl: &#x27;https://uatbzl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+    directPortalBaseUrl:
+      &#x27;https://uatbz-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+    devretailLifeBaseUrl:
+      &#x27;https://uatbzl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+    keycloakTokenExpiryTime: 270000, //4.5*60*1000
+    keycloakUrl: &#x27;https://uatbz-accounts.godigit.com/auth/&#x27;,
+    customerRecordingPivcUrl: &#x27;https://uatbz.godigit.com/eproposal/confirmation&#x27;,
+    keycloakUpdateTokenTime: 240000,
+    // 55min &#x3D; 3300 sec
+    sessionTime: 3300,
+    // client_id: &quot;DP22B8E522&quot;,
+    // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+    // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+    client_id: &#x27;HQ31BD0A13&#x27;,
+    // redirect_uri: &quot;http://uat-life.godigit.com/content/godigit/directportal/en/life-insurance.html&quot;,
+    redirect_uri:
+      &#x27;https://preprod.godigit.com/content/godigit/directportal/en/directportal-life.html&#x27;,
+    secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+    digitPlusURL:
+      &#x27;https://uatbz-digitplusservice-common.godigit.com/digitplusservices/&#x27;,
+    termLifeURL: &#x27;https://uatbzl-digitpluslife.godigit.com/digitpluslife&#x27;,
+    renewBuyConfirmBiRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+    renewBuyStpRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+    renewBuyNstpRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+  }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/environments/environment.uatpr.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="environment"></a>
+                    <span class="name">
+                        <span ><b>environment</b></span>
+                        <a href="#environment"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+    environmentName: &#x27;UATPR&#x27;,
+    production: false,
+    apiBaseUrl: &#x27;https://uatpr-digitplusservice.godigit.com/digitplusservices&#x27;,
+    retailLifeBaseUrl: &#x27;https://uatprl-digitpluslife.godigit.com/digitpluslife/v1&#x27;,
+    directPortalBaseUrl:
+      &#x27;https://uatpr-directportallife.godigit.com/DirectPortalLife/life&#x27;,
+    devretailLifeBaseUrl:
+      &#x27;https://uatprl-digitpluslife.godigit.com/digitpluslife/v1/&#x27;,
+    keycloakTokenExpiryTime: 270000, //4.5*60*1000
+    keycloakUrl: &#x27;https://uatpr-accounts.godigit.com/auth/&#x27;,
+    customerRecordingPivcUrl: &#x27;https://uatpr.godigit.com/eproposal/confirmation&#x27;,
+    keycloakUpdateTokenTime: 240000,
+    // 55min &#x3D; 3300 sec
+    sessionTime: 3300,
+    // client_id: &quot;DP22B8E522&quot;,
+    // redirect_uri: &quot;https://dev-kyc.godigit.com/KYC/&quot;,
+    // secret_id: &quot;eeed295f9cdd1108e74f&quot;
+    client_id: &#x27;HQ31BD0A13&#x27;,
+    // redirect_uri: &quot;http://uat-life.godigit.com/content/godigit/directportal/en/life-insurance.html&quot;,
+    redirect_uri:
+      &#x27;https://preprod.godigit.com/content/godigit/directportal/en/directportal-life.html&#x27;,
+    secret_id: &#x27;08dd204b1ae65e7e0eae&#x27;,
+    digitPlusURL:
+      &#x27;https://uatpr-digitplusservice-common.godigit.com/digitplusservices/&#x27;,
+    termLifeURL: &#x27;https://uatprl-digitpluslife.godigit.com/digitpluslife&#x27;,
+    renewBuyConfirmBiRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;video&amp;applicationID&#x3D;&#x27;,
+    renewBuyStpRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/personal-details?id&#x3D;quote-review&amp;uid&#x3D;payment&amp;applicationID&#x3D;&#x27;,
+    renewBuyNstpRedirectionUrl:
+      &#x27;https://darwin.rbstaging.in/term-plan/application-submitted?applicationID&#x3D;&#x27;
+  }</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/renewal/new-renewal-details/new-renewal-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="EXCEL_EXTENSION"></a>
+                    <span class="name">
+                        <span ><b>EXCEL_EXTENSION</b></span>
+                        <a href="#EXCEL_EXTENSION"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;.xlsx&#x27;</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="EXCEL_TYPE"></a>
+                    <span class="name">
+                        <span ><b>EXCEL_TYPE</b></span>
+                        <a href="#EXCEL_TYPE"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/string" target="_blank" >string</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset&#x3D;UTF-8&#x27;</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/member-details/member-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="google"></a>
+                    <span class="name">
+                        <span ><b>google</b></span>
+                        <a href="#google"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/term-life/term-life.module.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_DATE_FORMAT"></a>
+                    <span class="name">
+                        <span ><b>MY_DATE_FORMAT</b></span>
+                        <a href="#MY_DATE_FORMAT"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: &#x27;DD/MM/YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD/MM/YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;LL&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/retail-life.module.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_DATE_FORMAT"></a>
+                    <span class="name">
+                        <span ><b>MY_DATE_FORMAT</b></span>
+                        <a href="#MY_DATE_FORMAT"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/term-life-plus/term-life-plus.module.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_DATE_FORMAT"></a>
+                    <span class="name">
+                        <span ><b>MY_DATE_FORMAT</b></span>
+                        <a href="#MY_DATE_FORMAT"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: &#x27;DD/MM/YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD/MM/YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;LL&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/renewal/renewal-details/renewal-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/combi-medical-question/combi-medical-question.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/basic-details/basic-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/family-details/family-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/family-members/family-members.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/kyc-details/kyc-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [&#x27;DD-MM-YYYY&#x27;, &#x27;MM/DD/YYYY&#x27;, &#x27;YYYY/MM/DD&#x27;, &#x27;DD/MM/YYYY&#x27;, &#x27;DD MMM YYYY&#x27;, &#x27;DD MMMM YYYY&#x27;, &#x27;DD-MMM-YYYY&#x27;]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/medical-questions/medical-questions.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/new-nominee-details/new-nominee-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [&#x27;DD-MM-YYYY&#x27;, &#x27;MM/DD/YYYY&#x27;, &#x27;YYYY/MM/DD&#x27;, &#x27;DD/MM/YYYY&#x27;, &#x27;DD MMM YYYY&#x27;, &#x27;DD MMMM YYYY&#x27;, &#x27;DD-MMM-YYYY&#x27;]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/nominee-details/nominee-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/paymentdone-details/paymentdone-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/personal-details/personal-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/personal-habits/personal-habits.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/plan-page/plan-page.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/quick-details/quick-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;
+  },
+  display: {
+    dateInput: &#x27;DD-MM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/renewal-details/renewal-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/term-life-plus/basic-details/basic-details.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/app/retail-life/modal/plan-modal/plan-modal.component.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MY_FORMATS"></a>
+                    <span class="name">
+                        <span ><b>MY_FORMATS</b></span>
+                        <a href="#MY_FORMATS"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/object" target="_blank" >object</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>{
+  parse: {
+    dateInput: [
+      &#x27;DD-MM-YYYY&#x27;,
+      &#x27;MM/DD/YYYY&#x27;,
+      &#x27;YYYY/MM/DD&#x27;,
+      &#x27;DD/MM/YYYY&#x27;,
+      &#x27;DD MMM YYYY&#x27;,
+      &#x27;DD MMMM YYYY&#x27;,
+      &#x27;DD-MMM-YYYY&#x27;
+    ]
+  },
+  display: {
+    dateInput: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearLabel: &#x27;MMM YYYY&#x27;,
+    dateA11yLabel: &#x27;DD-MMM-YYYY&#x27;,
+    monthYearA11yLabel: &#x27;MMMM YYYY&#x27;
+  }
+}</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+    <h3>src/single-spa/single-spa-props.ts</h3>
+    <section data-compodoc="block-properties">
+    <h3></h3>    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="singleSpaPropsSubject"></a>
+                    <span class="name">
+                        <span ><b>singleSpaPropsSubject</b></span>
+                        <a href="#singleSpaPropsSubject"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new ReplaySubject&lt;SingleSpaProps&gt;(1)</code>
+                    </td>
+                </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'miscellaneous-variables';
+            var COMPODOC_CURRENT_PAGE_URL = 'variables.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>

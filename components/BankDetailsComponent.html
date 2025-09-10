@@ -1,0 +1,3107 @@
+<!doctype html>
+<html class="no-js" lang="">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="x-ua-compatible" content="ie=edge">
+        <title>digit-plus-life documentation</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <link rel="icon" type="image/x-icon" href="../images/favicon.ico">
+	   <link rel="stylesheet" href="../styles/style.css">
+        <link rel="stylesheet" href="../styles/dark.css">
+    </head>
+    <body>
+          <script>
+               // Blocking script to avoid flickering dark mode
+               // Dark mode toggle button
+               var useDark = window.matchMedia('(prefers-color-scheme: dark)');
+               var darkModeState = useDark.matches;
+               var $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               var $darkModeToggles = document.querySelectorAll('.dark-mode-switch');
+               var darkModeStateLocal = localStorage.getItem('compodoc_darkmode-state');
+
+               function checkToggle(check) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].checked = check;
+                    }
+               }
+
+               function toggleDarkMode(state) {
+                    if (window.localStorage) {
+                         localStorage.setItem('compodoc_darkmode-state', state);
+                    }
+
+                    checkToggle(state);
+
+                    const hasClass = document.body.classList.contains('dark');
+
+                    if (state) {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.add('dark');
+                         }
+                         if (!hasClass) {
+                              document.body.classList.add('dark');
+                         }
+                    } else {
+                         for (var i = 0; i < $darkModeToggles.length; i++) {
+                              $darkModeToggles[i].classList.remove('dark');
+                         }
+                         if (hasClass) {
+                              document.body.classList.remove('dark');
+                         }
+                    }
+               }
+
+               useDark.addEventListener('change', function (evt) {
+                    toggleDarkMode(evt.matches);
+               });
+               if (darkModeStateLocal) {
+                    darkModeState = darkModeStateLocal === 'true';
+               }
+               toggleDarkMode(darkModeState);
+          </script>
+          <script>
+              // --- Iframe navigation tracking for Template Playground ---
+              function sendCurrentUrlToParent() {
+                  if (window.parent && window.parent !== window) {
+                      window.parent.postMessage({
+                          type: 'compodoc-iframe-navigate',
+                          url: window.location.pathname + window.location.hash
+                      }, '*');
+                  }
+              }
+              window.addEventListener('hashchange', sendCurrentUrlToParent, false);
+              window.addEventListener('popstate', sendCurrentUrlToParent, false);
+              window.addEventListener('DOMContentLoaded', sendCurrentUrlToParent, false);
+          </script>
+
+        <div class="navbar navbar-default navbar-fixed-top d-md-none p-0">
+               <div class="d-flex">
+                    <a href="../" class="navbar-brand">digit-plus-life documentation</a>
+                    <button type="button" class="btn btn-default btn-menu ion-ios-menu" id="btn-menu"></button>
+               </div>
+        </div>
+
+        <div class="xs-menu menu" id="mobile-menu">
+                <div id="book-search-input" role="search"><input type="text" placeholder="Type to search"></div>            <compodoc-menu></compodoc-menu>
+        </div>
+
+        <div class="container-fluid main">
+           <div class="row main">
+               <div class="d-none d-md-block menu">
+                   <compodoc-menu mode="normal"></compodoc-menu>
+               </div>
+               <!-- START CONTENT -->
+               <div class="content component">
+                   <div class="content-data">
+
+
+
+
+
+
+
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item">Components</li>
+  <li class="breadcrumb-item"
+  >
+  BankDetailsComponent</li>
+</ol>
+
+<ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item">
+            <a href="#info" class="nav-link active"
+                role="tab" id="info-tab" data-bs-toggle="tab" data-link="info">Info</a>
+        </li>
+        <li class="nav-item">
+            <a href="#source" class="nav-link"
+                role="tab" id="source-tab" data-bs-toggle="tab" data-link="source">Source</a>
+        </li>
+        <li class="nav-item">
+            <a href="#templateData" class="nav-link"
+                role="tab" id="templateData-tab" data-bs-toggle="tab" data-link="template">Template</a>
+        </li>
+        <li class="nav-item">
+            <a href="#styleData" class="nav-link"
+                role="tab" id="styleData-tab" data-bs-toggle="tab" data-link="style">Styles</a>
+        </li>
+        <li class="nav-item">
+            <a href="#tree" class="nav-link"
+                role="tab" id="tree-tab" data-bs-toggle="tab" data-link="dom-tree">DOM Tree</a>
+        </li>
+</ul>
+
+<div class="tab-content">
+    <div class="tab-pane fade active in" id="info"><p class="comment">
+    <h3>File</h3>
+</p>
+<p class="comment">
+    <code>src/app/retail-life/bank-details/bank-details.component.ts</code>
+</p>
+
+
+
+
+    <p class="comment">
+        <h3>Implements</h3>
+    </p>
+    <p class="comment">
+                <code>OnInit</code>
+    </p>
+
+
+<section data-compodoc="block-metadata">
+    <h3>Metadata</h3>
+    <table class="table table-sm table-hover metadata">
+        <tbody>
+
+
+
+
+
+
+
+
+
+
+
+
+            <tr>
+                <td class="col-md-3">selector</td>
+                <td class="col-md-9"><code>app-bank-details</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">styleUrls</td>
+                <td class="col-md-9"><code>./bank-details.component.css</code></td>
+            </tr>
+
+
+
+            <tr>
+                <td class="col-md-3">templateUrl</td>
+                <td class="col-md-9"><code>./bank-details.component.html</code></td>
+            </tr>
+
+            <tr>
+                <td class="col-md-3">viewProviders</td>
+                <td class="col-md-9">
+                    <code>
+                            <code>NgForm</code>
+                    </code>
+                </td>
+            </tr>
+
+
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-index">
+    <h3 id="index">Index</h3>
+    <table class="table table-sm table-bordered index-table">
+        <tbody>
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Properties</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#bank_account_type" >bank_account_type</a>
+                            </li>
+                            <li>
+                                <a href="#bank_name" >bank_name</a>
+                            </li>
+                            <li>
+                                <a href="#constTwelevenumber" >constTwelevenumber</a>
+                            </li>
+                            <li>
+                                <a href="#current_date" >current_date</a>
+                            </li>
+                            <li>
+                                <a href="#directPortal_page_header" >directPortal_page_header</a>
+                            </li>
+                            <li>
+                                <a href="#MatTabIndex" >MatTabIndex</a>
+                            </li>
+                            <li>
+                                <a href="#maxAge" >maxAge</a>
+                            </li>
+                            <li>
+                                <a href="#page_header" >page_header</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#shared" >shared</a>
+                            </li>
+                            <li>
+                                    <span class="modifier">Public</span>
+                                <a href="#validationService" >validationService</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                        <h6><b>Methods</b></h6>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <ul class="index-list">
+                            <li>
+                                <a href="#addnewnomineeForm" >addnewnomineeForm</a>
+                            </li>
+                            <li>
+                                <a href="#differentBankPayoutToggle" >differentBankPayoutToggle</a>
+                            </li>
+                            <li>
+                                <a href="#differentBankPayoutToggleJLA" >differentBankPayoutToggleJLA</a>
+                            </li>
+                            <li>
+                                <a href="#differentBankPayoutToggleJPH" >differentBankPayoutToggleJPH</a>
+                            </li>
+                            <li>
+                                <a href="#differentBankPayoutToggleSPH" >differentBankPayoutToggleSPH</a>
+                            </li>
+                            <li>
+                                <a href="#ngOnInit" >ngOnInit</a>
+                            </li>
+                            <li>
+                                <a href="#tabClick" >tabClick</a>
+                            </li>
+                            <li>
+                                <a href="#upiInputField" >upiInputField</a>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
+
+
+
+
+
+        </tbody>
+    </table>
+</section>
+
+    <section data-compodoc="block-constructor">
+    <h3 id="constructor">Constructor</h3>
+        <table class="table table-sm table-bordered">
+            <tbody>
+                <tr>
+                    <td class="col-md-4">
+<code>constructor(allconstant: <a href="../injectables/RetaillifeConstants.html" target="_self">RetaillifeConstants</a>, shared: <a href="../injectables/SharedserviceService.html" target="_self">SharedserviceService</a>, common: <a href="../injectables/CommonserviceService.html" target="_self">CommonserviceService</a>, validationService: <a href="../injectables/ValidationService.html" target="_self">ValidationService</a>)</code>
+                    </td>
+                </tr>
+                        <tr>
+                            <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:22</a></div>
+                            </td>
+                        </tr>
+
+                <tr>
+                    <td class="col-md-4">
+                            <div>
+                                    <b>Parameters :</b>
+                                    <table class="params">
+                                        <thead>
+                                            <tr>
+                                                <td>Name</td>
+                                                    <td>Type</td>
+                                                <td>Optional</td>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                                <tr>
+                                                        <td>allconstant</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/RetaillifeConstants.html" target="_self" >RetaillifeConstants</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>shared</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>common</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/CommonserviceService.html" target="_self" >CommonserviceService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                                <tr>
+                                                        <td>validationService</td>
+                                                  
+                                                        <td>
+                                                                        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+                                                        </td>
+                                                  
+                                                    <td>
+                                                            No
+                                                    </td>
+                                                    
+                                                </tr>
+                                        </tbody>
+                                    </table>
+                            </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+</section>
+
+
+
+
+
+    <section data-compodoc="block-methods">
+    
+    <h3 id="methods">
+        Methods
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="addnewnomineeForm"></a>
+                    <span class="name">
+                        <span ><b>addnewnomineeForm</b></span>
+                        <a href="#addnewnomineeForm"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>addnewnomineeForm()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="41"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:41</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="differentBankPayoutToggle"></a>
+                    <span class="name">
+                        <span ><b>differentBankPayoutToggle</b></span>
+                        <a href="#differentBankPayoutToggle"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>differentBankPayoutToggle()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="43"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:43</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="differentBankPayoutToggleJLA"></a>
+                    <span class="name">
+                        <span ><b>differentBankPayoutToggleJLA</b></span>
+                        <a href="#differentBankPayoutToggleJLA"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>differentBankPayoutToggleJLA()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="77"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:77</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="differentBankPayoutToggleJPH"></a>
+                    <span class="name">
+                        <span ><b>differentBankPayoutToggleJPH</b></span>
+                        <a href="#differentBankPayoutToggleJPH"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>differentBankPayoutToggleJPH()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="87"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:87</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="differentBankPayoutToggleSPH"></a>
+                    <span class="name">
+                        <span ><b>differentBankPayoutToggleSPH</b></span>
+                        <a href="#differentBankPayoutToggleSPH"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>differentBankPayoutToggleSPH()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="67"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:67</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="ngOnInit"></a>
+                    <span class="name">
+                        <span ><b>ngOnInit</b></span>
+                        <a href="#ngOnInit"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>ngOnInit()</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="31"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:31</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="tabClick"></a>
+                    <span class="name">
+                        <span ><b>tabClick</b></span>
+                        <a href="#tabClick"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>tabClick(event: MatTabChangeEvent)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="36"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:36</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                        <code>MatTabChangeEvent</code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >void</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="upiInputField"></a>
+                    <span class="name">
+                        <span ><b>upiInputField</b></span>
+                        <a href="#upiInputField"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+            <tr>
+                <td class="col-md-4">
+<code>upiInputField(event: <a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank">any</a>)</code>
+                </td>
+            </tr>
+
+
+                    <tr>
+                        <td class="col-md-4">
+                            <div class="io-line">Defined in <a href="" data-line="97"
+                                    class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:97</a></div>
+                        </td>
+                    </tr>
+
+
+            <tr>
+                <td class="col-md-4">
+
+                            <div class="io-description">
+                                <b>Parameters :</b>
+                                
+                                <table class="params">
+                                    <thead>
+                                        <tr>
+                                            <td>Name</td>
+                                                <td>Type</td>
+                                            <td>Optional</td>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                                <td>event</td>
+                                            <td>
+                                                            <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+                                            </td>
+
+                                            <td>
+                                                    No
+                                            </td>
+
+
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        <div class="io-description">
+                            <b>Returns : </b>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/boolean" target="_blank" >boolean</a></code>
+
+                        </div>
+                            <div class="io-description">
+                                
+                            </div>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+    <section data-compodoc="block-properties">
+    
+    <h3 id="inputs">
+        Properties
+    </h3>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bank_account_type"></a>
+                    <span class="name">
+                        <span ><b>bank_account_type</b></span>
+                        <a href="#bank_account_type"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[] | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="18" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:18</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="bank_name"></a>
+                    <span class="name">
+                        <span ><b>bank_name</b></span>
+                        <a href="#bank_name"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>any[] | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="17" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:17</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="constTwelevenumber"></a>
+                    <span class="name">
+                        <span ><b>constTwelevenumber</b></span>
+                        <a href="#constTwelevenumber"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>12</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="22" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:22</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="current_date"></a>
+                    <span class="name">
+                        <span ><b>current_date</b></span>
+                        <a href="#current_date"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date" target="_blank" >Date</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>new Date()</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="20" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:20</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="directPortal_page_header"></a>
+                    <span class="name">
+                        <span ><b>directPortal_page_header</b></span>
+                        <a href="#directPortal_page_header"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Bank details required for your payout&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="16" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:16</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="MatTabIndex"></a>
+                    <span class="name">
+                        <span ><b>MatTabIndex</b></span>
+                        <a href="#MatTabIndex"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/number" target="_blank" >number</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>0</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="19" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:19</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="maxAge"></a>
+                    <span class="name">
+                        <span ><b>maxAge</b></span>
+                        <a href="#maxAge"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>    <code>Date | any</code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="21" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:21</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="page_header"></a>
+                    <span class="name">
+                        <span ><b>page_header</b></span>
+                        <a href="#page_header"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="https://www.typescriptlang.org/docs/handbook/basic-types.html" target="_blank" >any</a></code>
+
+                    </td>
+                </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Default value : </i><code>&#x27;Bank Details For Payout&#x27;</code>
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="15" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:15</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="shared"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>shared</b></span>
+                        <a href="#shared"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/SharedserviceService.html" target="_self" >SharedserviceService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="26" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:26</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+    <table class="table table-sm table-bordered">
+        <tbody>
+            <tr>
+                <td class="col-md-4">
+                    <a name="validationService"></a>
+                    <span class="name">
+                            <span class="modifier">Public</span>
+                        <span ><b>validationService</b></span>
+                        <a href="#validationService"><span class="icon ion-ios-link"></span></a>
+                    </span>
+                </td>
+            </tr>
+                <tr>
+                    <td class="col-md-4">
+                        <i>Type : </i>        <code><a href="../injectables/ValidationService.html" target="_self" >ValidationService</a></code>
+
+                    </td>
+                </tr>
+                    <tr>
+                        <td class="col-md-4">
+                                <div class="io-line">Defined in <a href="" data-line="28" class="link-to-prism">src/app/retail-life/bank-details/bank-details.component.ts:28</a></div>
+                        </td>
+                    </tr>
+
+
+        </tbody>
+    </table>
+</section>
+
+</div>
+
+
+    <div class="tab-pane fade  tab-source-code" id="source">
+        <pre class="line-numbers compodoc-sourcecode"><code class="language-typescript">import { Component, OnInit } from &#x27;@angular/core&#x27;;
+import { RetaillifeConstants } from &#x27;../retail-life.constant&#x27;;
+import { SharedserviceService } from &#x27;../shared/sharedservice.service&#x27;;
+import { CommonserviceService } from &#x27;../shared/common/commonservice.service&#x27;;
+import { MatTabChangeEvent } from &#x27;@angular/material/tabs&#x27;;
+import { ControlContainer, NgForm } from &#x27;@angular/forms&#x27;;
+import { ValidationService } from &#x27;../shared/validation.service&#x27;;
+@Component({
+  selector: &#x27;app-bank-details&#x27;,
+  templateUrl: &#x27;./bank-details.component.html&#x27;,
+  styleUrls: [&#x27;./bank-details.component.css&#x27;],
+  viewProviders: [{ provide: ControlContainer, useExisting: NgForm }]
+})
+export class BankDetailsComponent implements OnInit {
+  page_header: any &#x3D; &#x27;Bank Details For Payout&#x27;;
+  directPortal_page_header: any &#x3D; &#x27;Bank details required for your payout&#x27;;
+  bank_name: any[] | any;
+  bank_account_type: any[] | any;
+  MatTabIndex: number &#x3D; 0;
+  current_date: Date &#x3D; new Date();
+  maxAge: Date | any;
+  constTwelevenumber: any &#x3D; 12;
+
+  constructor(
+    private allconstant: RetaillifeConstants,
+    public shared: SharedserviceService,
+    private common: CommonserviceService,
+    public validationService: ValidationService
+  ) {}
+
+  ngOnInit(): void {
+    this.bank_name &#x3D; this.allconstant.bank_list;
+    this.bank_account_type &#x3D; this.allconstant.bank_account_type;
+    this.shared.preFillAccountHolderName();
+  }
+  tabClick(event: MatTabChangeEvent) {
+    this.MatTabIndex &#x3D; event.index;
+    this.shared.tabs.bankDetailsIndex &#x3D; this.MatTabIndex;
+  }
+
+  addnewnomineeForm() {}
+
+  differentBankPayoutToggle() {
+    let type &#x3D; this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &quot;singlelife&quot; ? &quot;policyHolder&quot; : this.shared.isJointLifeL1L2Major() &amp;&amp; this.shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 0 ? &quot;lifeAssuredOne&quot; : this.shared.isJointLifeL1L2Major() &amp;&amp; this.shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1 ? &quot;lifeAssuredTwo&quot; : &quot;lifeAssuredOne&quot;;
+   let bankdetailstoPayout &#x3D; type &#x3D;&#x3D;&#x3D; &#x27;policyHolder&#x27; || type &#x3D;&#x3D;&#x3D; &#x27;lifeAssuredOne&#x27; ?  &#x27;bankDetailsToPayout&#x27; : &#x27;bankdetailsLifeassured&#x27;;
+   let diablenameInput &#x3D; type &#x3D;&#x3D;&#x3D; &#x27;policyHolder&#x27; || type &#x3D;&#x3D;&#x3D; &#x27;lifeAssuredOne&#x27; ?  &#x27;diableNameInput&#x27; : &#x27;diableNameInputLA&#x27;;
+    if (this.shared[bankdetailstoPayout].payoutInDifferentBank) {
+      this.shared[bankdetailstoPayout].ifscCode &#x3D; &#x27;&#x27;;
+      this.shared[bankdetailstoPayout].accountNumber &#x3D; &#x27;&#x27;;
+      this.shared[bankdetailstoPayout].bankName &#x3D; &#x27;&#x27;;
+      this.shared[bankdetailstoPayout].branchName &#x3D; &#x27;&#x27;;
+      this.shared.preFillAccountHolderName();
+      type &#x3D;&#x3D;&#x3D; &#x27;policyHolder&#x27; || type &#x3D;&#x3D;&#x3D; &#x27;lifeAssuredOne&#x27; ? this.shared.fetchPremiumPaymentsBankDetails() : &#x27;&#x27;;
+    } else {
+      this.shared[bankdetailstoPayout].ifscCode &#x3D; this.shared.paymentDetails.ifscCode;
+      this.shared[bankdetailstoPayout].accountNumber &#x3D; this.shared.paymentDetails.accountNo;
+      this.shared[bankdetailstoPayout].bankName &#x3D; this.shared.paymentDetails.bankName;
+      this.shared[bankdetailstoPayout].branchName &#x3D; this.shared.paymentDetails.branchName;
+      this.shared[bankdetailstoPayout].accountHolderName &#x3D; this.shared.paymentDetails.accountHolderName;
+      if(this.shared.checkIfValueIsEmpty(this.shared[bankdetailstoPayout].accountHolderName)){
+        this.shared[diablenameInput] &#x3D; false;
+      } else {
+        this.shared[diablenameInput] &#x3D; true;
+      }
+    }
+  }
+  differentBankPayoutToggleSPH() {
+    if (this.shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH) {
+      this.shared.bankDetailsToPayoutSPH.ifscCode &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutSPH.accountNumber &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutSPH.bankName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutSPH.branchName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutSPH.accountHolderName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutSPH.accountType &#x3D; &#x27;&#x27;;
+    }
+  }
+  differentBankPayoutToggleJLA() {
+    if (this.shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA) {
+      this.shared.bankDetailsToPayoutJLA.ifscCode &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJLA.accountNumber &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJLA.bankName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJLA.branchName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJLA.accountHolderName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJLA.accountType &#x3D; &#x27;&#x27;;
+    }
+  }
+  differentBankPayoutToggleJPH() {
+    if (this.shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH) {
+      this.shared.bankDetailsToPayoutJPH.ifscCode &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJPH.accountNumber &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJPH.bankName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJPH.branchName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJPH.accountHolderName &#x3D; &#x27;&#x27;;
+      this.shared.bankDetailsToPayoutJPH.accountType &#x3D; &#x27;&#x27;;
+    }
+  }
+  upiInputField(event: any) {
+    let inp &#x3D; String.fromCharCode(event.keyCode);
+    let regexCode &#x3D; /^[a-zA-Z0-9@]*$/;
+    if (regexCode.test(inp)) {
+      return true;
+    } else {
+      event.preventDefault();
+      return false;
+    }
+  }
+
+  // preFillAccountHolderName() {
+  //   let diableNameInput &#x3D; false;
+  //   let policyHolder &#x3D; [];
+  //   policyHolder &#x3D; this.validationService.basicDetails.persons.filter(
+  //     (person: any) &#x3D;&gt; person.personRole &#x3D;&#x3D;&#x3D; &#x27;policyHolder&#x27;
+  //   );
+  //   let lifeAssuredOne &#x3D; [];
+  //   lifeAssuredOne &#x3D; this.validationService.basicDetails.persons.filter(
+  //     (person: any) &#x3D;&gt; person.personRole &#x3D;&#x3D;&#x3D; &#x27;lifeAssuredone&#x27;
+  //   );
+  //   if (
+  //     this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27; &amp;&amp;
+  //     this.validationService.basicDetails.isSamePolicyHolder
+  //   ) {
+  //     this.shared.bankDetailsToPayout.accountHolderName &#x3D; this.shared.checkIfValueIsEmpty(
+  //       this.shared.personalDetails.lifeassuredpersonalDetails.firstName
+  //     )
+  //       ? policyHolder.fullName
+  //       : this.shared.personalDetails.lifeassuredpersonalDetails.firstName +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.lifeassuredpersonalDetails.middleName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.lifeassuredpersonalDetails
+  //               .middleName) +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.lifeassuredpersonalDetails.lastName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.lifeassuredpersonalDetails.lastName);
+  //     return (diableNameInput &#x3D; true);
+  //   } else if (
+  //     this.validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27; &amp;&amp;
+  //     !this.validationService.basicDetails.isSamePolicyHolder
+  //   ) {
+  //     this.shared.bankDetailsToPayout.accountHolderName &#x3D; this.shared.checkIfValueIsEmpty(
+  //       this.shared.personalDetails.policyholderpersonalDetails.firstName
+  //     )
+  //       ? policyHolder.fullName
+  //       : this.shared.personalDetails.policyholderpersonalDetails.firstName +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.policyholderpersonalDetails.middleName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.policyholderpersonalDetails
+  //               .middleName) +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.policyholderpersonalDetails.lastName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.policyholderpersonalDetails.lastName);
+  //     return (diableNameInput &#x3D; true);
+  //   } else {
+  //     this.shared.bankDetailsToPayout.accountHolderName &#x3D; this.shared.checkIfValueIsEmpty(
+  //       this.shared.personalDetails.lifeassuredonepersonalDetails.firstName
+  //     )
+  //       ? lifeAssuredOne.fullName
+  //       : this.shared.personalDetails.lifeassuredonepersonalDetails.firstName +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.lifeassuredonepersonalDetails.middleName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.lifeassuredonepersonalDetails
+  //               .middleName) +
+  //         &#x27; &#x27; +
+  //         (this.shared.checkIfValueIsEmpty(
+  //           this.shared.personalDetails.lifeassuredonepersonalDetails.lastName
+  //         )
+  //           ? &#x27;&#x27;
+  //           : this.shared.personalDetails.lifeassuredonepersonalDetails
+  //               .lastName);
+  //     return (diableNameInput &#x3D; true);
+  //   }
+  // }
+}
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="templateData">
+        <pre class="line-numbers"><code class="language-html">&lt;hr
+*ngIf&#x3D;&quot;shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1 || (shared.tabs.commonTabIndex !&#x3D;&#x3D; 1 &amp;&amp; validationService.basicDetails.typeOfProposer !&#x3D;&#x3D; &#x27;Employer&#x27; &amp;&amp; validationService.basicDetails.typeOfProposer !&#x3D;&#x3D; &#x27;Keyperson&#x27;)&quot;
+  class&#x3D;&quot;dashed-line cs-margin-bottom&quot; style&#x3D;&quot;margin-bottom: 25px;&quot; /&gt;
+&lt;div class&#x3D;&quot;gap&quot; id&#x3D;&quot;bankDetails&quot; *ngIf&#x3D;&quot;!shared.checkIfValueIsEmpty(shared.openQuoteResponse) &amp;&amp; !shared.checkIfValueIsEmpty(shared.openQuoteResponse.basicDetails) &amp;&amp; !shared.checkIfValueIsEmpty(shared.openQuoteResponse.basicDetails.typeOfProposer) &amp;&amp; shared.openQuoteResponse.basicDetails.typeOfProposer.toUpperCase() !&#x3D;&#x3D; &#x27;EMPLOYER&#x27; &amp;&amp; shared.openQuoteResponse.basicDetails.typeOfProposer !&#x3D;&#x3D; &#x27;Keyperson&#x27;&quot;&gt;
+  &lt;h5 id&#x3D;&quot;page_header&quot;&gt;
+    {{
+      shared.isDirectPortalFlow
+        ? shared.toSentenceCase(directPortal_page_header)
+        : shared.toSentenceCase(page_header)
+    }}
+  &lt;/h5&gt;
+  &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;margin: 0px 0px 5px 2px;&quot;&gt;
+    &lt;div class&#x3D;&quot;mt-4 col-lg-12 alert-box&quot;&gt;
+      &lt;img
+        src&#x3D;&quot;https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/blubIcon.svg&quot;
+        alt&#x3D;&quot;bulb icon&quot;
+        style&#x3D;&quot; height: 25px;
+    margin-right: 5px;&quot;
+      /&gt;
+      &lt;span *ngIf&#x3D;&quot;!shared.isDirectPortalFlow&quot;
+        &gt;Account where
+        {{
+          validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &quot;singlelife&quot;
+            ? shared.toTitleCase(
+                shared.getPersonFullName(
+                  &quot;lifeAssured&quot;,
+                  this.validationService.basicDetails
+                )
+              )
+            : shared.toTitleCase(
+                shared.getPersonFullName(
+                  shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 0 ? &quot;lifeAssuredOne&quot; : shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1 ? &quot;lifeAssuredTwo&quot; : &quot;lifeAssuredOne&quot;,
+                  validationService.basicDetails
+                )
+              )
+        }}
+        want their policy benefits to be transferred.&lt;/span
+      &gt;
+      &lt;span *ngIf&#x3D;&quot;shared.isDirectPortalFlow&quot;&gt;
+        Bank details of where
+        {{
+          validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &quot;singlelife&quot;
+            ? shared.toTitleCase(
+                shared.getPersonFullName(
+                  &quot;lifeAssured&quot;,
+                  this.validationService.basicDetails
+                )
+              )
+            : shared.toTitleCase(
+                shared.getPersonFullName(
+                  shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 0 ? &quot;lifeAssuredOne&quot; : shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1 ? &quot;lifeAssuredTwo&quot; : &quot;lifeAssuredOne&quot;,
+                  validationService.basicDetails
+                )
+              )
+        }}
+        wishes to receive their policy benefit, i.e the future returns from this
+        plan
+      &lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div
+    class&#x3D;&quot;mt-4 col-12 alert-box&quot;
+    style&#x3D;&quot;margin-bottom: 10px&quot;
+    *ngIf&#x3D;&quot;
+      !shared.checkIfValueIsEmpty(
+        shared.documentUploadFileNames[&#x27;paymentDoneMethodChequeFileName&#x27;]
+      )
+    &quot;
+  &gt;
+    &lt;span id&#x3D;&quot;sub_header&quot; style&#x3D;&quot;margin: 10px 0 15px 0;&quot;
+      &gt;Pre-filled bank details fetched from
+      &lt;span style&#x3D;&quot;font-weight: 700;&quot;&gt;Premium Payment&lt;/span&gt;, below bank details
+      will be used for policy benefit payouts.
+    &lt;/span&gt;
+  &lt;/div&gt;
+
+  &lt;label style&#x3D;&quot;font-size: large;margin-top: 8px;&quot; *ngIf&#x3D;&quot;false&quot;
+    &gt;Account where you want your policy benefits to be transferred&lt;/label
+  &gt;
+  &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot; *ngIf&#x3D;&quot;(!shared.isJointLifeL1L2Major() || (shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 0))&quot;&gt;
+    &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+      &lt;div&gt;
+        &lt;label class&#x3D;&quot;switch&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;checkbox&quot;
+            name&#x3D;&quot;payoutInDifferentBank&quot;
+            (change)&#x3D;&quot;
+              shared.bankDetailsToPayout.payoutInDifferentBank &#x3D;
+                $event.target.checked;
+              differentBankPayoutToggle()
+            &quot;
+            [checked]&#x3D;&quot;shared.bankDetailsToPayout.payoutInDifferentBank&quot;
+            [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.payoutInDifferentBank&quot;
+            (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+            [disabled]&#x3D;&quot;shared.readOnly()&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault()&quot;
+            (ngModelChange)&#x3D;&quot;shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;checkbox&#x27; , &#x27;blur&#x27; , &#x27;payoutInDifferentBank&#x27; , shared.bankDetailsToPayout.payoutInDifferentBank)&quot;
+            tabindex
+          /&gt;
+          &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p
+          style&#x3D;&quot;margin-bottom: 5px;&quot;
+          class&#x3D;&quot;mb-toggle&quot;
+          *ngIf&#x3D;&quot;!shared.isDirectPortalFlow&quot;
+        &gt;
+          {{
+            validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &quot;singlelife&quot;
+              ? shared.toTitleCase(
+                  shared.getPersonFullName(
+                    &quot;policyHolder&quot;,
+                    this.validationService.basicDetails
+                  )
+                )
+              : shared.toTitleCase(
+                  shared.getPersonFullName(
+                    &quot;lifeAssuredOne&quot;,
+                    validationService.basicDetails
+                  )
+                )
+          }}
+          wants the payout to go to a different bank account than the one used for premium payment.
+        &lt;/p&gt;
+        &lt;p
+          style&#x3D;&quot;margin-bottom: 5px;&quot;
+          class&#x3D;&quot;mb-toggle&quot;
+          *ngIf&#x3D;&quot;shared.isDirectPortalFlow&quot;
+        &gt;
+          {{
+            validationService.basicDetails.policyType &#x3D;&#x3D;&#x3D; &quot;singlelife&quot;
+              ? shared.toTitleCase(
+                  shared.getPersonFullName(
+                    &quot;policyHolder&quot;,
+                    this.validationService.basicDetails
+                  )
+                )
+              : shared.toTitleCase(
+                  shared.getPersonFullName(
+                  &quot;lifeAssuredOne&quot;,
+                    validationService.basicDetails
+                  )
+                )
+          }}
+          wants the payout to go to a different bank account than the one used for premium payment.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot; *ngIf&#x3D;&quot;shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1&quot;&gt;
+    &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+      &lt;div&gt;
+        &lt;label class&#x3D;&quot;switch&quot;&gt;
+          &lt;input
+            type&#x3D;&quot;checkbox&quot;
+            name&#x3D;&quot;payoutInDifferentBankLA&quot;
+            (change)&#x3D;&quot;
+              shared.bankdetailsLifeassured.payoutInDifferentBank &#x3D;
+                $event.target.checked;
+              differentBankPayoutToggle()
+            &quot;
+            [checked]&#x3D;&quot;shared.bankdetailsLifeassured.payoutInDifferentBank&quot;
+            [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.payoutInDifferentBank&quot;
+            (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+            [disabled]&#x3D;&quot;shared.readOnly()&quot;
+            (keydown.enter)&#x3D;&quot;$event.preventDefault()&quot;
+            tabindex
+          /&gt;
+          &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+        &lt;/label&gt;
+      &lt;/div&gt;
+      &lt;div&gt;
+        &lt;p
+          style&#x3D;&quot;margin-bottom: 5px;&quot;
+          class&#x3D;&quot;mb-toggle&quot;
+          *ngIf&#x3D;&quot;!shared.isDirectPortalFlow&quot;
+        &gt;
+          {{
+              shared.toTitleCase(
+                  shared.getPersonFullName(
+                  &quot;lifeAssuredTwo&quot;,
+                    validationService.basicDetails
+                  )
+                )
+          }}
+          wants the payout to go to a different bank account than the one used for premium payment.
+        &lt;/p&gt;
+        &lt;p
+          style&#x3D;&quot;margin-bottom: 5px;&quot;
+          class&#x3D;&quot;mb-toggle&quot;
+          *ngIf&#x3D;&quot;shared.isDirectPortalFlow&quot;
+        &gt;
+          {{
+            shared.toTitleCase(
+                  shared.getPersonFullName(
+                  &quot;lifeAssuredTwo&quot;,
+                    validationService.basicDetails
+                  )
+                )
+          }}
+          wants the payout to go to a different bank account than the one used for premium payment.
+        &lt;/p&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;row m-view-row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot; *ngIf&#x3D;&quot;(!shared.isJointLifeL1L2Major() || (shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 0))&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;accountHolderName&quot;
+          placeholder&#x3D;&quot;Enter Account Holder Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountHolderName&quot;
+          #accountHolderName&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;validationService.allowLettersAndSpacesOnly($event)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly() || shared.diableNameInput&quot;
+          id&#x3D;&quot;accountHolderNameForDifferentBank&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #HolderName&#x3D;&quot;ngModel&quot;
+          [title]&#x3D;&quot;shared.bankDetailsToPayout.accountHolderName&quot;
+          (blur)&#x3D;&quot;
+            validationService.saveApplicationDataBlockByBlock(
+              &#x27;BANK_DETAILS_TO_PAYOUT&#x27;
+            );
+            shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;text&#x27; , &#x27;blur&#x27; , &#x27;accountHolderName&#x27; , shared.bankDetailsToPayout.accountHolderName)
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;HolderName.invalid &amp;&amp; (HolderName.dirty || HolderName.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;HolderName.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Account Holder Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;accountNumber&quot;
+          placeholder&#x3D;&quot;Enter Account Number&quot;
+          #accountNumber&#x3D;&quot;ngModel&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountNumber&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          id&#x3D;&quot;accountNumberForDifferentBank&quot;
+           minlength&#x3D;&quot;5&quot;
+          (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event, false)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          (blur)&#x3D;&quot;
+            validationService.saveApplicationDataBlockByBlock(
+              &#x27;BANK_DETAILS_TO_PAYOUT&#x27;
+            ) ;
+            shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;text&#x27; , &#x27;blur&#x27; , &#x27;accountNumber&#x27; , shared.bankDetailsToPayout.accountNumber)
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+  *ngIf&#x3D;&quot;accountNumber.invalid &amp;&amp; (accountNumber.dirty || accountNumber.touched) &amp;&amp; !shared.checkIfValueIsEmpty(shared.bankDetailsToPayout.accountNumber)&quot;
+  class&#x3D;&quot;error-message&quot;
+&gt;
+  &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;] || accountNumber.errors?.[&#x27;minlength&#x27;]&quot;&gt;
+    &lt;span style&#x3D;&quot;color: red;&quot;&gt;*&lt;/span&gt;
+    &lt;span&gt;Enter valid bank account&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;
+          accountNumber.invalid &amp;&amp;
+          (accountNumber.dirty || accountNumber.touched)
+        &quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Account Number is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;ifscCode&quot;
+          placeholder&#x3D;&quot;Enter IFSC Code&quot;
+          #ifscCode&#x3D;&quot;ngModel&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.ifscCode&quot;
+          id&#x3D;&quot;IfscCodeForDifferentBank&quot;
+          (blur)&#x3D;&quot;
+            shared.fetchBankDetailsFromIFSC(
+              shared.bankDetailsToPayout.ifscCode,
+              &#x27;bankDetailsToPayout&#x27;
+            ) ;
+            shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;text&#x27; , &#x27;blur&#x27; , &#x27;ifscCode&#x27; , shared.bankDetailsToPayout.ifscCode)
+          &quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          (keypress)&#x3D;&quot;shared.allowNumberAndAlphabets($event)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          maxlength&#x3D;&quot;11&quot;
+          (input)&#x3D;&quot;
+            shared.bankDetailsToPayout.ifscCode &#x3D; shared.bankDetailsToPayout.ifscCode.toUpperCase()
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;ifscCode.invalid &amp;&amp; (ifscCode.dirty || ifscCode.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;ifscCode.errors?.[&#x27;required&#x27;]&quot;&gt;
+          IFSC Code is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;bankNameForDifferentBank&quot;
+          placeholder&#x3D;&quot;Enter Bank Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.bankName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #bankName&#x3D;&quot;ngModel&quot;
+          disabled
+          (ngModelChange)&#x3D;&quot;shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;text&#x27; , &#x27;blur&#x27; , &#x27;bankName&#x27; , shared.bankDetailsToPayout.bankName)&quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;bankName.invalid &amp;&amp; (bankName.dirty || bankName.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;bankName.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Bank Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;branchNameForDifferentBank&quot;
+          placeholder&#x3D;&quot;Enter Branch Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.branchName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #branchName&#x3D;&quot;ngModel&quot;
+          disabled
+          (ngModelChange)&#x3D;&quot;shared.callWebsocket(&#x27;Bank Details&#x27; , &#x27;text&#x27; , &#x27;blur&#x27; , &#x27;branchName&#x27; , shared.bankDetailsToPayout.branchName)&quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;branchName.invalid &amp;&amp; (branchName.dirty || branchName.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;branchName.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Branch Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;row m-view-row&quot; *ngIf&#x3D;&quot;shared.isJointLifeL1L2Major() &amp;&amp; shared.tabs.commonTabIndex &#x3D;&#x3D;&#x3D; 1&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;accountHolderNameLA&quot;
+          placeholder&#x3D;&quot;Enter Account Holder Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.accountHolderName&quot;
+          #accountHolderNameLA&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;validationService.allowLettersAndSpacesOnly($event)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly() || shared.diableNameInputLA&quot;
+          id&#x3D;&quot;accountHolderNameForDifferentBankLA&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #HolderNameLA&#x3D;&quot;ngModel&quot;
+          [title]&#x3D;&quot;shared.bankdetailsLifeassured.accountHolderName&quot;
+          (blur)&#x3D;&quot;
+            validationService.saveApplicationDataBlockByBlock(
+              &#x27;BANK_DETAILS_TO_PAYOUT_LA&#x27;
+            )
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;HolderNameLA.invalid &amp;&amp; (HolderNameLA.dirty || HolderNameLA.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;HolderNameLA.errors[&#x27;required&#x27;]&quot;&gt;
+          Account Holder Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;accountNumberLA&quot;
+          placeholder&#x3D;&quot;Enter Account Number&quot;
+          #accountNumberLA&#x3D;&quot;ngModel&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.accountNumber&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          id&#x3D;&quot;accountNumberForDifferentBankLA&quot;
+          (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event, false)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          (blur)&#x3D;&quot;
+            validationService.saveApplicationDataBlockByBlock(
+              &#x27;BANK_DETAILS_TO_PAYOUT_LA&#x27;
+            )
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;
+          accountNumberLA.invalid &amp;&amp;
+          (accountNumberLA.dirty || accountNumberLA.touched)
+        &quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;accountNumberLA.errors[&#x27;required&#x27;]&quot;&gt;
+          Account Number is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;ifscCodeLA&quot;
+          placeholder&#x3D;&quot;Enter IFSC Code&quot;
+          #ifscCodeLA&#x3D;&quot;ngModel&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.ifscCode&quot;
+          id&#x3D;&quot;IfscCodeForDifferentBankLA&quot;
+          (blur)&#x3D;&quot;
+            shared.fetchBankDetailsFromIFSC(
+              shared.bankdetailsLifeassured.ifscCode,
+              &#x27;bankdetailsLifeassured&#x27;
+            )
+          &quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          (keypress)&#x3D;&quot;shared.allowNumberAndAlphabets($event)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          maxlength&#x3D;&quot;11&quot;
+          (input)&#x3D;&quot;
+            shared.bankdetailsLifeassured.ifscCode &#x3D; shared.bankdetailsLifeassured.ifscCode.toUpperCase()
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;ifscCodeLA.invalid &amp;&amp; (ifscCodeLA.dirty || ifscCodeLA.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;ifscCodeLA.errors[&#x27;required&#x27;]&quot;&gt;
+          IFSC Code is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;bankNameForDifferentBankLA&quot;
+          placeholder&#x3D;&quot;Enter Bank Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.bankName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #bankNameLA&#x3D;&quot;ngModel&quot;
+          disabled
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;bankNameLA.invalid &amp;&amp; (bankNameLA.dirty || bankNameLA.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;bankNameLA.errors[&#x27;required&#x27;]&quot;&gt;
+          Bank Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;branchNameForDifferentBankLA&quot;
+          placeholder&#x3D;&quot;Enter Branch Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankdetailsLifeassured.branchName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+          [required]&#x3D;&quot;!shared.isTermLifeFlow&quot;
+          #branchNameLA&#x3D;&quot;ngModel&quot;
+          disabled
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;branchNameLA.invalid &amp;&amp; (branchNameLA.dirty || branchNameLA.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;branchNameLA.errors[&#x27;required&#x27;]&quot;&gt;
+          Branch Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial; margin-bottom: 25px;&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot; *ngIf&#x3D;&quot;false&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+        &lt;mat-select
+          name&#x3D;&quot;accountType&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountType&quot;
+          #accountType&#x3D;&quot;ngModel&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          tabindex
+        &gt;
+          &lt;mat-option
+            *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot;
+            [value]&#x3D;&quot;option.value&quot;
+          &gt;
+            {{ option.label }}&lt;/mat-option
+          &gt;
+        &lt;/mat-select&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot; *ngIf&#x3D;&quot;false&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;accountHolderName&quot;
+          placeholder&#x3D;&quot;Enter Account Holder Name&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountHolderName&quot;
+          #accountHolderName&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          (blur)&#x3D;&quot;
+            validationService.saveApplicationDataBlockByBlock(
+              &#x27;BANK_DETAILS_TO_PAYOUT&#x27;
+            )
+          &quot;
+          tabindex
+        /&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class&#x3D;&quot;row m-view-row&quot; style&#x3D;&quot;float: initial;&quot; *ngIf&#x3D;&quot;false&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;UPI ID/Transaction ID&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;off&quot;
+          name&#x3D;&quot;upiId&quot;
+          placeholder&#x3D;&quot;Enter UPI ID/Transaction id&quot;
+          (keypress)&#x3D;&quot;upiInputField($event)&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.upiId&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+    &lt;!-- &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Mobile Number Registered in Bank&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;Mobilenumber&quot;
+          maxlength&#x3D;&quot;10&quot;
+          (blur)&#x3D;&quot;shared.ValidatePhoneNumber($event)&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.mobilenumber&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+          (keypress)&#x3D;&quot;shared.allowNumbersInTextFields($event)&quot;
+          required
+          #mobileNumber&#x3D;&quot;ngModel&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div *ngIf&#x3D;&quot;mobileNumber.invalid &amp;&amp; (mobileNumber.dirty || mobileNumber.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;mobileNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Mobile Number is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-checkbox
+        [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.isbankNumber&quot;
+        name&#x3D;&quot;isbankNumber&quot;
+        (change)&#x3D;&quot;shared.bankDetailsToPayout.isbankNumber &#x3D; $event.target.checked&quot;
+        [checked]&#x3D;&quot;shared.bankDetailsToPayout.isbankNumber&quot;
+        [disabled]&#x3D;&quot;shared.readOnly()&quot;
+      &gt;
+        Bank Registed Number
+      &lt;/mat-checkbox&gt;
+    &lt;/div&gt; --&gt;
+  &lt;/div&gt;
+  &lt;!-- &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;UPI ID&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;upiId&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.upiId&quot;
+          [disabled]&#x3D;&quot;shared.readOnly()&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+  &lt;/div&gt; --&gt;
+
+  &lt;!-- &lt;div *ngIf&#x3D;&quot;shared.basic_details.policyType &#x3D;&#x3D;&#x3D; &#x27;singlelife&#x27;&quot;&gt;
+    &lt;mat-tab-group mat-align-tabs&#x3D;&quot;center&quot; mat-stretch-tabs (selectedTabChange)&#x3D;&quot;tabClick($event)&quot;&gt;
+      &lt;mat-tab label&#x3D;&quot;Life Assured&quot;&gt;
+        &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+            &lt;label class&#x3D;&quot;switch&quot;&gt;
+              &lt;input
+                type&#x3D;&quot;checkbox&quot;
+                name&#x3D;&quot;payoutInDifferentBank&quot;
+                (change)&#x3D;&quot;
+                  shared.bankDetailsToPayout.payoutInDifferentBank &#x3D; $event.target.checked; differentBankPayoutToggle()
+                &quot;
+                [checked]&#x3D;&quot;shared.bankDetailsToPayout.payoutInDifferentBank&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.payoutInDifferentBank&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+              &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;p style&#x3D;&quot;margin-bottom: 5px;&quot;&gt;I want to receive a payout on a different bank.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountNumber&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountNumber&quot;
+                required
+                #accountNumber&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;accountNumber.invalid &amp;&amp; (accountNumber.dirty || accountNumber.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Account Number is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;ifscCode&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.ifscCode&quot;
+                (keydown.enter)&#x3D;&quot;shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode, MatTabIndex)&quot;
+                (blur)&#x3D;&quot;shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode, MatTabIndex)&quot;
+                required
+                #ifscCode&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;ifscCode.invalid &amp;&amp; (ifscCode.dirty || ifscCode.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;ifscCode.errors?.[&#x27;required&#x27;]&quot;&gt;
+                IFSC Code is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;bankName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.bankName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #bankName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;bankName.invalid &amp;&amp; (bankName.dirty || bankName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;bankName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Bank Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial; margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;branchName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.branchName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #branchName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;branchName.invalid &amp;&amp; (branchName.dirty || branchName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;branchName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Branch Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+              &lt;mat-select
+                name&#x3D;&quot;accountType&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountType&quot;
+                #accountType&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;
+                  {{ option.label }}&lt;/mat-option
+                &gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountHolderName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountHolderName&quot;
+                #accountHolderName&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;UPI ID&lt;/mat-label&gt;
+              &lt;input matInput autocomplete&#x3D;&quot;none&quot; name&#x3D;&quot;upiId&quot; [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.upiId&quot; /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/mat-tab&gt;
+      &lt;mat-tab label&#x3D;&quot;Policy Holder&quot; *ngIf&#x3D;&quot;!shared.basic_details.isSamePolicyHolder&quot;&gt;
+        &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+            &lt;label class&#x3D;&quot;switch&quot;&gt;
+              &lt;input
+                type&#x3D;&quot;checkbox&quot;
+                name&#x3D;&quot;payoutInDifferentBankSPH&quot;
+                (change)&#x3D;&quot;
+                  shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH &#x3D; $event.target.checked;
+                  differentBankPayoutToggleSPH()
+                &quot;
+                [checked]&#x3D;&quot;shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+              &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;p style&#x3D;&quot;margin-bottom: 5px;&quot;&gt;I want to receive a payout on a different bank.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountNumber&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.accountNumber&quot;
+                required
+                #accountNumber&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;accountNumber.invalid &amp;&amp; (accountNumber.dirty || accountNumber.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Account Number is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;ifscCode&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.ifscCode&quot;
+                (blur)&#x3D;&quot;shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutSPH.ifscCode, MatTabIndex)&quot;
+                required
+                #ifscCode&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;ifscCode.invalid &amp;&amp; (ifscCode.dirty || ifscCode.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;ifscCode.errors?.[&#x27;required&#x27;]&quot;&gt;
+                IFSC Code is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;bankName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.bankName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #bankName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;bankName.invalid &amp;&amp; (bankName.dirty || bankName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;bankName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Bank Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;branchName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.branchName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #branchName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;branchName.invalid &amp;&amp; (branchName.dirty || branchName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;branchName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Branch Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+              &lt;mat-select
+                name&#x3D;&quot;accountType&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.accountType&quot;
+                #accountType&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;
+                  {{ option.label }}&lt;/mat-option
+                &gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountHolderName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutSPH.accountHolderName&quot;
+                #accountHolderName&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;&lt;/div
+      &gt;&lt;/mat-tab&gt;
+    &lt;/mat-tab-group&gt;
+  &lt;/div&gt;
+
+  &lt;div *ngIf&#x3D;&quot;shared.basic_details.policyType &#x3D;&#x3D;&#x3D; &#x27;jointlife&#x27;&quot;&gt;
+    &lt;mat-tab-group mat-align-tabs&#x3D;&quot;center&quot; mat-stretch-tabs (selectedTabChange)&#x3D;&quot;tabClick($event)&quot;&gt;
+      &lt;mat-tab label&#x3D;&quot;Details of first person&quot;&gt;
+        &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+            &lt;label class&#x3D;&quot;switch&quot;&gt;
+              &lt;input
+                type&#x3D;&quot;checkbox&quot;
+                name&#x3D;&quot;payoutInDifferentBankJLA&quot;
+                (change)&#x3D;&quot;
+                  shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA &#x3D; $event.target.checked;
+                  differentBankPayoutToggleJLA()
+                &quot;
+                [checked]&#x3D;&quot;shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+              &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;p style&#x3D;&quot;margin-bottom: 5px;&quot;&gt;I want to receive a payout on a different bank.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountNumber&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.accountNumber&quot;
+                required
+                #accountNumberJLA&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div
+              *ngIf&#x3D;&quot;accountNumberJLA.invalid &amp;&amp; (accountNumberJLA.dirty || accountNumberJLA.touched)&quot;
+              class&#x3D;&quot;error-message&quot;
+            &gt;
+              &lt;div *ngIf&#x3D;&quot;accountNumberJLA.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Account Number is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;ifscCode&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.ifscCode&quot;
+                (blur)&#x3D;&quot;
+                  shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutJLA.ifscCode, MatTabIndex, matTabSubIndex)
+                &quot;
+                required
+                #ifscCodeJLA&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;ifscCodeJLA.invalid &amp;&amp; (ifscCodeJLA.dirty || ifscCodeJLA.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;ifscCodeJLA.errors?.[&#x27;required&#x27;]&quot;&gt;
+                IFSC Code is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;bankName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.bankName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #bankNameJLA&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;bankNameJLA.invalid &amp;&amp; (bankNameJLA.dirty || bankNameJLA.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;bankNameJLA.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Bank Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;branchName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.branchName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #branchNameJLA&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;branchNameJLA.invalid &amp;&amp; (branchNameJLA.dirty || branchNameJLA.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;branchNameJLA.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Branch Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+              &lt;mat-select
+                name&#x3D;&quot;accountType&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.accountType&quot;
+                #accountType&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;
+                  {{ option.label }}&lt;/mat-option
+                &gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountHolderName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJLA.accountHolderName&quot;
+                #accountHolderName&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/mat-tab&gt;
+      &lt;mat-tab label&#x3D;&quot;Details of second person&quot;&gt;
+        &lt;div class&#x3D;&quot;card alert_header&quot; style&#x3D;&quot;margin-top: 10px;&quot;&gt;
+          &lt;div class&#x3D;&quot;payout_diff_branch&quot;&gt;
+            &lt;label class&#x3D;&quot;switch&quot;&gt;
+              &lt;input
+                type&#x3D;&quot;checkbox&quot;
+                name&#x3D;&quot;payoutInDifferentBankJPH&quot;
+                (change)&#x3D;&quot;
+                  shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH &#x3D; $event.target.checked;
+                  differentBankPayoutToggleJPH()
+                &quot;
+                [checked]&#x3D;&quot;shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+              &lt;span class&#x3D;&quot;slider round&quot;&gt;&lt;/span&gt;
+            &lt;/label&gt;
+            &lt;p style&#x3D;&quot;margin-bottom: 5px;&quot;&gt;I want to receive a payout on a different bank.&lt;/p&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountNumber&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.accountNumber&quot;
+                required
+                #accountNumber&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;accountNumber.invalid &amp;&amp; (accountNumber.dirty || accountNumber.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Account Number is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;ifscCode&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.ifscCode&quot;
+                (blur)&#x3D;&quot;
+                  shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutJPH.ifscCode, MatTabIndex, matTabSubIndex)
+                &quot;
+                required
+                #ifscCode&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;ifscCode.invalid &amp;&amp; (ifscCode.dirty || ifscCode.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;ifscCode.errors?.[&#x27;required&#x27;]&quot;&gt;
+                IFSC Code is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;bankName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.bankName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #bankName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;bankName.invalid &amp;&amp; (bankName.dirty || bankName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;bankName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Bank Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;branchName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.branchName&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+                required
+                #branchName&#x3D;&quot;ngModel&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+            &lt;div *ngIf&#x3D;&quot;branchName.invalid &amp;&amp; (branchName.dirty || branchName.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+              &lt;div *ngIf&#x3D;&quot;branchName.errors?.[&#x27;required&#x27;]&quot;&gt;
+                Branch Name is required*
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+              &lt;mat-select
+                name&#x3D;&quot;accountType&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.accountType&quot;
+                #accountType&#x3D;&quot;ngModel&quot;
+              &gt;
+                &lt;mat-option *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;
+                  {{ option.label }}&lt;/mat-option
+                &gt;
+              &lt;/mat-select&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+          &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+            &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+              &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+              &lt;input
+                matInput
+                autocomplete&#x3D;&quot;none&quot;
+                name&#x3D;&quot;accountHolderName&quot;
+                [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayoutJPH.accountHolderName&quot;
+                #accountHolderName&#x3D;&quot;ngModel&quot;
+                (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+              /&gt;
+            &lt;/mat-form-field&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/mat-tab&gt;
+    &lt;/mat-tab-group&gt;
+  &lt;/div&gt; --&gt;
+
+  &lt;!--
+  &lt;div class&#x3D;&quot;checkBox&quot;&gt;
+    &lt;mat-checkbox&gt;Life Assured One&lt;/mat-checkbox&gt;
+    &lt;mat-checkbox&gt;Life Assured Two&lt;/mat-checkbox&gt;
+  &lt;/div&gt; --&gt;
+
+  &lt;!-- previous code --&gt;
+  &lt;!-- &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;margin-bottom: 25px;&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;IFSC Code&lt;/mat-label&gt;
+
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;ifscCode&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.ifscCode&quot;
+          (blur)&#x3D;&quot;shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode)&quot;
+          required
+          #ifscCode&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div *ngIf&#x3D;&quot;ifscCode.invalid &amp;&amp; (ifscCode.dirty || ifscCode.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;ifscCode.errors?.[&#x27;required&#x27;]&quot;&gt;
+          IFSC Code is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Bank Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;bankName&quot;
+          disabled
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.bankName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Number&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;accountNumber&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountNumber&quot;
+          required
+          #accountNumber&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div *ngIf&#x3D;&quot;accountNumber.invalid &amp;&amp; (accountNumber.dirty || accountNumber.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;accountNumber.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Account Number is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+
+  &lt;div class&#x3D;&quot;row&quot; style&#x3D;&quot;float: initial;&quot;&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Type&lt;/mat-label&gt;
+        &lt;mat-select
+          name&#x3D;&quot;accountType&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountType&quot;
+          required
+          #accountType&#x3D;&quot;ngModel&quot;
+        &gt;
+          &lt;mat-option *ngFor&#x3D;&quot;let option of shared.acctypeDropdownValues&quot; [value]&#x3D;&quot;option.value&quot;&gt;
+            {{ option.label }}&lt;/mat-option
+          &gt;
+        &lt;/mat-select&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div *ngIf&#x3D;&quot;accountType.invalid &amp;&amp; (accountType.dirty || accountType.touched)&quot; class&#x3D;&quot;error-message&quot;&gt;
+        &lt;div *ngIf&#x3D;&quot;accountType.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Account Type is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Account Holder Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;accountHolderName&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.accountHolderName&quot;
+          required
+          #accountHolderName&#x3D;&quot;ngModel&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+      &lt;div
+        *ngIf&#x3D;&quot;accountHolderName.invalid &amp;&amp; (accountHolderName.dirty || accountHolderName.touched)&quot;
+        class&#x3D;&quot;error-message&quot;
+      &gt;
+        &lt;div *ngIf&#x3D;&quot;accountHolderName.errors?.[&#x27;required&#x27;]&quot;&gt;
+          Account Holder Name is required*
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class&#x3D;&quot;col-sm-4&quot;&gt;
+      &lt;mat-form-field appearance&#x3D;&quot;outline&quot; class&#x3D;&quot;input-full-width&quot;&gt;
+        &lt;mat-label&gt;Branch Name&lt;/mat-label&gt;
+        &lt;input
+          matInput
+          autocomplete&#x3D;&quot;none&quot;
+          name&#x3D;&quot;branchName&quot;
+          disabled
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.branchName&quot;
+          (keypress)&#x3D;&quot;shared.notallowSpecialCharector($event)&quot;
+        /&gt;
+      &lt;/mat-form-field&gt;
+    &lt;/div&gt;
+  &lt;/div&gt; --&gt;
+  &lt;!-- end of previous code --&gt;
+
+  &lt;!-- &lt;label class&#x3D;&quot;card-topic&quot;&gt;Person Type&lt;/label&gt;
+        &lt;mat-radio-group
+          class&#x3D;&quot;policyType_group radio-group&quot;
+          name&#x3D;&quot;userType&quot;
+          [(ngModel)]&#x3D;&quot;shared.bankDetailsToPayout.personType&quot;
+          [ngModelOptions]&#x3D;&quot;{ standalone: true }&quot;
+        &gt;
+          &lt;div class&#x3D;&quot;policyType_radio&quot;&gt;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot; style&#x3D;&quot;max-width: max-content;&quot;&gt;
+              &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;LifeAssured&quot;
+                &gt;&lt;span class&#x3D;&quot;forRadioLabel&quot;&gt;Life Assured&lt;/span&gt;&lt;/mat-radio-button
+              &gt;
+            &lt;/div&gt;
+            &lt;div class&#x3D;&quot;card policyType_card radio-card&quot; style&#x3D;&quot;max-width: max-content;&quot;&gt;
+              &lt;mat-radio-button class&#x3D;&quot;radioButton&quot; value&#x3D;&quot;PolicyHolder&quot;
+                &gt;&lt;span style&#x3D;&quot;white-space: pre-line;&quot; class&#x3D;&quot;forRadioLabel&quot;&gt;Policy Holder &lt;/span&gt;&lt;/mat-radio-button
+              &gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/mat-radio-group&gt; --&gt;
+&lt;/div&gt;
+</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="styleData">
+                <p class="comment">
+                    <code>./bank-details.component.css</code>
+                </p>
+                <pre class="line-numbers"><code class="language-scss">.name-box-width {
+  width: 100%;
+}
+
+.alert-box {
+  background: #fffaeb;
+  color: #444;
+  font-family: &quot;Muli&quot; !important;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 8px;
+  line-height: 20.08px;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-required-marker {
+  color: red;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline
+  .mat-form-field-outline-thick {
+  color: #fb0 !important;
+}
+.mat-mdc-option.mat-active {
+  background: #fffaeb !important;
+  border-left: 4px solid #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+::ng-deep .mat-mdc-form-field.mat-focused.mat-primary .mat-select-arrow {
+  color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of option that may no longer apply for the MDC version. */
+::ng-deep .mat-primary .mat-mdc-option.mat-selected:not(.mat-option-disabled) {
+  color: #000000;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow-wrapper {
+  width: max-content !important;
+  margin-top: 7px !important;
+}
+:host ::ng-deep .mat-mdc-form-field {
+  font-size: 15px !important;
+}
+.button {
+  float: left;
+  margin: auto;
+  position: relative;
+  width: 30%;
+  background-color: #f5f5f5 !important;
+  border-radius: 8px;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of tabs that may no longer apply for the MDC version. */
+:host ::ng-deep.mat-tab-body-content {
+  height: 100%;
+  overflow: hidden;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep.mat-form-field-appearance-outline .mat-form-field-flex {
+  padding: 0 0.75em 0 0.75em;
+  margin-top: -1.25em;
+  position: relative;
+}
+
+.button,
+button,
+input[type&#x3D;&quot;button&quot;],
+input[type&#x3D;&quot;reset&quot;],
+input[type&#x3D;&quot;submit&quot;] {
+  background: #f5f5f5 !important;
+}
+
+.button label,
+.button input {
+  display: block;
+  position: absolute;
+  top: 0px;
+  left: -2px;
+  right: 2px;
+  bottom: -4px;
+  width: 100%;
+  /* top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0; */
+}
+
+.button input[type&#x3D;&quot;radio&quot;] {
+  opacity: 0.011;
+  z-index: 100;
+}
+
+.button input[type&#x3D;&quot;radio&quot;]:checked + label {
+  border-radius: 8px;
+  border: 1px solid #ffbb00;
+  background-color: white;
+}
+
+.button label {
+  cursor: pointer;
+  z-index: 90;
+  line-height: 3.5;
+  font-size: &quot;Mulish&quot;;
+}
+
+#tab_radio {
+  display: flex !important;
+}
+#page_header {
+  font-family: &quot;Mulish&quot;;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+  margin: 15px 0px;
+}
+
+.gap {
+  margin-bottom: 25px;
+  border-radius: 4px;
+}
+.card_topic {
+  font-family: &quot;Mulish&quot;;
+  padding-bottom: 12px !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+}
+
+#page_header {
+  font-family: &quot;Mulish&quot;;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 20px;
+  letter-spacing: 0px;
+  margin: 5px 0px;
+  color: #444444;
+}
+
+.input-full-width {
+  width: 100%;
+}
+.next-button {
+  background: #f5f5f5 !important;
+  border-radius: 25px !important;
+}
+#sub_header {
+  font-size: 14px;
+  font-weight: 400;
+}
+@media only screen and (max-width: 768px) {
+  [class*&#x3D;&quot;row&quot;] {
+    display: flex;
+  }
+}
+
+#remove_padding {
+  padding: 0px;
+}
+#remove_paddings {
+  padding: 0px 16px;
+}
+
+.alert_header {
+  background: #ebfeec;
+  padding: 8px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border-color: transparent !important;
+  box-shadow: none;
+}
+
+.payout_diff_branch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 400;
+  font-family: &quot;Mulish&quot;;
+  color: #444444;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 18px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.switch p {
+  margin-bottom: 5px;
+  font-family: &quot;Mulish&quot;;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: 0px;
+  text-align: left;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #dddddd;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: &quot;&quot;;
+  height: 11px;
+  width: 11px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #ffffff;
+  -webkit-transition: 0.4s;
+  transition: 0.4s;
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+input:checked + .slider {
+  background-color: #0bb86b;
+}
+:host ::ng-deep .mat-mdc-form-field .mat-mdc-input-element {
+  caret-color: #999999;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(16px);
+  -ms-transform: translateX(16px);
+  transform: translateX(16px);
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+
+.error-message {
+  font-size: 14px;
+  color: red;
+  /* margin-top: 15px; */
+}
+
+/* radio button css */
+.card-topic {
+  margin-top: 20px !important;
+  font-weight: 700 !important;
+  font-family: &quot;Mulish&quot; !important;
+  font-size: 16px !important;
+  color: #444444 !important;
+  margin-bottom: 10px;
+}
+.radio-group {
+  display: flex;
+  padding: 0px;
+  float: none !important;
+  flex-direction: row;
+  gap: 10px;
+}
+.policyType_radio {
+  padding-left: 0px;
+  padding-top: 0px;
+  display: flex;
+  float: none !important;
+  gap: 10px;
+}
+.policyType_card {
+  padding: 9px 10px;
+  border-radius: 4px;
+}
+.radio-card {
+  box-shadow: none;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+}
+:host ::ng-deep .mat-mdc-radio-button {
+  display: flex !important;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of radio that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-radio-label {
+  margin: 0px !important;
+}
+.forRadioLabel {
+  font-size: 16px !important;
+  font-weight: 400;
+  font-family: &quot;Mulish&quot;;
+  color: #444444;
+}
+.checkBox {
+  display: flex;
+  align-content: center;
+  align-items: center;
+  height: 60px;
+}
+.label {
+  font-weight: 700;
+  font-family: &quot;Mulish&quot;;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+.fund-Checkbox {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 7px 8px;
+}
+
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-form-field-appearance-outline .mat-form-field-flex {
+  height: 55px;
+}
+input[type]:not([type&#x3D;&quot;submit&quot;]):not([type&#x3D;&quot;reset&quot;]):not([type&#x3D;&quot;button&quot;]):not([type&#x3D;&quot;hidden&quot;]):not([type&#x3D;&quot;radio&quot;]):not([type&#x3D;&quot;checkbox&quot;]):focus,
+textarea:focus,
+select:focus {
+  border: none !important;
+  -webkit-box-shadow: none !important;
+  box-shadow: none !important;
+  padding: none !important;
+  height: unset !important;
+  text-overflow: ellipsis;
+  -webkit-transition: all 65ms ease-in-out;
+  transition: all 65ms ease-in-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.input_section_wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0px;
+}
+input[type&#x3D;&quot;number&quot;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+input[type&#x3D;&quot;text&quot;] {
+  border: none !important;
+  height: unset !important;
+  padding: unset !important;
+  box-shadow: none !important;
+}
+.searchInputText {
+  font-weight: 400 !important;
+  font-size: 16px;
+  line-height: 14px;
+  color: #000000;
+}
+.input-full-width {
+  width: 100%;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of select that may no longer apply for the MDC version. */
+:host ::ng-deep .mat-select-arrow {
+  border-style: solid !important;
+  border-width: 0 2px 2px 0 !important;
+  border-right: 2px solid !important;
+  content: &quot;&quot; !important;
+  display: inline-block !important;
+  padding: 3px !important;
+  transform: rotate(45deg) !important;
+  vertical-align: middle !important;
+}
+@media only screen and (max-width: 600px) {
+  .col-sm-4 {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+  .m-view-col-12 {
+    margin-left: 0px !important;
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+  .m-view-row {
+    margin-left: 0px !important;
+    margin-right: 0px !important;
+  }
+  .mb-toggle {
+    font-size: 12px;
+    color: #444;
+    font-weight: 400;
+  }
+  #page_header {
+    font-size: 16px !important;
+    font-weight: 800;
+  }
+}
+:host ::ng-deep .mat-mdc-input-element {
+  caret-color: #fb0;
+}
+/* TODO(mdc-migration): The following rule targets internal classes of form-field that may no longer apply for the MDC version. */
+:host
+  ::ng-deep
+  .mat-form-field-appearance-outline.mat-form-field-invalid.mat-form-field-invalid
+  .mat-form-field-outline-thick {
+  color: #f44336 !important;
+}
+
+.switch input:focus + .slider,
+.switch input:active + .slider {
+  box-shadow:  0 0 0 2px #ffbb00;  
+}</code></pre>
+    </div>
+
+    <div class="tab-pane fade " id="tree">
+        <div id="tree-container"></div>
+        <div class="tree-legend">
+            <div class="title">
+                <b>Legend</b>
+            </div>
+            <div>
+                <div class="color htmlelement"></div><span>Html element</span>
+            </div>
+            <div>
+                <div class="color component"></div><span>Component</span>
+            </div>
+            <div>
+                <div class="color directive"></div><span>Html element with directive</span>
+            </div>
+        </div>
+    </div>
+
+    
+</div>
+
+<script src="../js/libs/vis.min.js"></script>
+<script src="../js/libs/htmlparser.js"></script>
+<script src="../js/libs/deep-iterator.js"></script>
+<script>
+        var COMPONENT_TEMPLATE = '<div><hr*ngIf="shared.tabs.commonTabIndex === 1 || (shared.tabs.commonTabIndex !== 1 && validationService.basicDetails.typeOfProposer !== \'Employer\' && validationService.basicDetails.typeOfProposer !== \'Keyperson\')"  class="dashed-line cs-margin-bottom" style="margin-bottom: 25px;" /><div class="gap" id="bankDetails" *ngIf="!shared.checkIfValueIsEmpty(shared.openQuoteResponse) && !shared.checkIfValueIsEmpty(shared.openQuoteResponse.basicDetails) && !shared.checkIfValueIsEmpty(shared.openQuoteResponse.basicDetails.typeOfProposer) && shared.openQuoteResponse.basicDetails.typeOfProposer.toUpperCase() !== \'EMPLOYER\' && shared.openQuoteResponse.basicDetails.typeOfProposer !== \'Keyperson\'">  <h5 id="page_header">    {{      shared.isDirectPortalFlow        ? shared.toSentenceCase(directPortal_page_header)        : shared.toSentenceCase(page_header)    }}  </h5>  <div class="row" style="margin: 0px 0px 5px 2px;">    <div class="mt-4 col-lg-12 alert-box">      <img        src="https://cdn.godigit.com/digitPlusAssets/retail-life-icon/svgicon/blubIcon.svg"        alt="bulb icon"        style=" height: 25px;    margin-right: 5px;"      />      <span *ngIf="!shared.isDirectPortalFlow"        >Account where        {{          validationService.basicDetails.policyType === "singlelife"            ? shared.toTitleCase(                shared.getPersonFullName(                  "lifeAssured",                  this.validationService.basicDetails                )              )            : shared.toTitleCase(                shared.getPersonFullName(                  shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 0 ? "lifeAssuredOne" : shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 1 ? "lifeAssuredTwo" : "lifeAssuredOne",                  validationService.basicDetails                )              )        }}        want their policy benefits to be transferred.</span      >      <span *ngIf="shared.isDirectPortalFlow">        Bank details of where        {{          validationService.basicDetails.policyType === "singlelife"            ? shared.toTitleCase(                shared.getPersonFullName(                  "lifeAssured",                  this.validationService.basicDetails                )              )            : shared.toTitleCase(                shared.getPersonFullName(                  shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 0 ? "lifeAssuredOne" : shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 1 ? "lifeAssuredTwo" : "lifeAssuredOne",                  validationService.basicDetails                )              )        }}        wishes to receive their policy benefit, i.e the future returns from this        plan      </span>    </div>  </div>  <div    class="mt-4 col-12 alert-box"    style="margin-bottom: 10px"    *ngIf="      !shared.checkIfValueIsEmpty(        shared.documentUploadFileNames[\'paymentDoneMethodChequeFileName\']      )    "  >    <span id="sub_header" style="margin: 10px 0 15px 0;"      >Pre-filled bank details fetched from      <span style="font-weight: 700;">Premium Payment</span>, below bank details      will be used for policy benefit payouts.    </span>  </div>  <label style="font-size: large;margin-top: 8px;" *ngIf="false"    >Account where you want your policy benefits to be transferred</label  >  <div class="card alert_header" style="margin-top: 10px;" *ngIf="(!shared.isJointLifeL1L2Major() || (shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 0))">    <div class="payout_diff_branch">      <div>        <label class="switch">          <input            type="checkbox"            name="payoutInDifferentBank"            (change)="              shared.bankDetailsToPayout.payoutInDifferentBank =                $event.target.checked;              differentBankPayoutToggle()            "            [checked]="shared.bankDetailsToPayout.payoutInDifferentBank"            [(ngModel)]="shared.bankDetailsToPayout.payoutInDifferentBank"            (keypress)="shared.notallowSpecialCharector($event)"            [disabled]="shared.readOnly()"            (keydown.enter)="$event.preventDefault()"            (ngModelChange)="shared.callWebsocket(\'Bank Details\' , \'checkbox\' , \'blur\' , \'payoutInDifferentBank\' , shared.bankDetailsToPayout.payoutInDifferentBank)"            tabindex          />          <span class="slider round"></span>        </label>      </div>      <div>        <p          style="margin-bottom: 5px;"          class="mb-toggle"          *ngIf="!shared.isDirectPortalFlow"        >          {{            validationService.basicDetails.policyType === "singlelife"              ? shared.toTitleCase(                  shared.getPersonFullName(                    "policyHolder",                    this.validationService.basicDetails                  )                )              : shared.toTitleCase(                  shared.getPersonFullName(                    "lifeAssuredOne",                    validationService.basicDetails                  )                )          }}          wants the payout to go to a different bank account than the one used for premium payment.        </p>        <p          style="margin-bottom: 5px;"          class="mb-toggle"          *ngIf="shared.isDirectPortalFlow"        >          {{            validationService.basicDetails.policyType === "singlelife"              ? shared.toTitleCase(                  shared.getPersonFullName(                    "policyHolder",                    this.validationService.basicDetails                  )                )              : shared.toTitleCase(                  shared.getPersonFullName(                  "lifeAssuredOne",                    validationService.basicDetails                  )                )          }}          wants the payout to go to a different bank account than the one used for premium payment.        </p>      </div>    </div>  </div>  <div class="card alert_header" style="margin-top: 10px;" *ngIf="shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 1">    <div class="payout_diff_branch">      <div>        <label class="switch">          <input            type="checkbox"            name="payoutInDifferentBankLA"            (change)="              shared.bankdetailsLifeassured.payoutInDifferentBank =                $event.target.checked;              differentBankPayoutToggle()            "            [checked]="shared.bankdetailsLifeassured.payoutInDifferentBank"            [(ngModel)]="shared.bankdetailsLifeassured.payoutInDifferentBank"            (keypress)="shared.notallowSpecialCharector($event)"            [disabled]="shared.readOnly()"            (keydown.enter)="$event.preventDefault()"            tabindex          />          <span class="slider round"></span>        </label>      </div>      <div>        <p          style="margin-bottom: 5px;"          class="mb-toggle"          *ngIf="!shared.isDirectPortalFlow"        >          {{              shared.toTitleCase(                  shared.getPersonFullName(                  "lifeAssuredTwo",                    validationService.basicDetails                  )                )          }}          wants the payout to go to a different bank account than the one used for premium payment.        </p>        <p          style="margin-bottom: 5px;"          class="mb-toggle"          *ngIf="shared.isDirectPortalFlow"        >          {{            shared.toTitleCase(                  shared.getPersonFullName(                  "lifeAssuredTwo",                    validationService.basicDetails                  )                )          }}          wants the payout to go to a different bank account than the one used for premium payment.        </p>      </div>    </div>  </div>  <div class="row m-view-row" style="float: initial;margin-bottom: 25px;" *ngIf="(!shared.isJointLifeL1L2Major() || (shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 0))">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Holder Name</mat-label>        <input          matInput          autocomplete="off"          name="accountHolderName"          placeholder="Enter Account Holder Name"          [(ngModel)]="shared.bankDetailsToPayout.accountHolderName"          #accountHolderName="ngModel"          (keypress)="validationService.allowLettersAndSpacesOnly($event)"          [disabled]="shared.readOnly() || shared.diableNameInput"          id="accountHolderNameForDifferentBank"          [required]="!shared.isTermLifeFlow"          #HolderName="ngModel"          [title]="shared.bankDetailsToPayout.accountHolderName"          (blur)="            validationService.saveApplicationDataBlockByBlock(              \'BANK_DETAILS_TO_PAYOUT\'            );            shared.callWebsocket(\'Bank Details\' , \'text\' , \'blur\' , \'accountHolderName\' , shared.bankDetailsToPayout.accountHolderName)          "          tabindex        />      </mat-form-field>      <div        *ngIf="HolderName.invalid && (HolderName.dirty || HolderName.touched)"        class="error-message"      >        <div *ngIf="HolderName.errors?.[\'required\']">          Account Holder Name is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Number</mat-label>        <input          matInput          autocomplete="off"          name="accountNumber"          placeholder="Enter Account Number"          #accountNumber="ngModel"          [(ngModel)]="shared.bankDetailsToPayout.accountNumber"          [required]="!shared.isTermLifeFlow"          id="accountNumberForDifferentBank"           minlength="5"          (keypress)="shared.allowNumbersInTextFields($event, false)"          [disabled]="shared.readOnly()"          (blur)="            validationService.saveApplicationDataBlockByBlock(              \'BANK_DETAILS_TO_PAYOUT\'            ) ;            shared.callWebsocket(\'Bank Details\' , \'text\' , \'blur\' , \'accountNumber\' , shared.bankDetailsToPayout.accountNumber)          "          tabindex        />      </mat-form-field>      <div  *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched) && !shared.checkIfValueIsEmpty(shared.bankDetailsToPayout.accountNumber)"  class="error-message">  <div *ngIf="accountNumber.errors?.[\'required\'] || accountNumber.errors?.[\'minlength\']">    <span style="color: red;">*</span>    <span>Enter valid bank account</span>  </div></div>      <div        *ngIf="          accountNumber.invalid &&          (accountNumber.dirty || accountNumber.touched)        "        class="error-message"      >        <div *ngIf="accountNumber.errors?.[\'required\']">          Account Number is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>IFSC Code</mat-label>        <input          matInput          autocomplete="off"          name="ifscCode"          placeholder="Enter IFSC Code"          #ifscCode="ngModel"          [(ngModel)]="shared.bankDetailsToPayout.ifscCode"          id="IfscCodeForDifferentBank"          (blur)="            shared.fetchBankDetailsFromIFSC(              shared.bankDetailsToPayout.ifscCode,              \'bankDetailsToPayout\'            ) ;            shared.callWebsocket(\'Bank Details\' , \'text\' , \'blur\' , \'ifscCode\' , shared.bankDetailsToPayout.ifscCode)          "          [required]="!shared.isTermLifeFlow"          (keypress)="shared.allowNumberAndAlphabets($event)"          [disabled]="shared.readOnly()"          maxlength="11"          (input)="            shared.bankDetailsToPayout.ifscCode = shared.bankDetailsToPayout.ifscCode.toUpperCase()          "          tabindex        />      </mat-form-field>      <div        *ngIf="ifscCode.invalid && (ifscCode.dirty || ifscCode.touched)"        class="error-message"      >        <div *ngIf="ifscCode.errors?.[\'required\']">          IFSC Code is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Bank Name</mat-label>        <input          matInput          autocomplete="off"          name="bankNameForDifferentBank"          placeholder="Enter Bank Name"          [(ngModel)]="shared.bankDetailsToPayout.bankName"          (keypress)="shared.notallowSpecialCharector($event)"          [required]="!shared.isTermLifeFlow"          #bankName="ngModel"          disabled          (ngModelChange)="shared.callWebsocket(\'Bank Details\' , \'text\' , \'blur\' , \'bankName\' , shared.bankDetailsToPayout.bankName)"          tabindex        />      </mat-form-field>      <div        *ngIf="bankName.invalid && (bankName.dirty || bankName.touched)"        class="error-message"      >        <div *ngIf="bankName.errors?.[\'required\']">          Bank Name is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Branch Name</mat-label>        <input          matInput          autocomplete="off"          name="branchNameForDifferentBank"          placeholder="Enter Branch Name"          [(ngModel)]="shared.bankDetailsToPayout.branchName"          (keypress)="shared.notallowSpecialCharector($event)"          [required]="!shared.isTermLifeFlow"          #branchName="ngModel"          disabled          (ngModelChange)="shared.callWebsocket(\'Bank Details\' , \'text\' , \'blur\' , \'branchName\' , shared.bankDetailsToPayout.branchName)"          tabindex        />      </mat-form-field>      <div        *ngIf="branchName.invalid && (branchName.dirty || branchName.touched)"        class="error-message"      >        <div *ngIf="branchName.errors?.[\'required\']">          Branch Name is required*        </div>      </div>    </div>  </div>  <div class="row m-view-row" *ngIf="shared.isJointLifeL1L2Major() && shared.tabs.commonTabIndex === 1" style="float: initial;margin-bottom: 25px;">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Holder Name</mat-label>        <input          matInput          autocomplete="off"          name="accountHolderNameLA"          placeholder="Enter Account Holder Name"          [(ngModel)]="shared.bankdetailsLifeassured.accountHolderName"          #accountHolderNameLA="ngModel"          (keypress)="validationService.allowLettersAndSpacesOnly($event)"          [disabled]="shared.readOnly() || shared.diableNameInputLA"          id="accountHolderNameForDifferentBankLA"          [required]="!shared.isTermLifeFlow"          #HolderNameLA="ngModel"          [title]="shared.bankdetailsLifeassured.accountHolderName"          (blur)="            validationService.saveApplicationDataBlockByBlock(              \'BANK_DETAILS_TO_PAYOUT_LA\'            )          "          tabindex        />      </mat-form-field>      <div        *ngIf="HolderNameLA.invalid && (HolderNameLA.dirty || HolderNameLA.touched)"        class="error-message"      >        <div *ngIf="HolderNameLA.errors[\'required\']">          Account Holder Name is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Number</mat-label>        <input          matInput          autocomplete="off"          name="accountNumberLA"          placeholder="Enter Account Number"          #accountNumberLA="ngModel"          [(ngModel)]="shared.bankdetailsLifeassured.accountNumber"          [required]="!shared.isTermLifeFlow"          id="accountNumberForDifferentBankLA"          (keypress)="shared.allowNumbersInTextFields($event, false)"          [disabled]="shared.readOnly()"          (blur)="            validationService.saveApplicationDataBlockByBlock(              \'BANK_DETAILS_TO_PAYOUT_LA\'            )          "          tabindex        />      </mat-form-field>      <div        *ngIf="          accountNumberLA.invalid &&          (accountNumberLA.dirty || accountNumberLA.touched)        "        class="error-message"      >        <div *ngIf="accountNumberLA.errors[\'required\']">          Account Number is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>IFSC Code</mat-label>        <input          matInput          autocomplete="off"          name="ifscCodeLA"          placeholder="Enter IFSC Code"          #ifscCodeLA="ngModel"          [(ngModel)]="shared.bankdetailsLifeassured.ifscCode"          id="IfscCodeForDifferentBankLA"          (blur)="            shared.fetchBankDetailsFromIFSC(              shared.bankdetailsLifeassured.ifscCode,              \'bankdetailsLifeassured\'            )          "          [required]="!shared.isTermLifeFlow"          (keypress)="shared.allowNumberAndAlphabets($event)"          [disabled]="shared.readOnly()"          maxlength="11"          (input)="            shared.bankdetailsLifeassured.ifscCode = shared.bankdetailsLifeassured.ifscCode.toUpperCase()          "          tabindex        />      </mat-form-field>      <div        *ngIf="ifscCodeLA.invalid && (ifscCodeLA.dirty || ifscCodeLA.touched)"        class="error-message"      >        <div *ngIf="ifscCodeLA.errors[\'required\']">          IFSC Code is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Bank Name</mat-label>        <input          matInput          autocomplete="off"          name="bankNameForDifferentBankLA"          placeholder="Enter Bank Name"          [(ngModel)]="shared.bankdetailsLifeassured.bankName"          (keypress)="shared.notallowSpecialCharector($event)"          [required]="!shared.isTermLifeFlow"          #bankNameLA="ngModel"          disabled          tabindex        />      </mat-form-field>      <div        *ngIf="bankNameLA.invalid && (bankNameLA.dirty || bankNameLA.touched)"        class="error-message"      >        <div *ngIf="bankNameLA.errors[\'required\']">          Bank Name is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Branch Name</mat-label>        <input          matInput          autocomplete="off"          name="branchNameForDifferentBankLA"          placeholder="Enter Branch Name"          [(ngModel)]="shared.bankdetailsLifeassured.branchName"          (keypress)="shared.notallowSpecialCharector($event)"          [required]="!shared.isTermLifeFlow"          #branchNameLA="ngModel"          disabled          tabindex        />      </mat-form-field>      <div        *ngIf="branchNameLA.invalid && (branchNameLA.dirty || branchNameLA.touched)"        class="error-message"      >        <div *ngIf="branchNameLA.errors[\'required\']">          Branch Name is required*        </div>      </div>    </div>  </div>  <div class="row" style="float: initial; margin-bottom: 25px;">    <div class="col-sm-4" *ngIf="false">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Type</mat-label>        <mat-select          name="accountType"          [(ngModel)]="shared.bankDetailsToPayout.accountType"          #accountType="ngModel"          [disabled]="shared.readOnly()"          tabindex        >          <mat-option            *ngFor="let option of shared.acctypeDropdownValues"            [value]="option.value"          >            {{ option.label }}</mat-option          >        </mat-select>      </mat-form-field>    </div>    <div class="col-sm-4" *ngIf="false">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Holder Name</mat-label>        <input          matInput          autocomplete="off"          name="accountHolderName"          placeholder="Enter Account Holder Name"          [(ngModel)]="shared.bankDetailsToPayout.accountHolderName"          #accountHolderName="ngModel"          (keypress)="shared.notallowSpecialCharector($event)"          [disabled]="shared.readOnly()"          (blur)="            validationService.saveApplicationDataBlockByBlock(              \'BANK_DETAILS_TO_PAYOUT\'            )          "          tabindex        />      </mat-form-field>    </div>  </div>  <div class="row m-view-row" style="float: initial;" *ngIf="false">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>UPI ID/Transaction ID</mat-label>        <input          matInput          autocomplete="off"          name="upiId"          placeholder="Enter UPI ID/Transaction id"          (keypress)="upiInputField($event)"          [(ngModel)]="shared.bankDetailsToPayout.upiId"          [disabled]="shared.readOnly()"        />      </mat-form-field>    </div>    <!-- <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Mobile Number Registered in Bank</mat-label>        <input          matInput          autocomplete="none"          name="Mobilenumber"          maxlength="10"          (blur)="shared.ValidatePhoneNumber($event)"          [(ngModel)]="shared.bankDetailsToPayout.mobilenumber"          [disabled]="shared.readOnly()"          (keypress)="shared.allowNumbersInTextFields($event)"          required          #mobileNumber="ngModel"        />      </mat-form-field>      <div *ngIf="mobileNumber.invalid && (mobileNumber.dirty || mobileNumber.touched)" class="error-message">        <div *ngIf="mobileNumber.errors?.[\'required\']">          Mobile Number is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-checkbox        [(ngModel)]="shared.bankDetailsToPayout.isbankNumber"        name="isbankNumber"        (change)="shared.bankDetailsToPayout.isbankNumber = $event.target.checked"        [checked]="shared.bankDetailsToPayout.isbankNumber"        [disabled]="shared.readOnly()"      >        Bank Registed Number      </mat-checkbox>    </div> -->  </div>  <!-- <div class="row" style="float: initial;">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>UPI ID</mat-label>        <input          matInput          autocomplete="none"          name="upiId"          [(ngModel)]="shared.bankDetailsToPayout.upiId"          [disabled]="shared.readOnly()"        />      </mat-form-field>    </div>  </div> -->  <!-- <div *ngIf="shared.basic_details.policyType === \'singlelife\'">    <mat-tab-group mat-align-tabs="center" mat-stretch-tabs (selectedTabChange)="tabClick($event)">      <mat-tab label="Life Assured">        <div class="card alert_header" style="margin-top: 10px;">          <div class="payout_diff_branch">            <label class="switch">              <input                type="checkbox"                name="payoutInDifferentBank"                (change)="                  shared.bankDetailsToPayout.payoutInDifferentBank = $event.target.checked; differentBankPayoutToggle()                "                [checked]="shared.bankDetailsToPayout.payoutInDifferentBank"                [(ngModel)]="shared.bankDetailsToPayout.payoutInDifferentBank"                (keypress)="shared.notallowSpecialCharector($event)"              />              <span class="slider round"></span>            </label>            <p style="margin-bottom: 5px;">I want to receive a payout on a different bank.</p>          </div>        </div>        <div class="row" style="float: initial;margin-bottom: 25px;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Number</mat-label>              <input                matInput                autocomplete="none"                name="accountNumber"                [(ngModel)]="shared.bankDetailsToPayout.accountNumber"                required                #accountNumber="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched)" class="error-message">              <div *ngIf="accountNumber.errors?.[\'required\']">                Account Number is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>IFSC Code</mat-label>              <input                matInput                autocomplete="none"                name="ifscCode"                [(ngModel)]="shared.bankDetailsToPayout.ifscCode"                (keydown.enter)="shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode, MatTabIndex)"                (blur)="shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode, MatTabIndex)"                required                #ifscCode="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="ifscCode.invalid && (ifscCode.dirty || ifscCode.touched)" class="error-message">              <div *ngIf="ifscCode.errors?.[\'required\']">                IFSC Code is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Bank Name</mat-label>              <input                matInput                autocomplete="none"                name="bankName"                [(ngModel)]="shared.bankDetailsToPayout.bankName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #bankName="ngModel"              />            </mat-form-field>            <div *ngIf="bankName.invalid && (bankName.dirty || bankName.touched)" class="error-message">              <div *ngIf="bankName.errors?.[\'required\']">                Bank Name is required*              </div>            </div>          </div>        </div>        <div class="row" style="float: initial; margin-bottom: 25px;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Branch Name</mat-label>              <input                matInput                autocomplete="none"                name="branchName"                [(ngModel)]="shared.bankDetailsToPayout.branchName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #branchName="ngModel"              />            </mat-form-field>            <div *ngIf="branchName.invalid && (branchName.dirty || branchName.touched)" class="error-message">              <div *ngIf="branchName.errors?.[\'required\']">                Branch Name is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Type</mat-label>              <mat-select                name="accountType"                [(ngModel)]="shared.bankDetailsToPayout.accountType"                #accountType="ngModel"              >                <mat-option *ngFor="let option of shared.acctypeDropdownValues" [value]="option.value">                  {{ option.label }}</mat-option                >              </mat-select>            </mat-form-field>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Holder Name</mat-label>              <input                matInput                autocomplete="none"                name="accountHolderName"                [(ngModel)]="shared.bankDetailsToPayout.accountHolderName"                #accountHolderName="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>          </div>        </div>        <div class="row" style="float: initial;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>UPI ID</mat-label>              <input matInput autocomplete="none" name="upiId" [(ngModel)]="shared.bankDetailsToPayout.upiId" />            </mat-form-field>          </div>        </div>      </mat-tab>      <mat-tab label="Policy Holder" *ngIf="!shared.basic_details.isSamePolicyHolder">        <div class="card alert_header" style="margin-top: 10px;">          <div class="payout_diff_branch">            <label class="switch">              <input                type="checkbox"                name="payoutInDifferentBankSPH"                (change)="                  shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH = $event.target.checked;                  differentBankPayoutToggleSPH()                "                [checked]="shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH"                [(ngModel)]="shared.bankDetailsToPayoutSPH.payoutInDifferentBankSPH"                (keypress)="shared.notallowSpecialCharector($event)"              />              <span class="slider round"></span>            </label>            <p style="margin-bottom: 5px;">I want to receive a payout on a different bank.</p>          </div>        </div>        <div class="row" style="float: initial;margin-bottom: 25px;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Number</mat-label>              <input                matInput                autocomplete="none"                name="accountNumber"                [(ngModel)]="shared.bankDetailsToPayoutSPH.accountNumber"                required                #accountNumber="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched)" class="error-message">              <div *ngIf="accountNumber.errors?.[\'required\']">                Account Number is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>IFSC Code</mat-label>              <input                matInput                autocomplete="none"                name="ifscCode"                [(ngModel)]="shared.bankDetailsToPayoutSPH.ifscCode"                (blur)="shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutSPH.ifscCode, MatTabIndex)"                required                #ifscCode="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="ifscCode.invalid && (ifscCode.dirty || ifscCode.touched)" class="error-message">              <div *ngIf="ifscCode.errors?.[\'required\']">                IFSC Code is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Bank Name</mat-label>              <input                matInput                autocomplete="none"                name="bankName"                [(ngModel)]="shared.bankDetailsToPayoutSPH.bankName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #bankName="ngModel"              />            </mat-form-field>            <div *ngIf="bankName.invalid && (bankName.dirty || bankName.touched)" class="error-message">              <div *ngIf="bankName.errors?.[\'required\']">                Bank Name is required*              </div>            </div>          </div>        </div>        <div class="row" style="float: initial;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Branch Name</mat-label>              <input                matInput                autocomplete="none"                name="branchName"                [(ngModel)]="shared.bankDetailsToPayoutSPH.branchName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #branchName="ngModel"              />            </mat-form-field>            <div *ngIf="branchName.invalid && (branchName.dirty || branchName.touched)" class="error-message">              <div *ngIf="branchName.errors?.[\'required\']">                Branch Name is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Type</mat-label>              <mat-select                name="accountType"                [(ngModel)]="shared.bankDetailsToPayoutSPH.accountType"                #accountType="ngModel"              >                <mat-option *ngFor="let option of shared.acctypeDropdownValues" [value]="option.value">                  {{ option.label }}</mat-option                >              </mat-select>            </mat-form-field>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Holder Name</mat-label>              <input                matInput                autocomplete="none"                name="accountHolderName"                [(ngModel)]="shared.bankDetailsToPayoutSPH.accountHolderName"                #accountHolderName="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>          </div></div      ></mat-tab>    </mat-tab-group>  </div>  <div *ngIf="shared.basic_details.policyType === \'jointlife\'">    <mat-tab-group mat-align-tabs="center" mat-stretch-tabs (selectedTabChange)="tabClick($event)">      <mat-tab label="Details of first person">        <div class="card alert_header" style="margin-top: 10px;">          <div class="payout_diff_branch">            <label class="switch">              <input                type="checkbox"                name="payoutInDifferentBankJLA"                (change)="                  shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA = $event.target.checked;                  differentBankPayoutToggleJLA()                "                [checked]="shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA"                [(ngModel)]="shared.bankDetailsToPayoutJLA.payoutInDifferentBankJLA"                (keypress)="shared.notallowSpecialCharector($event)"              />              <span class="slider round"></span>            </label>            <p style="margin-bottom: 5px;">I want to receive a payout on a different bank.</p>          </div>        </div>        <div class="row" style="float: initial;margin-bottom: 25px;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Number</mat-label>              <input                matInput                autocomplete="none"                name="accountNumber"                [(ngModel)]="shared.bankDetailsToPayoutJLA.accountNumber"                required                #accountNumberJLA="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div              *ngIf="accountNumberJLA.invalid && (accountNumberJLA.dirty || accountNumberJLA.touched)"              class="error-message"            >              <div *ngIf="accountNumberJLA.errors?.[\'required\']">                Account Number is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>IFSC Code</mat-label>              <input                matInput                autocomplete="none"                name="ifscCode"                [(ngModel)]="shared.bankDetailsToPayoutJLA.ifscCode"                (blur)="                  shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutJLA.ifscCode, MatTabIndex, matTabSubIndex)                "                required                #ifscCodeJLA="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="ifscCodeJLA.invalid && (ifscCodeJLA.dirty || ifscCodeJLA.touched)" class="error-message">              <div *ngIf="ifscCodeJLA.errors?.[\'required\']">                IFSC Code is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Bank Name</mat-label>              <input                matInput                autocomplete="none"                name="bankName"                [(ngModel)]="shared.bankDetailsToPayoutJLA.bankName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #bankNameJLA="ngModel"              />            </mat-form-field>            <div *ngIf="bankNameJLA.invalid && (bankNameJLA.dirty || bankNameJLA.touched)" class="error-message">              <div *ngIf="bankNameJLA.errors?.[\'required\']">                Bank Name is required*              </div>            </div>          </div>        </div>        <div class="row" style="float: initial;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Branch Name</mat-label>              <input                matInput                autocomplete="none"                name="branchName"                [(ngModel)]="shared.bankDetailsToPayoutJLA.branchName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #branchNameJLA="ngModel"              />            </mat-form-field>            <div *ngIf="branchNameJLA.invalid && (branchNameJLA.dirty || branchNameJLA.touched)" class="error-message">              <div *ngIf="branchNameJLA.errors?.[\'required\']">                Branch Name is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Type</mat-label>              <mat-select                name="accountType"                [(ngModel)]="shared.bankDetailsToPayoutJLA.accountType"                #accountType="ngModel"              >                <mat-option *ngFor="let option of shared.acctypeDropdownValues" [value]="option.value">                  {{ option.label }}</mat-option                >              </mat-select>            </mat-form-field>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Holder Name</mat-label>              <input                matInput                autocomplete="none"                name="accountHolderName"                [(ngModel)]="shared.bankDetailsToPayoutJLA.accountHolderName"                #accountHolderName="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>          </div>        </div>      </mat-tab>      <mat-tab label="Details of second person">        <div class="card alert_header" style="margin-top: 10px;">          <div class="payout_diff_branch">            <label class="switch">              <input                type="checkbox"                name="payoutInDifferentBankJPH"                (change)="                  shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH = $event.target.checked;                  differentBankPayoutToggleJPH()                "                [checked]="shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH"                [(ngModel)]="shared.bankDetailsToPayoutJPH.payoutInDifferentBankJPH"                (keypress)="shared.notallowSpecialCharector($event)"              />              <span class="slider round"></span>            </label>            <p style="margin-bottom: 5px;">I want to receive a payout on a different bank.</p>          </div>        </div>        <div class="row" style="float: initial;margin-bottom: 25px;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Number</mat-label>              <input                matInput                autocomplete="none"                name="accountNumber"                [(ngModel)]="shared.bankDetailsToPayoutJPH.accountNumber"                required                #accountNumber="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched)" class="error-message">              <div *ngIf="accountNumber.errors?.[\'required\']">                Account Number is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>IFSC Code</mat-label>              <input                matInput                autocomplete="none"                name="ifscCode"                [(ngModel)]="shared.bankDetailsToPayoutJPH.ifscCode"                (blur)="                  shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayoutJPH.ifscCode, MatTabIndex, matTabSubIndex)                "                required                #ifscCode="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>            <div *ngIf="ifscCode.invalid && (ifscCode.dirty || ifscCode.touched)" class="error-message">              <div *ngIf="ifscCode.errors?.[\'required\']">                IFSC Code is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Bank Name</mat-label>              <input                matInput                autocomplete="none"                name="bankName"                [(ngModel)]="shared.bankDetailsToPayoutJPH.bankName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #bankName="ngModel"              />            </mat-form-field>            <div *ngIf="bankName.invalid && (bankName.dirty || bankName.touched)" class="error-message">              <div *ngIf="bankName.errors?.[\'required\']">                Bank Name is required*              </div>            </div>          </div>        </div>        <div class="row" style="float: initial;">          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Branch Name</mat-label>              <input                matInput                autocomplete="none"                name="branchName"                [(ngModel)]="shared.bankDetailsToPayoutJPH.branchName"                (keypress)="shared.notallowSpecialCharector($event)"                required                #branchName="ngModel"              />            </mat-form-field>            <div *ngIf="branchName.invalid && (branchName.dirty || branchName.touched)" class="error-message">              <div *ngIf="branchName.errors?.[\'required\']">                Branch Name is required*              </div>            </div>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Type</mat-label>              <mat-select                name="accountType"                [(ngModel)]="shared.bankDetailsToPayoutJPH.accountType"                #accountType="ngModel"              >                <mat-option *ngFor="let option of shared.acctypeDropdownValues" [value]="option.value">                  {{ option.label }}</mat-option                >              </mat-select>            </mat-form-field>          </div>          <div class="col-sm-4">            <mat-form-field appearance="outline" class="input-full-width">              <mat-label>Account Holder Name</mat-label>              <input                matInput                autocomplete="none"                name="accountHolderName"                [(ngModel)]="shared.bankDetailsToPayoutJPH.accountHolderName"                #accountHolderName="ngModel"                (keypress)="shared.notallowSpecialCharector($event)"              />            </mat-form-field>          </div>        </div>      </mat-tab>    </mat-tab-group>  </div> -->  <!--  <div class="checkBox">    <mat-checkbox>Life Assured One</mat-checkbox>    <mat-checkbox>Life Assured Two</mat-checkbox>  </div> -->  <!-- previous code -->  <!-- <div class="row" style="float: initial;margin-bottom: 25px;">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>IFSC Code</mat-label>        <input          matInput          autocomplete="none"          name="ifscCode"          [(ngModel)]="shared.bankDetailsToPayout.ifscCode"          (blur)="shared.fetchBankDetailsFromIFSC(shared.bankDetailsToPayout.ifscCode)"          required          #ifscCode="ngModel"          (keypress)="shared.notallowSpecialCharector($event)"        />      </mat-form-field>      <div *ngIf="ifscCode.invalid && (ifscCode.dirty || ifscCode.touched)" class="error-message">        <div *ngIf="ifscCode.errors?.[\'required\']">          IFSC Code is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Bank Name</mat-label>        <input          matInput          autocomplete="none"          name="bankName"          disabled          [(ngModel)]="shared.bankDetailsToPayout.bankName"          (keypress)="shared.notallowSpecialCharector($event)"        />      </mat-form-field>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Number</mat-label>        <input          matInput          autocomplete="none"          name="accountNumber"          [(ngModel)]="shared.bankDetailsToPayout.accountNumber"          required          #accountNumber="ngModel"          (keypress)="shared.notallowSpecialCharector($event)"        />      </mat-form-field>      <div *ngIf="accountNumber.invalid && (accountNumber.dirty || accountNumber.touched)" class="error-message">        <div *ngIf="accountNumber.errors?.[\'required\']">          Account Number is required*        </div>      </div>    </div>  </div>  <div class="row" style="float: initial;">    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Type</mat-label>        <mat-select          name="accountType"          [(ngModel)]="shared.bankDetailsToPayout.accountType"          required          #accountType="ngModel"        >          <mat-option *ngFor="let option of shared.acctypeDropdownValues" [value]="option.value">            {{ option.label }}</mat-option          >        </mat-select>      </mat-form-field>      <div *ngIf="accountType.invalid && (accountType.dirty || accountType.touched)" class="error-message">        <div *ngIf="accountType.errors?.[\'required\']">          Account Type is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Account Holder Name</mat-label>        <input          matInput          autocomplete="none"          name="accountHolderName"          [(ngModel)]="shared.bankDetailsToPayout.accountHolderName"          required          #accountHolderName="ngModel"          (keypress)="shared.notallowSpecialCharector($event)"        />      </mat-form-field>      <div        *ngIf="accountHolderName.invalid && (accountHolderName.dirty || accountHolderName.touched)"        class="error-message"      >        <div *ngIf="accountHolderName.errors?.[\'required\']">          Account Holder Name is required*        </div>      </div>    </div>    <div class="col-sm-4">      <mat-form-field appearance="outline" class="input-full-width">        <mat-label>Branch Name</mat-label>        <input          matInput          autocomplete="none"          name="branchName"          disabled          [(ngModel)]="shared.bankDetailsToPayout.branchName"          (keypress)="shared.notallowSpecialCharector($event)"        />      </mat-form-field>    </div>  </div> -->  <!-- end of previous code -->  <!-- <label class="card-topic">Person Type</label>        <mat-radio-group          class="policyType_group radio-group"          name="userType"          [(ngModel)]="shared.bankDetailsToPayout.personType"          [ngModelOptions]="{ standalone: true }"        >          <div class="policyType_radio">            <div class="card policyType_card radio-card" style="max-width: max-content;">              <mat-radio-button class="radioButton" value="LifeAssured"                ><span class="forRadioLabel">Life Assured</span></mat-radio-button              >            </div>            <div class="card policyType_card radio-card" style="max-width: max-content;">              <mat-radio-button class="radioButton" value="PolicyHolder"                ><span style="white-space: pre-line;" class="forRadioLabel">Policy Holder </span></mat-radio-button              >            </div>          </div>        </mat-radio-group> --></div></div>'
+    var COMPONENTS = [{'name': 'AddOnsPopupComponent', 'selector': 'app-add-ons-popup'},{'name': 'AgentsConfidentialityPopupComponent', 'selector': 'app-agents-confidentiality-popup'},{'name': 'AllQuotesComponent', 'selector': 'app-all-quotes'},{'name': 'AppComponent', 'selector': 'app-root'},{'name': 'ApprovalComponent', 'selector': 'app-approval'},{'name': 'BankDetailsComponent', 'selector': 'app-bank-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BasicDetailsComponent', 'selector': 'app-basic-details'},{'name': 'BenefitIllustrationComponent', 'selector': 'app-benefit-illustration'},{'name': 'BiPdfConfirmationComponent', 'selector': 'app-bi-pdf-confirmation'},{'name': 'ChildEducationComponent', 'selector': 'app-child-education'},{'name': 'CombiLoginComponent', 'selector': 'app-combi-login'},{'name': 'CombiMedicalQuestionComponent', 'selector': 'app-combi-medical-question'},{'name': 'CombiNomineeDetailsComponent', 'selector': 'app-combi-nominee-details'},{'name': 'CombiOtpBottomsheetComponent', 'selector': 'app-combi-otp-bottomsheet'},{'name': 'CombiPersonalDetailsComponent', 'selector': 'app-combi-personal-details'},{'name': 'CombiProposalFormComponent', 'selector': 'app-combi-proposal-form'},{'name': 'CombiSuccesspageComponent', 'selector': 'app-combi-successpage'},{'name': 'CompareWithMarketComponent', 'selector': 'app-compare-with-market'},{'name': 'ComparisionComponent', 'selector': 'app-comparision'},{'name': 'ConfirmModalComponent', 'selector': 'app-confirm-modal'},{'name': 'CustomerLoginComponent', 'selector': 'app-customer-login'},{'name': 'CustomizePlanComponent', 'selector': 'app-customize-plan'},{'name': 'DeclinePopupComponent', 'selector': 'app-decline-popup'},{'name': 'DetailedComparisionComponent', 'selector': 'app-detailed-comparision'},{'name': 'DghPageComponent', 'selector': 'app-dgh-page'},{'name': 'DifferentStyleComponent', 'selector': 'app-different-style'},{'name': 'DirectHomeComponent', 'selector': 'app-direct-home'},{'name': 'DiscountPageComponent', 'selector': 'app-discount-page'},{'name': 'DispatchDetailsPopupComponent', 'selector': 'app-dispatch-details-popup'},{'name': 'DocumentUploadComponent', 'selector': 'app-document-upload'},{'name': 'DocviewComponent', 'selector': 'app-docview'},{'name': 'DownloadBroacherBiComponent', 'selector': 'app-download-broacher-bi'},{'name': 'EditconfirmationComponent', 'selector': 'app-editconfirmation'},{'name': 'EducationalDetailsComponent', 'selector': 'app-educational-details'},{'name': 'EinsuranceAccountdetailsComponent', 'selector': 'app-einsurance-accountdetails'},{'name': 'EmployeeDetailsComponent', 'selector': 'app-employee-details'},{'name': 'EmptyRouteComponent', 'selector': 'app-empty-route'},{'name': 'EndorsementsComponent', 'selector': 'app-endorsements'},{'name': 'ErrorBottomSheetComponent', 'selector': 'app-error-bottom-sheet'},{'name': 'FamilyDetailsComponent', 'selector': 'app-family-details'},{'name': 'FamilyInsuranceDetailsComponent', 'selector': 'app-family-insurance-details'},{'name': 'FamilyMembersComponent', 'selector': 'app-family-members'},{'name': 'FaqComponent', 'selector': 'app-faq'},{'name': 'FinancialDocumentComponent', 'selector': 'app-financial-document'},{'name': 'FooterComponent', 'selector': 'app-footer'},{'name': 'ForFemaleLivesComponent', 'selector': 'app-for-female-lives'},{'name': 'FourtimeInvestmentComponent', 'selector': 'app-fourtime-investment'},{'name': 'GlowCalculatorComponent', 'selector': 'app-glow-calculator'},{'name': 'GlowPlusCalculatorComponent', 'selector': 'app-glow-plus-calculator'},{'name': 'HeaderComponent', 'selector': 'app-header'},{'name': 'HomeComponent', 'selector': 'app-home'},{'name': 'InvestmentGoalComponent', 'selector': 'app-investment-goal'},{'name': 'KycDetailsComponent', 'selector': 'app-kyc-details'},{'name': 'LaphdetailsMobileviewComponent', 'selector': 'app-laphdetails-mobileview'},{'name': 'LoginComponent', 'selector': 'app-login'},{'name': 'MedicalQuestionsComponent', 'selector': 'app-medical-questions'},{'name': 'MemberDetailsComponent', 'selector': 'app-member-details'},{'name': 'MoreDetailsComponent', 'selector': 'app-more-details'},{'name': 'MyRenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'MysavedPlanComponent', 'selector': 'app-mysaved-plan'},{'name': 'NewEndorsementComponent', 'selector': 'app-new-endorsement'},{'name': 'NewNomineeDetailsComponent', 'selector': 'app-new-nominee-details'},{'name': 'NewRenewalDetailsComponent', 'selector': 'app-new-renewal-details'},{'name': 'NomineeDetailsComponent', 'selector': 'app-nominee-details'},{'name': 'NomineeDocumentUploadComponent', 'selector': 'app-nominee-document-upload'},{'name': 'NriDocumentComponent', 'selector': 'app-nri-document'},{'name': 'OtherQuestionsComponent', 'selector': 'app-other-questions'},{'name': 'OtpComponent', 'selector': 'app-otp'},{'name': 'OtpConfirmErrorbottomSheetComponent', 'selector': 'app-otp-confirm-errorbottom-sheet'},{'name': 'PaymentDetailsComponent', 'selector': 'app-payment-details'},{'name': 'PaymentdoneDetailsComponent', 'selector': 'app-paymentdone-details'},{'name': 'PayoutOptionComponent', 'selector': 'app-payout-option'},{'name': 'PendingDocumentComponent', 'selector': 'app-pending-document'},{'name': 'PersonalDetailsComponent', 'selector': 'app-personal-details'},{'name': 'PersonalHabitsComponent', 'selector': 'app-personal-habits'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanDetailsComponent', 'selector': 'app-plan-details'},{'name': 'PlanModalComponent', 'selector': 'app-plan-modal'},{'name': 'PlanPageComponent', 'selector': 'app-plan-page'},{'name': 'PolicyDetailsComponent', 'selector': 'app-policy-details'},{'name': 'PolicyHistoryComponent', 'selector': 'app-policy-history'},{'name': 'PopConfirmComponent', 'selector': 'app-pop-confirm'},{'name': 'PopconfirmComponent', 'selector': 'app-popconfirm'},{'name': 'PopupDescriptionOneComponent', 'selector': 'app-popup-description-one'},{'name': 'PopupDescriptionThreeComponent', 'selector': 'app-popup-description-three'},{'name': 'PopupDescriptionTwoComponent', 'selector': 'app-popup-description-two'},{'name': 'ProgressBarComponent', 'selector': 'app-progress-bar'},{'name': 'ProposalRedirectionPageComponent', 'selector': 'app-proposal-redirection-page'},{'name': 'QuickComparisionComponent', 'selector': 'app-quick-comparision'},{'name': 'QuickDetailsComponent', 'selector': 'app-quick-details'},{'name': 'RenewalDetailsComponent', 'selector': 'app-renewal-details'},{'name': 'ReviewDetailsComponent', 'selector': 'app-review-details'},{'name': 'RevisedBiPopupComponent', 'selector': 'app-revised-bi-popup'},{'name': 'SendpaymentlinkComponent', 'selector': 'app-sendpaymentlink'},{'name': 'SendPIVClinkComponent', 'selector': 'app-send-pivclink'},{'name': 'SendproposalformComponent', 'selector': 'app-sendproposalform'},{'name': 'SendProposalfromlinkComponent', 'selector': 'app-send-proposalfromlink'},{'name': 'SessionManagementComponent', 'selector': 'app-session-management'},{'name': 'SharedMemberDeatilsComponent', 'selector': 'app-shared-member-deatils'},{'name': 'SharedMemberDetailsComponent', 'selector': 'app-shared-member-details'},{'name': 'SharedSuccessPageComponent', 'selector': 'app-shared-success-page'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'SharePaymentLinkComponent', 'selector': 'app-share-payment-link'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareQuoteComponent', 'selector': 'app-share-quote'},{'name': 'ShareScreenComponent', 'selector': 'app-share-screen'},{'name': 'StepperHeaderComponent', 'selector': 'app-stepper-header'},{'name': 'SuccespageComponent', 'selector': 'app-succespage'},{'name': 'SuitabilityModalComponent', 'selector': 'app-suitability-modal'},{'name': 'TermLifePlusSuccessPageComponent', 'selector': 'app-term-life-plus-success-page'},{'name': 'ThankyouPageComponent', 'selector': 'app-thankyou-page'},{'name': 'ThreetimeInvestmentComponent', 'selector': 'app-threetime-investment'},{'name': 'ToasterNotificationComponent', 'selector': 'app-renewal-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'ToasterNotificationComponent', 'selector': 'app-toaster-notification'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipComponent', 'selector': 'app-tooltip'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'TooltipCustomizedComponent', 'selector': 'app-tooltip-customized'},{'name': 'UpdatedPremiumComponent', 'selector': 'app-updated-premium'},{'name': 'VideoComponent', 'selector': 'app-video'},{'name': 'ViewDocsPopupComponent', 'selector': 'app-view-docs-popup'},{'name': 'ViewJournyStatusComponent', 'selector': 'app-view-journy-status'},{'name': 'WaiveOffIntrestComponent', 'selector': 'app-waive-off-intrest'}];
+    var DIRECTIVES = [{'name': 'ApplyTabIndexesDirective', 'selector': '[applyTabIndexes]'},{'name': 'CustomValidationDirective', 'selector': '[appCustomValidation]'},{'name': 'DobDirective', 'selector': '[dobMask]'},{'name': 'InvalidElmFocusDirectiveDirective', 'selector': '[appInvalidElmFocus]'},{'name': 'TitleCaseDirective', 'selector': '[appTitleCase]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'TooltipDirective', 'selector': '[tooltip]'},{'name': 'UppercaseDirective', 'selector': '[appUppercase]'}];
+    var ACTUAL_COMPONENT = {'name': 'BankDetailsComponent'};
+</script>
+<script src="../js/tree.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                   </div><div class="search-results">
+    <div class="has-results">
+        <h1 class="search-results-title"><span class='search-results-count'></span> results matching "<span class='search-query'></span>"</h1>
+        <ul class="search-results-list"></ul>
+    </div>
+    <div class="no-results">
+        <h1 class="search-results-title">No results matching "<span class='search-query'></span>"</h1>
+    </div>
+</div>
+</div>
+               <!-- END CONTENT -->
+           </div>
+       </div>
+
+          <label class="dark-mode-switch">
+               <input type="checkbox">
+               <span class="slider">
+                    <svg class="slider-icon" viewBox="0 0 24 24" fill="none" height="20" stroke="#000" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" width="20" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+               </span>
+          </label>
+
+       <script>
+            var COMPODOC_CURRENT_PAGE_DEPTH = 1;
+            var COMPODOC_CURRENT_PAGE_CONTEXT = 'component';
+            var COMPODOC_CURRENT_PAGE_URL = 'BankDetailsComponent.html';
+            var MAX_SEARCH_RESULTS = 15;
+       </script>
+
+       <script>
+               $darkModeToggleSwitchers = document.querySelectorAll('.dark-mode-switch input');
+               checkToggle(darkModeState);
+               if ($darkModeToggleSwitchers.length > 0) {
+                    for (var i = 0; i < $darkModeToggleSwitchers.length; i++) {
+                         $darkModeToggleSwitchers[i].addEventListener('change', function (event) {
+                              darkModeState = !darkModeState;
+                              toggleDarkMode(darkModeState);
+                         });
+                    }
+               }
+          </script>
+
+       <script src="../js/libs/custom-elements.min.js"></script>
+       <script src="../js/libs/lit-html.js"></script>
+
+       <script src="../js/menu-wc.js" defer></script>
+       <script nomodule src="../js/menu-wc_es5.js" defer></script>
+
+       <script src="../js/libs/bootstrap-native.js"></script>
+
+       <script src="../js/libs/es6-shim.min.js"></script>
+       <script src="../js/libs/EventDispatcher.js"></script>
+       <script src="../js/libs/promise.min.js"></script>
+
+       <script src="../js/compodoc.js"></script>
+
+       <script src="../js/tabs.js"></script>
+       <script src="../js/menu.js"></script>
+       <script src="../js/libs/clipboard.min.js"></script>
+       <script src="../js/libs/prism.js"></script>
+       <script src="../js/sourceCode.js"></script>
+          <script src="../js/search/search.js"></script>
+          <script src="../js/search/lunr.min.js"></script>
+          <script src="../js/search/search-lunr.js"></script>
+          <script src="../js/search/search_index.js"></script>
+       <script src="../js/lazy-load-graphs.js"></script>
+
+
+    </body>
+</html>
